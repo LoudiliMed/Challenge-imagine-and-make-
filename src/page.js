@@ -369,7 +369,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(b.id==='methode')panneau($('tplMethode').innerHTML);else if(b.id==='export')exporter();});
 document.addEventListener('change',ev=>{const c=ev.target;if(c.dataset.suivi){suivi[c.dataset.suivi]={e:c.value,d:new Date().toISOString().slice(0,10)};ecrire(cleSuivi,suivi);accueil();if($('ent').classList.contains('on'))listeEnt();return;}if(c.dataset.f){faites[c.dataset.f]=c.checked;ecrire(cleFait,faites);c.closest('.ligne').classList.toggle('faite',c.checked);}});
 $('voile').addEventListener('click',fermer);document.addEventListener('keydown',ev=>{if(ev.key==='Escape')fermer();});
-const r0=lire('veille-role');if(r0&&ROLES.some(r=>r.id===r0))ouvrirRole(r0);
+// La page s'ouvre toujours sur l'accueil (le dernier profil n'est plus rouvert automatiquement).
 }</script>
 </body></html>`;
 }
