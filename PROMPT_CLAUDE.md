@@ -9,7 +9,7 @@ Livrables demandés :
 3. Liste des clients à signaux favorables, avec missions et amorce de proposition commerciale.
 4. Présentation courte : démarche, choix techniques, limites.
 
-Le projet est dans le dossier `veille-restauration/` (dépôt git, branche main).
+L'outil s'appelle **Prométhée** (« voir avant, agir à temps », logo : un œil dont la pupille est une flamme, `docs/logo.svg`). Le projet est dans le dossier `veille-restauration/` (dépôt git, branche main).
 
 # Ce que fait l'outil
 

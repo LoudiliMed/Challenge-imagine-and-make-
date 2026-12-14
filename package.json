@@ -1,7 +1,7 @@
 {
   "name": "veille-restauration",
   "version": "1.0.0",
-  "description": "Veille sectorielle, scoring de pertinence, routage par pôle et détection d'opportunités à partir des FEC",
+  "description": "Prométhée – Veille sectorielle, scoring de pertinence, routage par pôle et détection d'opportunités à partir des FEC",
   "main": "run.js",
   "scripts": {
     "veille": "node run.js",

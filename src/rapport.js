@@ -145,8 +145,8 @@ function generer({ racine, semaine, items, profils, m, routage, poles, opps, jou
 <p style="margin:4px 0;font-size:12px;color:#777">Source : ${esc(it.source.nom)}${it.source.reference ? ` — ${esc(it.source.reference)}` : ''}${it.source.url ? ` — ${esc(it.source.url)}` : ''}</p></div>`;
     }).join('');
     const f = `routage/${p.id}_${semaine}.html`;
-    fs.writeFileSync(path.join(out, f), `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Veille ${esc(p.nom)}</title></head><body style="font-family:Arial,sans-serif;max-width:720px;margin:auto;color:#222">
-<h2>Veille restauration — pôle ${esc(p.nom)} — semaine du ${dateFr(semaine)}</h2><p>${liste.length} information(s), dont ${liste.filter((i) => i.importance === 3).length} prioritaire(s).</p>${corps}</body></html>`);
+    fs.writeFileSync(path.join(out, f), `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Prométhée – ${esc(p.nom)}</title></head><body style="font-family:Arial,sans-serif;max-width:720px;margin:auto;color:#222">
+<h2>Prométhée — pôle ${esc(p.nom)} — semaine du ${dateFr(semaine)}</h2><p>${liste.length} information(s), dont ${liste.filter((i) => i.importance === 3).length} prioritaire(s).</p>${corps}</body></html>`);
     routageCsv.push([p.nom, p.destinataires.join(', '), `[Veille] ${p.nom} – semaine du ${dateFr(semaine)}`, f, liste.length, liste.filter((i) => i.importance === 3).length]);
   }
   fs.writeFileSync(path.join(out, 'routage.csv'), '﻿' + csv(routageCsv));

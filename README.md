@@ -1,4 +1,8 @@
-# Veille restauration
+<img src="docs/logo.svg" width="72" alt="Logo Prométhée">
+
+# Prométhée
+
+*Voir avant, agir à temps.* Veille sectorielle pour un cabinet d'expertise comptable.
 
 Chaque semaine : les actualités qui touchent les clients restaurants du cabinet, et les clients à appeler.
 

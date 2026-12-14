@@ -68,7 +68,8 @@ function page(ctx) {
   };
 
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Veille restauration – semaine du ${dateFr(semaine)}</title>
+<title>Prométhée – semaine du ${dateFr(semaine)}</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 rx=%2226%22 fill=%22%2312127a%22/%3E%3Cg transform=%22translate%2860 60%29%22%3E%3Cpath d=%22M-42,0 Q0,-34 42,0 Q0,34 -42,0 Z%22 fill=%22none%22 stroke=%22%23f2bd3c%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3Cpath transform=%22translate%280 1%29 scale%280.46%29%22 d=%22M0,-34 C14,-18 24,-6 24,10 C24,26 13,36 0,36 C-13,36 -24,26 -24,10 C-24,-2 -16,-10 -10,-18 C-8,-8 -4,-4 2,-2 C4,-14 2,-24 0,-34 Z%22 fill=%22%23f2bd3c%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="Note de veille hebdomadaire d'un cabinet d'expertise comptable pour un portefeuille de restaurants. On choisit son rôle (associé ou pôle) et l'on obtient sa liste de tâches datées, ses clients à appeler avec la mission à proposer, et quelques informations ; le détail de chaque actualité s'ouvre dans un panneau. Format tableau de bord personnel, liste de tâches.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -88,7 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .etat{font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--zebra);white-space:nowrap}.etat.signe{background:#2f7d4a;color:#fff}.etat.propose{background:var(--encre);color:var(--carte)}</style>
 <style>#accueil{padding:0 0 60px}.sur{margin:0 0 10px;opacity:.85;font-size:15px}
 .nav{background:var(--carte);border-bottom:1px solid var(--ligne)}.nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;max-width:1100px}
-.marque{display:flex;align-items:center;gap:10px;font:700 18px "Red Hat Display",sans-serif;color:var(--encre);background:none;border:0;padding:0}.marque i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--marine);color:var(--jaune);font-style:normal;font-size:14px}
+.marque{display:flex;align-items:center;gap:12px;font:700 20px "Red Hat Display",sans-serif;color:var(--encre);background:none;border:0;padding:0;text-align:left;line-height:1.1}.marque svg{flex:none;border-radius:9px}.marque small{display:block;font:500 12px Inter,sans-serif;color:var(--doux);margin-top:2px}.marque i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--marine);color:var(--jaune);font-style:normal;font-size:14px}
 .liens{display:flex;gap:6px;flex-wrap:wrap}.liens button{background:none;border:0;padding:8px 12px;border-radius:999px;font-weight:500;color:var(--encre);min-height:40px}.liens button:hover{background:var(--zebra)}
 .hero{background:linear-gradient(120deg,#14148a 0%,#2135b0 45%,#3d8fd1 100%);color:#fff;padding:56px 0 64px}.hero .w{max-width:1100px}
 h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}.hero p.chapo{font-size:18px;max-width:640px;opacity:.92;margin:0 0 30px}
@@ -100,9 +101,9 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0 0 14px;font-weight:6
 .role{text-align:left;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:18px 20px;min-height:96px;transition:border-color .15s,box-shadow .15s;box-shadow:0 2px 10px rgba(16,19,90,.05)}
 .role:hover{border-color:var(--marine);box-shadow:0 8px 24px rgba(16,19,90,.12)}.role b{display:block;font-size:20px}.role small{display:block;margin-top:4px}.role.assoc{background:var(--encre);color:var(--carte);border-color:var(--encre)}.role.assoc small{color:inherit;opacity:.75}</style>
 <section id="accueil">
-<nav class="nav"><div class="w"><button class="marque" id="maison"><i>VR</i>Veille restauration</button>
+<nav class="nav"><div class="w"><button class="marque" id="maison"><svg viewBox="0 0 120 120" width="38" height="38" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#12127a"/><g transform="translate(60 60)"><path d="M-42,0 Q0,-34 42,0 Q0,34 -42,0 Z" fill="none" stroke="#f2bd3c" stroke-width="5" stroke-linejoin="round"/><path transform="translate(0 1) scale(0.46)" d="M0,-34 C14,-18 24,-6 24,10 C24,26 13,36 0,36 C-13,36 -24,26 -24,10 C-24,-2 -16,-10 -10,-18 C-8,-8 -4,-4 2,-2 C4,-14 2,-24 0,-34 Z" fill="#f2bd3c"/></g></svg><span>Prométhée<small>Voir avant, agir à temps</small></span></button>
 <div class="liens"><button id="navMat">Matrices</button><button id="navEnt">Par entreprise</button><button id="navMeth">Méthode</button></div></div></nav>
-<header class="hero"><div class="w"><p class="sur">Note de veille · Portefeuille restauration · ${clients.length} dossiers</p>
+<header class="hero"><div class="w"><p class="sur">Prométhée · Note de veille · Portefeuille restauration · ${clients.length} dossiers</p>
 <h1>Semaine du ${dateFr(semaine)}</h1>
 <p class="chapo">Ce qui change pour vos clients, qui appeler en premier, et quelle mission leur proposer.</p>
 <div class="cta"><form class="cherche" id="fCherche" role="search"><input id="qCherche" type="search" placeholder="Un client, un secteur, un sujet…" aria-label="Rechercher un client, un secteur ou un sujet"><button aria-label="Rechercher"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
