@@ -5,7 +5,9 @@
   "main": "run.js",
   "scripts": {
     "veille": "node run.js",
-    "collecte": "node run.js --collecte"
+    "collecte": "node run.js --collecte",
+    "build": "node run.js --collecte --datagouv --semaine auto",
+    "alertes": "node scripts/alertes-github.js"
   },
   "engines": { "node": ">=18" },
   "license": "UNLICENSED"

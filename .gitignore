@@ -1,7 +1,6 @@
 node_modules/
 out/
 .env
-data/indicateurs_fec.json
 data/collecte_auto.json
 data/fec/
 FEC*/

@@ -6,6 +6,7 @@
 //   node run.js --fec "/chemin/dossier FEC"       (recalcule les indicateurs à partir des FEC)
 //   node run.js --datagouv                        (angle économique : parc d'entreprises et catalogue data.gouv.fr)
 //   node run.js --semaine 2026-12-14
+//   node run.js --semaine auto                     (lundi de la semaine en cours : pour l'automatisation)
 const fs = require('fs');
 const path = require('path');
 const { construireProfil } = require('./src/profil');
@@ -19,7 +20,8 @@ const arg = (nom) => { const i = process.argv.indexOf(nom); return i > 0 ? proce
 
 (async () => {
   const veille = lire('data/veille_semaine.json');
-  const semaine = arg('--semaine') || veille.semaine;
+  const lundi = () => { const d = new Date(); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+  const semaine = arg('--semaine') === 'auto' ? lundi() : (arg('--semaine') || veille.semaine);
   const dateRef = new Date(semaine);
   const { secteurs } = lire('config/secteurs.json');
   const { poles } = lire('config/poles.json');
@@ -73,7 +75,18 @@ const arg = (nom) => { const i = process.argv.indexOf(nom); return i > 0 ? proce
   // 4. Livrables
   fs.writeFileSync(path.join(R, 'out/profils_clients.json'), JSON.stringify(profils, null, 1));
   const { fSynthese } = generer({ racine: R, semaine, items, profils, m, routage, poles, opps, journalCollecte: journal, dateRef });
-  console.log(`Synthèse : ${path.relative(R, fSynthese)}`);
+  fs.copyFileSync(fSynthese, path.join(R, 'out/index.html')); // page d'accueil pour l'hébergement (GitHub Pages, Vercel)
+  console.log(`Synthèse : ${path.relative(R, fSynthese)} (copie : out/index.html)`);
+  // Alertes immédiates : texte en vigueur (pas un projet), importance 3, échéance dans les 30 jours (ou fraude sans date), clients concernés.
+  const jours = (d) => (new Date(d) - new Date(new Date().toISOString().slice(0, 10))) / 864e5;
+  const alertes = items.filter((i) => i.importance === 3 && i.statut !== 'projet' && (i.dateApplication ? jours(i.dateApplication) >= 0 && jours(i.dateApplication) <= 30 : i.auto))
+    .map((i) => {
+      const clients = Object.entries(m[i.id] || {}).filter(([, r]) => r.score >= 40).map(([c]) => c);
+      return { id: i.id, titre: i.titre, date: i.dateApplication, action: i.action, poles: Object.entries(i.poles || {}).filter(([, w]) => w >= 0.5).map(([p]) => (poles.find((x) => x.id === p) || {}).nom || p), clients, source: i.source || {} };
+    })
+    .filter((a) => a.clients.length);
+  fs.writeFileSync(path.join(R, 'out/alertes.json'), JSON.stringify(alertes, null, 1));
+  console.log(`Alertes immédiates : ${alertes.length}`);
   const fav = opps.filter((c) => c.categorie === 'favorable');
   console.log(`Clients à signaux favorables : ${fav.length} (priorité 1 : ${fav.filter((c) => c.priorite === 1).length}, priorité 2 : ${fav.filter((c) => c.priorite === 2).length}) ; en alerte seule : ${opps.length - fav.length}`);
   for (const p of poles) console.log(`  ${p.nom.padEnd(14)} ${routage[p.id].length} information(s)`);

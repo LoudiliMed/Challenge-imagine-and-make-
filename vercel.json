@@ -1,0 +1,5 @@
+{
+  "buildCommand": "mkdir -p out && npm run build",
+  "outputDirectory": "out",
+  "framework": null
+}

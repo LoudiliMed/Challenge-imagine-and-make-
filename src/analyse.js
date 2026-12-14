@@ -30,12 +30,14 @@ function classerParMotsCles(item, poles, secteurs) {
   const dateApplication = extraireDateApplication(t);
   angles.dateApplication = dateApplication || 'Non précisée dans le résumé de la source.';
   const reglementaire = /décret|arrêté|loi |obligatoire|BOFiP|URSSAF/i.test(t);
+  // Urgence : fraude, rappel de produit, date limite proche -> importance 3 (alerte immédiate possible)
+  const urgent = /arnaque|escroquerie|fraude|faux courrier|rappel (de )?produit|rappel conso|date limite|avant le \d/i.test(t);
   return {
     ...item,
     id: `auto-${require('crypto').createHash('md5').update(item.url || item.titre).digest('hex').slice(0, 10)}`,
     resume: item.description.slice(0, 400),
     statut: reglementaire ? 'en_vigueur' : 'conjoncture',
-    importance: reglementaire ? 2 : 1,
+    importance: urgent ? 3 : reglementaire ? 2 : 1,
     secteurs: sect.length ? sect : ['*'],
     poles: Object.keys(scores).length ? scores : { comptabilite: 0.3 },
     dateApplication, angles, declencheurs: [], action: 'À qualifier par le pôle destinataire.',

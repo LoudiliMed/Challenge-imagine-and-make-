@@ -30,7 +30,7 @@ Résultat actuel : 24 clients à appeler (16 en priorité 1), 9 pistes chiffrée
 
 - Réponds en français, phrases courtes, sans remplissage.
 - Ne jamais afficher ni stocker de nom de personne issu des FEC. Seulement des agrégats par code client.
-- `data/indicateurs_fec.json` et `out/` sont des données clients : jamais sur GitHub (voir `.gitignore`).
+- Les FEC du sujet sont des données fictives : `data/indicateurs_fec.json` peut rester sur GitHub. `out/` est régénéré par `node run.js`.
 - Chaque information de veille cite sa source (nom, référence, lien).
 - Interface simple : peu de texte, point de départ clair, peu de défilement, pas de tableaux denses.
 - JavaScript par défaut. Pas de dépendance npm sans me demander.
