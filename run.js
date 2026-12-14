@@ -1,0 +1,79 @@
+#!/usr/bin/env node
+// Chaîne complète : collecte -> synthèse -> scoring -> routage -> opportunités -> livrables.
+// Usage :
+//   node run.js                                  (édition de la semaine, sans collecte web)
+//   node run.js --collecte                        (ajoute les flux RSS de config/sources.json)
+//   node run.js --fec "/chemin/dossier FEC"       (recalcule les indicateurs à partir des FEC)
+//   node run.js --datagouv                        (angle économique : parc d'entreprises et catalogue data.gouv.fr)
+//   node run.js --semaine 2026-12-14
+const fs = require('fs');
+const path = require('path');
+const { construireProfil } = require('./src/profil');
+const { matrice, router } = require('./src/scoring');
+const { detecter } = require('./src/opportunites');
+const { generer } = require('./src/rapport');
+
+const R = __dirname;
+const lire = (f) => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8'));
+const arg = (nom) => { const i = process.argv.indexOf(nom); return i > 0 ? process.argv[i + 1] : null; };
+
+(async () => {
+  const veille = lire('data/veille_semaine.json');
+  const semaine = arg('--semaine') || veille.semaine;
+  const dateRef = new Date(semaine);
+  const { secteurs } = lire('config/secteurs.json');
+  const { poles } = lire('config/poles.json');
+
+  // 1. Indicateurs FEC
+  if (arg('--fec')) {
+    const { execFileSync } = require('child_process');
+    execFileSync('node', [path.join(R, 'src/fec.js'), arg('--fec'), path.join(R, 'data/indicateurs_fec.json')], { stdio: 'inherit' });
+  }
+  const fec = lire('data/indicateurs_fec.json');
+  const clients = lire('data/clients.json');
+  let profils = clients.map((c) => construireProfil(c, fec[c.code] || [], secteurs));
+
+  // RGPD : pour une diffusion hors cabinet, remplace les codes dossier par un pseudonyme (HMAC-SHA256).
+  // Avec VEILLE_SEL défini, le cabinet retrouve le même pseudonyme à chaque édition ; sans, le lien est perdu.
+  if (process.argv.includes('--pseudonymiser')) {
+    const crypto = require('crypto');
+    const sel = process.env.VEILLE_SEL || crypto.randomBytes(32).toString('hex');
+    const pseudo = (code) => 'C-' + crypto.createHmac('sha256', sel).update(code).digest('hex').slice(0, 6).toUpperCase();
+    profils = profils.map((p) => ({ ...p, code: pseudo(p.code), anomalies: p.anomalies }));
+    console.log(`Codes clients pseudonymisés${process.env.VEILLE_SEL ? ' (sel du cabinet)' : ' (sel aléatoire, non réversible)'}.`);
+  }
+
+  // 2. Collecte et synthèse
+  let items = veille.items;
+  let journal = null;
+  if (process.argv.includes('--collecte')) {
+    const { collecter } = require('./src/collecte');
+    const { analyser } = require('./src/analyse');
+    const r = await collecter(R, { dateRef });
+    journal = r.journal;
+    console.log(`Collecte : ${r.nouveaux} nouvelle(s) information(s).`);
+    const auto = lire('data/collecte_auto.json').filter((i) => !i.datePublication || i.datePublication >= new Date(dateRef - 7 * 864e5).toISOString().slice(0, 10));
+    items = items.concat(await analyser(auto, poles, secteurs));
+  }
+
+  if (process.argv.includes('--datagouv')) {
+    const { collecterDataGouv } = require('./src/datagouv');
+    const r = await collecterDataGouv(R, { secteurs, dateRef });
+    journal = (journal || []).concat(r.journal);
+    items = items.concat(r.items);
+    console.log(`data.gouv : ${r.items.length} fiche(s) économique(s).`);
+  }
+
+  // 3. Scoring, routage, opportunités
+  const m = matrice(items, profils.filter((p) => p.exploitable), dateRef);
+  const routage = router(items, poles);
+  const opps = detecter(profils, m);
+
+  // 4. Livrables
+  fs.writeFileSync(path.join(R, 'out/profils_clients.json'), JSON.stringify(profils, null, 1));
+  const { fSynthese } = generer({ racine: R, semaine, items, profils, m, routage, poles, opps, journalCollecte: journal, dateRef });
+  console.log(`Synthèse : ${path.relative(R, fSynthese)}`);
+  const fav = opps.filter((c) => c.categorie === 'favorable');
+  console.log(`Clients à signaux favorables : ${fav.length} (priorité 1 : ${fav.filter((c) => c.priorite === 1).length}, priorité 2 : ${fav.filter((c) => c.priorite === 2).length}) ; en alerte seule : ${opps.length - fav.length}`);
+  for (const p of poles) console.log(`  ${p.nom.padEnd(14)} ${routage[p.id].length} information(s)`);
+})();

@@ -1,0 +1,98 @@
+{
+  "_note": "Sources de la collecte automatique. Les flux Google Actualités (requêtes) ont un format stable. Les flux officiels sont à valider au premier lancement : le collecteur signale toute URL en échec sans bloquer la chaîne. La veille issue des abonnements (Lefebvre Dalloz, revues) est saisie dans data/veille_semaine.json.",
+  "rss": [
+    {
+      "nom": "Google Actualités - restauration réglementation",
+      "url": "https://news.google.com/rss/search?q=restauration+(URSSAF+OR+TVA+OR+d%C3%A9cret+OR+loi)+when:7d&hl=fr&gl=FR&ceid=FR:fr",
+      "type": "presse"
+    },
+    {
+      "nom": "Google Actualités - restauration rapide",
+      "url": "https://news.google.com/rss/search?q=%22restauration+rapide%22+when:7d&hl=fr&gl=FR&ceid=FR:fr",
+      "type": "presse"
+    },
+    {
+      "nom": "Google Actualités - HCR convention collective",
+      "url": "https://news.google.com/rss/search?q=HCR+%22h%C3%B4tels+caf%C3%A9s+restaurants%22+when:7d&hl=fr&gl=FR&ceid=FR:fr",
+      "type": "presse"
+    },
+    {
+      "nom": "Google Actualités - titres-restaurant",
+      "url": "https://news.google.com/rss/search?q=%22titres-restaurant%22+when:7d&hl=fr&gl=FR&ceid=FR:fr",
+      "type": "presse"
+    },
+    {
+      "nom": "Google Actualités - facturation électronique",
+      "url": "https://news.google.com/rss/search?q=%22facturation+%C3%A9lectronique%22+PME+when:7d&hl=fr&gl=FR&ceid=FR:fr",
+      "type": "presse"
+    },
+    {
+      "nom": "Google Actualités - traiteurs",
+      "url": "https://news.google.com/rss/search?q=traiteur+organisateur+r%C3%A9ception+when:7d&hl=fr&gl=FR&ceid=FR:fr",
+      "type": "presse"
+    },
+    {
+      "nom": "Google Actualités - restauration collective",
+      "url": "https://news.google.com/rss/search?q=%22restauration+collective%22+when:7d&hl=fr&gl=FR&ceid=FR:fr",
+      "type": "presse"
+    },
+    {
+      "nom": "Google Actualités - débits de boissons",
+      "url": "https://news.google.com/rss/search?q=%22d%C3%A9bits+de+boissons%22+OR+%22licence+IV%22+when:7d&hl=fr&gl=FR&ceid=FR:fr",
+      "type": "presse"
+    },
+    {
+      "nom": "Google Actualités - hôtellerie",
+      "url": "https://news.google.com/rss/search?q=h%C3%B4tellerie+r%C3%A9glementation+when:7d&hl=fr&gl=FR&ceid=FR:fr",
+      "type": "presse"
+    },
+    {
+      "nom": "Google Actualités - boulangerie",
+      "url": "https://news.google.com/rss/search?q=boulangerie+artisanale+when:7d&hl=fr&gl=FR&ceid=FR:fr",
+      "type": "presse"
+    },
+    {
+      "nom": "Entreprendre.Service-Public (actualités) - URL à valider",
+      "url": "https://entreprendre.service-public.gouv.fr/actualites.rss",
+      "type": "officiel"
+    },
+    {
+      "nom": "BOFiP (actualités) - URL à valider",
+      "url": "https://bofip.impots.gouv.fr/bofip/rss/actualites",
+      "type": "officiel"
+    }
+  ],
+  "autres": [
+    {
+      "nom": "data.gouv.fr (serveur MCP)",
+      "usage": "Intégré : node run.js --datagouv interroge l'API Recherche d'entreprises (parc actif et fermé par NAF) et le catalogue data.gouv.fr. Le serveur MCP officiel (https://mcp.data.gouv.fr/mcp) donne accès aux mêmes données depuis Claude, pour une analyse ponctuelle."
+    },
+    {
+      "nom": "Abonnements du cabinet (Lefebvre Dalloz : Feuillet rapide, BS, RJS, RJDA, BRDA, FRC)",
+      "usage": "Lus chaque semaine ; les informations retenues sont saisies dans data/veille_semaine.json avec leur référence."
+    },
+    {
+      "nom": "Xerfi, Ordre des experts-comptables (Observatoire UMIH x OEC)",
+      "usage": "Conjoncture sectorielle (angle économique)."
+    }
+  ],
+  "datagouv": {
+    "_note": "Territoire du cabinet (code département) et requêtes du catalogue data.gouv.fr. Lancement : node run.js --datagouv",
+    "departement": "59",
+    "nafs": [
+      "5610A",
+      "5610C",
+      "5621Z",
+      "5629A",
+      "5629B",
+      "5630Z"
+    ],
+    "requetesCatalogue": [
+      "restauration",
+      "débits de boissons",
+      "défaillances d'entreprises",
+      "créations d'entreprises"
+    ],
+    "serveurMCP": "https://mcp.data.gouv.fr/mcp"
+  }
+}

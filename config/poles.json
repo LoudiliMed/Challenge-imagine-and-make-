@@ -1,0 +1,20 @@
+{
+  "_note": "Destinataires fictifs (domaine d'exemple). Remplacer par les adresses réelles du cabinet. Les mots-clés servent au classement automatique des actualités collectées par flux RSS.",
+  "poles": [
+    { "id": "comptabilite", "nom": "Comptabilité", "destinataires": ["pole.compta@cabinet-exemple.fr"],
+      "motsCles": ["comptab", "FEC", "plan comptable", "PCG", "facturation électronique", "facture électronique", "e-invoicing", "e-reporting", "plateforme agréée", "clôture", "bilan", "amortissement", "provision", "fonds commercial", "trésorerie", "défaillance"] },
+    { "id": "fiscal", "nom": "Fiscal", "destinataires": ["pole.fiscal@cabinet-exemple.fr"],
+      "motsCles": ["TVA", "impôt", "IS ", "impôt sur les sociétés", "CFE", "CVAE", "BOFiP", "BOI-", "loi de finances", "PLF", "suramortissement", "crédit d'impôt", "droits de mutation", "droits d'enregistrement", "plus-value", "taxe", "acompte", "contrôle fiscal", "DGFiP"] },
+    { "id": "social_paie", "nom": "Social / Paie", "destinataires": ["pole.paie@cabinet-exemple.fr"],
+      "motsCles": ["SMIC", "salaire minimum", "grille de salaires", "bulletin de paie", "cotisations", "URSSAF", "DSN", "plafond de la sécurité sociale", "PASS", "titre-restaurant", "titres-restaurant", "pourboire", "prime", "apprenti", "AT/MP", "indemnités journalières", "congés payés", "avantage en nature"] },
+    { "id": "droit_social", "nom": "Droit social", "destinataires": ["pole.droitsocial@cabinet-exemple.fr"],
+      "motsCles": ["Cass. soc", "licenciement", "contrat de travail", "convention collective", "avenant", "inaptitude", "harcèlement", "CSE", "rupture", "travail dissimulé", "reclassement", "temps de travail", "prud'hom"] },
+    { "id": "juridique", "nom": "Juridique", "destinataires": ["pole.juridique@cabinet-exemple.fr"],
+      "motsCles": ["bail commercial", "Cass. com", "Cass. 3e civ", "cession de parts", "cession d'actions", "fonds de commerce", "société", "assemblée", "procédure collective", "liquidation", "redressement", "affichage", "étiquetage", "consommation", "RGPD", "loi n°", "proposition de loi", "fait maison", "origine des viandes"] }
+  ],
+  "frequence": {
+    "synthese": "hebdomadaire (lundi matin)",
+    "alerte": "immédiate si la date d'application tombe dans les 30 jours et que l'importance est 3",
+    "justification": "Volume observé : 20 à 40 textes utiles par semaine sur le périmètre. Les revues de référence (Feuillet rapide, RJS, BRDA) sont hebdomadaires ou bimensuelles. Un rythme quotidien produirait du bruit ; un rythme mensuel ferait manquer des échéances (acompte d'IS, prime transport avant le 31/12, aide à l'apprentissage avant le 1er janvier)."
+  }
+}

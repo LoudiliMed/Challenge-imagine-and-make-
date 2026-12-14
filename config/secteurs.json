@@ -1,0 +1,25 @@
+{
+  "_note": "10 secteurs suivis. Les 6 premiers couvrent le portefeuille actuel ; les 4 suivants sont des secteurs voisins suivis pour l'élargissement du portefeuille. ccn = convention collective la plus fréquente (à confirmer client par client).",
+  "secteurs": [
+    { "naf": "5610A", "libelle": "Restauration traditionnelle", "ccn": "HCR (IDCC 1979)", "famille": "restauration",
+      "motsCles": ["restaurant", "restauration traditionnelle", "restaurateur", "brasserie", "bistrot", "HCR", "UMIH", "GHR", "fait maison", "maître-restaurateur", "pourboire"] },
+    { "naf": "5610B", "libelle": "Cafétérias et autres libres-services", "ccn": "Chaînes de cafétérias (IDCC 2060)", "famille": "restauration",
+      "motsCles": ["cafétéria", "libre-service"] },
+    { "naf": "5610C", "libelle": "Restauration de type rapide", "ccn": "Restauration rapide (IDCC 1501)", "famille": "restauration",
+      "motsCles": ["restauration rapide", "fast-food", "snacking", "vente à emporter", "livraison de repas", "Uber Eats", "Deliveroo", "kebab", "burger", "SNARR"] },
+    { "naf": "5621Z", "libelle": "Services des traiteurs", "ccn": "HCR (IDCC 1979) pour les traiteurs organisateurs de réception", "famille": "restauration",
+      "motsCles": ["traiteur", "organisateur de réception", "TOR", "événementiel", "réception"] },
+    { "naf": "5629A", "libelle": "Restauration collective sous contrat", "ccn": "Restauration de collectivités (IDCC 1266)", "famille": "restauration",
+      "motsCles": ["restauration collective", "cantine", "Egalim", "marché public", "commande publique", "SNRC"] },
+    { "naf": "5629B", "libelle": "Autres services de restauration n.c.a.", "ccn": "À vérifier (souvent IDCC 1266)", "famille": "restauration",
+      "motsCles": ["restauration d'entreprise", "distribution automatique", "restauration collective"] },
+    { "naf": "5630Z", "libelle": "Débits de boissons", "ccn": "HCR (IDCC 1979)", "famille": "restauration",
+      "motsCles": ["débit de boissons", "bar", "café", "licence IV", "alcool", "tabac"] },
+    { "naf": "5510Z", "libelle": "Hôtels et hébergement similaire", "ccn": "HCR (IDCC 1979)", "famille": "hebergement",
+      "motsCles": ["hôtel", "hôtellerie", "hébergement touristique", "taxe de séjour"] },
+    { "naf": "1071C", "libelle": "Boulangerie et boulangerie-pâtisserie", "ccn": "Boulangerie-pâtisserie artisanale (IDCC 843)", "famille": "metiers_de_bouche",
+      "motsCles": ["boulangerie", "pâtisserie", "artisan boulanger", "farine"] },
+    { "naf": "4781Z", "libelle": "Commerce de détail alimentaire sur éventaires et marchés (food trucks)", "ccn": "Variable", "famille": "metiers_de_bouche",
+      "motsCles": ["food truck", "marché", "commerce ambulant", "occupation du domaine public"] }
+  ]
+}
