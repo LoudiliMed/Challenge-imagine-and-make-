@@ -64,6 +64,11 @@
   ],
   "autres": [
     {
+      "nom": "URSSAF (urssaf.fr, net-entreprises.fr, circulaires)",
+      "usage": "Lu chaque semaine : alertes employeurs, mesures exceptionnelles, taux (versement mobilité), fraudes. urssaf.fr n'accepte pas la lecture automatique : relais par net-entreprises.fr et la presse sociale (Tissot), avec référence de la circulaire.",
+      "url": "https://www.urssaf.fr/accueil/actualites.html"
+    },
+    {
       "nom": "data.gouv.fr (serveur MCP)",
       "usage": "Intégré : node run.js --datagouv interroge l'API Recherche d'entreprises (parc actif et fermé par NAF) et le catalogue data.gouv.fr. Le serveur MCP officiel (https://mcp.data.gouv.fr/mcp) donne accès aux mêmes données depuis Claude, pour une analyse ponctuelle."
     },
@@ -94,5 +99,16 @@
       "créations d'entreprises"
     ],
     "serveurMCP": "https://mcp.data.gouv.fr/mcp"
+  },
+  "filtres": {
+    "_note": "Articles ignorés s'ils contiennent un de ces mots (titre ou résumé).",
+    "exclure": [
+      "recette",
+      "critique gastronomique",
+      "guide michelin",
+      "ouverture d'un restaurant",
+      "top 10",
+      "bon plan"
+    ]
   }
 }

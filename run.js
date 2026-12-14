@@ -23,6 +23,7 @@ const arg = (nom) => { const i = process.argv.indexOf(nom); return i > 0 ? proce
   const dateRef = new Date(semaine);
   const { secteurs } = lire('config/secteurs.json');
   const { poles } = lire('config/poles.json');
+  const benchmarks = lire('config/benchmarks.json');
 
   // 1. Indicateurs FEC
   if (arg('--fec')) {
@@ -31,7 +32,7 @@ const arg = (nom) => { const i = process.argv.indexOf(nom); return i > 0 ? proce
   }
   const fec = lire('data/indicateurs_fec.json');
   const clients = lire('data/clients.json');
-  let profils = clients.map((c) => construireProfil(c, fec[c.code] || [], secteurs));
+  let profils = clients.map((c) => construireProfil(c, fec[c.code] || [], secteurs, benchmarks));
 
   // RGPD : pour une diffusion hors cabinet, remplace les codes dossier par un pseudonyme (HMAC-SHA256).
   // Avec VEILLE_SEL défini, le cabinet retrouve le même pseudonyme à chaque édition ; sans, le lien est perdu.

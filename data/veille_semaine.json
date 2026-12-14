@@ -1,468 +1,1054 @@
 {
-  "semaine": "2026-12-14",
-  "_note": "Veille saisie à partir des abonnements du cabinet (#Documentation) et de sources publiques. Résumés rédigés par le cabinet. statut : en_vigueur | projet | jurisprudence | conjoncture. importance : 1 (info) à 3 (action requise). declencheurs : profils clients concernés (voir src/profil.js).",
-  "items": [
-    {
-      "id": "smic-dec-2026",
-      "titre": "SMIC : +1,6 % au 1er décembre 2026, revalorisation de janvier encore à calculer",
-      "source": { "nom": "L'Essentiel de l'éco", "reference": "Mise à jour du 1er décembre 2026", "url": "https://lessentieldeleco.fr/9925-smic-montant-calcul-cout/" },
-      "datePublication": "2026-12-01", "statut": "en_vigueur", "importance": 3,
-      "secteurs": ["*"], "poles": { "social_paie": 1, "droit_social": 0.3, "comptabilite": 0.3 },
-      "dateApplication": "2026-12-01",
-      "angles": {
-        "economique": "Hausse directe du coût horaire dans un secteur où la masse salariale pèse 25 à 50 % du CA. La restauration collective signale déjà une pression sur ses contrats à prix fermes.",
-        "fiscal": "Aucun.",
-        "social": "La revalorisation prévue en janvier est avancée d'un mois et majorée d'un coup de pouce d'environ 0,6 point. Le montant au 1er janvier 2027 dépend du calcul légal de mi-décembre. Paies de décembre à contrôler.",
-        "juridique": "Vérifier que les minima conventionnels restent au-dessus du SMIC.",
-        "dateApplication": "1er décembre 2026 ; nouveau point au 1er janvier 2027."
-      },
-      "action": "Contrôler les taux horaires des paies de décembre ; simuler le surcoût annuel par client.",
-      "declencheurs": ["masse_salariale"]
-    },
-    {
-      "id": "hcr-grille-nov-2026",
-      "titre": "HCR : nouvelle grille de salaires minimaux étendue, applicable depuis le 1er novembre 2026",
-      "source": { "nom": "Éditions Tissot / GHR", "reference": "Avenant salaires étendu par arrêté du 12 octobre 2026", "url": "https://www.editions-tissot.fr/actualite/droit-du-travail/hotels-cafes-restaurants-revalorisation-des-salaires-minimaux-au-1er-novembre-2026" },
-      "datePublication": "2026-10-20", "statut": "en_vigueur", "importance": 3,
-      "secteurs": ["5610A", "5630Z", "5621Z", "5510Z"], "ccn": "HCR",
-      "poles": { "social_paie": 1, "droit_social": 0.7 },
-      "dateApplication": "2026-11-01",
-      "angles": {
-        "economique": "La grille précédente datait de 2024 ; le rattrapage augmente le coût des premiers niveaux.",
-        "fiscal": "Aucun.",
-        "social": "Grille opposable à tous les employeurs HCR. Tous les minima sont au moins égaux au SMIC à la date d'entrée en vigueur. Rappels de salaire possibles sur novembre.",
-        "juridique": "Avenant étendu : applicable même aux entreprises non adhérentes d'une organisation signataire.",
-        "dateApplication": "1er novembre 2026."
-      },
-      "action": "Vérifier la paie de novembre des clients HCR ; recontrôler les premiers échelons après la hausse du SMIC du 1er décembre.",
-      "declencheurs": ["masse_salariale"]
-    },
-    {
-      "id": "titres-restaurant-reforme",
-      "titre": "Titres-restaurant : réforme en cours, fin du papier et usage en supermarché pérennisé",
-      "source": { "nom": "Vie-publique.fr / info.gouv.fr", "reference": "Proposition de loi adoptée en 1re lecture par l'Assemblée nationale le 12 octobre 2026", "url": "https://www.vie-publique.fr/loi/304942-moderniser-et-reequilibrer-le-titre-restaurant-proposition-de-loi" },
-      "datePublication": "2026-10-12", "statut": "projet", "importance": 3,
-      "secteurs": ["5610A", "5610B", "5610C", "1071C"],
-      "poles": { "comptabilite": 0.7, "social_paie": 0.6, "juridique": 0.4 },
-      "dateApplication": "2027-01-01",
-      "angles": {
-        "economique": "La possibilité de payer ses courses en supermarché, prévue jusqu'au 31 décembre 2026, serait rendue permanente : la concurrence de la grande distribution sur le déjeuner reste forte.",
-        "fiscal": "Aucun changement annoncé sur l'exonération employeur.",
-        "social": "Pour les clients employeurs : choix d'un émetteur dématérialisé, usage possible le dimanche.",
-        "juridique": "Texte non définitif (navette parlementaire). Selon les annonces, seuls les titres dématérialisés resteraient valables début 2027.",
-        "dateApplication": "1er janvier 2027 annoncé ; fin du papier courant 2027 selon le texte final."
-      },
-      "action": "Identifier les clients dont une part significative du CA est encaissée en titres-restaurant ; préparer le rapprochement des encaissements dématérialisés et la revue des commissions.",
-      "declencheurs": ["titres_restaurant"]
-    },
-    {
-      "id": "facturation-electronique",
-      "titre": "Facturation électronique : réception obligatoire depuis septembre 2026, émission et e-reporting des PME au 1er septembre 2027",
-      "source": { "nom": "Lefebvre Dalloz – BF 12/26 ; impots.gouv.fr", "reference": "BOI-TVA-DECLA-20-30-50 et s. du 14-10-2026 (commentaires e-reporting)", "url": "https://www.impots.gouv.fr/foire-aux-questions-je-decouvre-la-facturation-electronique" },
-      "datePublication": "2026-10-14", "statut": "en_vigueur", "importance": 3,
-      "secteurs": ["*"],
-      "poles": { "comptabilite": 1, "fiscal": 0.8 },
-      "dateApplication": "2027-09-01",
-      "angles": {
-        "economique": "Coût d'abonnement à une plateforme agréée ; gain de temps à terme sur la saisie.",
-        "fiscal": "Les ventes B2C des restaurants relèvent de l'e-reporting (données de transaction et de paiement). Les ventes B2B (traiteurs, collective) devront être facturées électroniquement.",
-        "social": "Aucun.",
-        "juridique": "Réception obligatoire pour toutes les entreprises depuis le 1er septembre 2026. L'administration a publié ses commentaires sur l'e-reporting.",
-        "dateApplication": "Émission et e-reporting des PME et TPE : 1er septembre 2027."
-      },
-      "action": "Cartographier les flux B2B et B2C par client ; proposer le choix et le paramétrage de la plateforme agréée.",
-      "declencheurs": ["b2b", "b2c"]
-    },
-    {
-      "id": "bulletin-paie-2027",
-      "titre": "Nouveau modèle de bulletin de paie obligatoire au 1er janvier 2027",
-      "source": { "nom": "Entreprendre.Service-Public.gouv.fr", "reference": "Actualité A18500 (arrêté du 11 août 2025)", "url": "https://entreprendre.service-public.gouv.fr/actualites/A18500" },
-      "datePublication": "2025-08-14", "statut": "en_vigueur", "importance": 2,
-      "secteurs": ["*"], "poles": { "social_paie": 1 },
-      "dateApplication": "2027-01-01",
-      "angles": {
-        "economique": "Aucun.",
-        "fiscal": "Aucun.",
-        "social": "Fin du modèle transitoire : toutes les paies de janvier 2027 devront suivre le modèle définitif.",
-        "juridique": "Obligation pour tout employeur, quel que soit l'effectif.",
-        "dateApplication": "1er janvier 2027."
-      },
-      "action": "Vérifier le paramétrage du logiciel de paie avant la paie de janvier.",
-      "declencheurs": ["masse_salariale"]
-    },
-    {
-      "id": "pass-2027",
-      "titre": "Plafond de la sécurité sociale porté à 4 075 € par mois en 2027",
-      "source": { "nom": "Lefebvre Dalloz – Bulletin des associations", "reference": "Novembre 2026, rubrique collaborateurs", "url": "" },
-      "datePublication": "2026-11-15", "statut": "en_vigueur", "importance": 2,
-      "secteurs": ["*"], "poles": { "social_paie": 1 },
-      "dateApplication": "2027-01-01",
-      "angles": {
-        "economique": "Aucun.",
-        "fiscal": "Sert de seuil à plusieurs régimes (dont l'imposition des indemnités de rupture prévue par le PLF 2027).",
-        "social": "Mise à jour des tranches de cotisations et des plafonds d'exonération.",
-        "juridique": "Aucun.",
-        "dateApplication": "1er janvier 2027."
-      },
-      "action": "Mettre à jour les paramètres de paie 2027.",
-      "declencheurs": ["masse_salariale"]
-    },
-    {
-      "id": "ij-atmp-plafond",
-      "titre": "Indemnités journalières AT/MP : plafond abaissé depuis le 1er novembre 2026",
-      "source": { "nom": "Lefebvre Dalloz – BS 12/26", "reference": "Décret 2026-909 du 30-9-2026", "url": "" },
-      "datePublication": "2026-12-01", "statut": "en_vigueur", "importance": 2,
-      "secteurs": ["*"], "poles": { "social_paie": 1, "droit_social": 0.4 },
-      "dateApplication": "2026-11-01",
-      "angles": {
-        "economique": "Secteur exposé aux accidents du travail (coupures, brûlures, chutes) : coût accru des arrêts.",
-        "fiscal": "Aucun.",
-        "social": "Le salaire journalier retenu passe de 0,834 % à 0,226 % du plafond annuel : la part prise en charge par l'employeur (maintien de salaire) augmente.",
-        "juridique": "Aucun.",
-        "dateApplication": "Arrêts indemnisés depuis le 1er novembre 2026."
-      },
-      "action": "Recalculer le maintien de salaire sur les arrêts AT/MP en cours.",
-      "declencheurs": ["masse_salariale"]
-    },
-    {
-      "id": "atmp-taux-unique",
-      "titre": "Tarification AT/MP : taux unique automatique par catégorie de risque à partir de 2027",
-      "source": { "nom": "Lefebvre Dalloz – BS 12/26", "reference": "Décret 2026-951 du 13-10-2026", "url": "" },
-      "datePublication": "2026-12-01", "statut": "en_vigueur", "importance": 1,
-      "secteurs": ["*"], "poles": { "social_paie": 1 },
-      "dateApplication": "2027-01-01",
-      "angles": {
-        "economique": "Neutre en moyenne ; effet selon la sinistralité de chaque établissement.",
-        "fiscal": "Aucun.",
-        "social": "Les entreprises en tarification mixte ou individuelle se voient appliquer un taux commun à leurs établissements de même risque, sans option.",
-        "juridique": "Aucun.",
-        "dateApplication": "2027."
-      },
-      "action": "Contrôler les notifications de taux 2027 des clients multi-établissements.",
-      "declencheurs": ["grande_structure"]
-    },
-    {
-      "id": "prime-transport-2026",
-      "titre": "Prime transport / carburant : plafond d'exonération relevé à 1 000 € pour 2026",
-      "source": { "nom": "Lefebvre Dalloz – BS 12/26 et FR 38/26", "reference": "Décrets 2026-973 et 2026-974 du 20-10-2026 ; PLF 2027 art. 2", "url": "" },
-      "datePublication": "2026-10-21", "statut": "en_vigueur", "importance": 2,
-      "secteurs": ["*"], "poles": { "social_paie": 1, "fiscal": 0.3 },
-      "dateApplication": "2026-12-31",
-      "angles": {
-        "economique": "Levier de rémunération nette à coût social réduit, dans un secteur en tension de recrutement.",
-        "fiscal": "Le PLF 2027 étendrait l'exonération d'impôt sur le revenu pour 2026.",
-        "social": "Plafonds d'exonération de cotisations relevés à 1 000 € pour l'année 2026 uniquement.",
-        "juridique": "Aucun.",
-        "dateApplication": "Primes versées au titre de 2026 : décision avant la dernière paie de l'année."
-      },
-      "action": "Proposer la prime aux clients employeurs avant la paie de décembre.",
-      "declencheurs": ["masse_salariale"]
-    },
-    {
-      "id": "aide-apprentissage",
-      "titre": "Aide à l'embauche d'apprentis : contrats à démarrer avant le 1er janvier 2027, reconduction 2027 en préparation",
-      "source": { "nom": "economie.gouv.fr / Éditions Tissot", "reference": "Décret 2026-168 du 6 mars 2026 ; projet de décret 2027", "url": "https://www.editions-tissot.fr/actualite/droit-du-travail/aide-a-lapprentissage-2027-ce-qui-se-prepare" },
-      "datePublication": "2026-11-12", "statut": "en_vigueur", "importance": 2,
-      "secteurs": ["*"], "poles": { "social_paie": 1, "droit_social": 0.3 },
-      "dateApplication": "2026-12-31",
-      "angles": {
-        "economique": "Réduit le coût d'un recrutement sur des métiers en tension (cuisine, service).",
-        "fiscal": "Aucun.",
-        "social": "Aide exceptionnelle pour les contrats conclus depuis le 8 mars 2026 dont l'exécution débute avant le 1er janvier 2027. Montant selon l'effectif et le diplôme ; versée la première année.",
-        "juridique": "Reconduction 2027 dans les mêmes conditions annoncée mais non publiée.",
-        "dateApplication": "Début d'exécution avant le 1er janvier 2027 pour le dispositif actuel."
-      },
-      "action": "Signaler l'échéance aux clients qui recrutent ; suivre la publication du décret 2027.",
-      "declencheurs": ["croissance", "masse_salariale"]
-    },
-    {
-      "id": "pourboires-2028",
-      "titre": "Pourboires : exonération fiscale et sociale prolongée jusqu'au 31 décembre 2028",
-      "source": { "nom": "BOFiP / CMS Francis Lefebvre", "reference": "Loi 2026-103 du 19-2-2026 de finances pour 2026, art. 5", "url": "https://bofip.impots.gouv.fr/node/377304" },
-      "datePublication": "2026-04-07", "statut": "en_vigueur", "importance": 2,
-      "secteurs": ["5610A", "5630Z", "5510Z", "5621Z"], "poles": { "social_paie": 1, "fiscal": 0.3 },
-      "dateApplication": "2026-01-01",
-      "angles": {
-        "economique": "Complément de revenu des salariés en contact avec la clientèle ; argument de recrutement.",
-        "fiscal": "Exonération d'impôt sur le revenu pour les pourboires de 2026, 2027 et 2028.",
-        "social": "Exonération de cotisations sous conditions de rémunération du salarié.",
-        "juridique": "Les pourboires versés par carte et reversés par l'employeur sont couverts.",
-        "dateApplication": "Périodes d'emploi du 1er janvier 2026 au 31 décembre 2028."
-      },
-      "action": "Vérifier le traitement en paie des pourboires reversés par carte bancaire.",
-      "declencheurs": ["service_a_table"]
-    },
-    {
-      "id": "plf2027-pacte-papin",
-      "titre": "PLF 2027 « Pacte Papin » : rachat par les salariés à droits réduits et suramortissement pour les reprises de PME 2027-2029",
-      "source": { "nom": "Lefebvre Dalloz – Feuillet rapide FR 38/26 (spécial PLF 2027)", "reference": "Projet art. 10 ; inf. 9, 16 et 38", "url": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17B3210.html" },
-      "datePublication": "2026-10-09", "statut": "projet", "importance": 3,
-      "secteurs": ["*"], "poles": { "fiscal": 1, "juridique": 0.8, "comptabilite": 0.4 },
-      "dateApplication": "2027-01-01",
-      "angles": {
-        "economique": "Secteur à forte rotation des fonds de commerce ; ces mesures baissent le coût d'une reprise, en particulier par les salariés.",
-        "fiscal": "Pour le salarié repreneur, droits de mutation ramenés à 0,1 % sur l'acquisition du fonds de commerce ou des parts sociales (au lieu de 3 % pour les parts et jusqu'à 5 % pour un fonds). Suramortissement d'une partie des investissements réalisés dans les premiers mois de la reprise (PME d'au moins 5 ans, activité poursuivie 5 ans). Abattement dirigeant doublé pour le cédant.",
-        "social": "Rachat par les salariés encouragé.",
-        "juridique": "Conditions de cession : à titre onéreux, totalité des titres ou plus de 50 % des droits de vote, cédant sans fonction après la cession.",
-        "dateApplication": "Reprises du 1er janvier 2027 au 31 décembre 2029, sous réserve du vote."
-      },
-      "action": "Repérer les dirigeants proches de la cession et les projets de reprise ; reporter si possible la signature après le 1er janvier 2027.",
-      "declencheurs": ["transmission"]
-    },
-    {
-      "id": "plf2027-indemnites-rupture",
-      "titre": "PLF 2027 : indemnités de rupture imposables au-delà d'un plafond de la sécurité sociale",
-      "source": { "nom": "Lefebvre Dalloz – Feuillet rapide FR 38/26", "reference": "Projet art. 2, I-B ; inf. 4", "url": "" },
-      "datePublication": "2026-10-09", "statut": "projet", "importance": 2,
-      "secteurs": ["*"], "poles": { "droit_social": 0.8, "fiscal": 0.6, "social_paie": 0.5 },
-      "dateApplication": "2026-01-01",
-      "angles": {
-        "economique": "Renchérit les ruptures négociées pour les salariés.",
-        "fiscal": "Toute indemnité de rupture serait soumise à l'impôt sur le revenu au-delà du plafond annuel, quelle que soit sa nature, dès les revenus 2026.",
-        "social": "À intégrer dans les simulations de ruptures conventionnelles.",
-        "juridique": "Mesure en discussion au Parlement.",
-        "dateApplication": "Imposition des revenus de 2026 si adoptée."
-      },
-      "action": "Informer les clients qui envisagent des ruptures en fin d'année.",
-      "declencheurs": ["difficulte"]
-    },
-    {
-      "id": "plf2027-controle-fec",
-      "titre": "PLF 2027 : contrôle des comptabilités informatisées entièrement dématérialisé",
-      "source": { "nom": "Lefebvre Dalloz – Feuillet rapide FR 38/26", "reference": "Projet art. 31 ; inf. 44", "url": "" },
-      "datePublication": "2026-10-09", "statut": "projet", "importance": 1,
-      "secteurs": ["*"], "poles": { "comptabilite": 1, "fiscal": 0.6 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "Aucun.",
-        "fiscal": "Les résultats des traitements informatiques seraient communiqués uniquement sous forme dématérialisée. Le texte renverrait aux règles d'enregistrement du PCG pour le FEC, sans numéro d'article.",
-        "social": "Aucun.",
-        "juridique": "Un arrêté fixerait les normes de production des copies de fichiers.",
-        "dateApplication": "À la publication de la loi et de l'arrêté."
-      },
-      "action": "Contrôler la conformité des FEC produits par le cabinet (voir anomalies de dates relevées sur deux dossiers).",
-      "declencheurs": []
-    },
-    {
-      "id": "acompte-is-15-dec",
-      "titre": "IS : dernier acompte de l'exercice au plus tard le 15 décembre",
-      "source": { "nom": "Lefebvre Dalloz – Feuillet rapide FR 45/26", "reference": "Suivi pratique, inf. 17", "url": "" },
-      "datePublication": "2026-11-26", "statut": "en_vigueur", "importance": 2,
-      "secteurs": ["*"], "poles": { "fiscal": 1, "comptabilite": 0.4 },
-      "dateApplication": "2026-12-15",
-      "angles": {
-        "economique": "Sortie de trésorerie de mi-décembre.",
-        "fiscal": "Acompte dû pour les sociétés à l'IS clôturant au 31 décembre. Modulation possible si le résultat attendu baisse.",
-        "social": "Aucun.",
-        "juridique": "Aucun.",
-        "dateApplication": "15 décembre 2026."
-      },
-      "action": "Contrôler les acomptes des clients bénéficiaires clôturant au 31/12.",
-      "declencheurs": ["cloture_decembre"]
-    },
-    {
-      "id": "cca-taux-t3-2026",
-      "titre": "Comptes courants d'associés : taux maximal d'intérêts déductibles de 4,63 % (T3 2026)",
-      "source": { "nom": "Lefebvre Dalloz – BF 12/26", "reference": "Avis ECOT2625422V du 25-9-2026", "url": "" },
-      "datePublication": "2026-12-01", "statut": "en_vigueur", "importance": 1,
-      "secteurs": ["*"], "poles": { "fiscal": 0.8, "comptabilite": 0.6 },
-      "dateApplication": "2026-09-30",
-      "angles": {
-        "economique": "Aucun.",
-        "fiscal": "Taux plafond de déduction des intérêts versés aux associés pour les exercices clos au troisième trimestre.",
-        "social": "Aucun.",
-        "juridique": "Aucun.",
-        "dateApplication": "Exercices clos entre juillet et septembre 2026."
-      },
-      "action": "Appliquer le taux aux clôtures de juillet à septembre (plusieurs dossiers clôturent au 30/09).",
-      "declencheurs": ["cloture_t3"]
-    },
-    {
-      "id": "bail-clause-indexation",
-      "titre": "Bail commercial : la hausse automatique de loyer sans durée ni plafond est réputée non écrite",
-      "source": { "nom": "Lefebvre Dalloz – RJDA 12/26", "reference": "Cass. 3e civ. 3-9-2026 n° 25-14.904 FS-B", "url": "" },
-      "datePublication": "2026-12-01", "statut": "jurisprudence", "importance": 2,
-      "secteurs": ["*"], "poles": { "juridique": 1 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "Le loyer est le deuxième poste de charges fixes d'un restaurant.",
-        "fiscal": "Aucun.",
-        "social": "Aucun.",
-        "juridique": "Une clause d'augmentation forfaitaire et automatique, sans limite de durée ni plafond, est une clause de révision à la seule hausse : elle est réputée non écrite.",
-        "dateApplication": "Immédiate (jurisprudence)."
-      },
-      "action": "Proposer un audit des baux aux clients dont les loyers pèsent le plus.",
-      "declencheurs": ["loyer"]
-    },
-    {
-      "id": "licenciement-eco-ca",
-      "titre": "Licenciement économique : une baisse de CA sur la durée légale ne suffit pas",
-      "source": { "nom": "Lefebvre Dalloz – RJS 12/26", "reference": "Cass. soc. 7-10-2026 n° 25-10.107 FS-B", "url": "" },
-      "datePublication": "2026-12-01", "statut": "jurisprudence", "importance": 2,
-      "secteurs": ["*"], "poles": { "droit_social": 1 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "Concerne les clients dont l'activité recule.",
-        "fiscal": "Aucun.",
-        "social": "Le juge doit vérifier que la baisse est assez importante pour justifier la suppression de poste.",
-        "juridique": "Le seul critère du nombre de trimestres de baisse ne sécurise plus le motif.",
-        "dateApplication": "Immédiate (jurisprudence)."
-      },
-      "action": "Documenter l'ampleur de la baisse avant toute procédure chez les clients en recul.",
-      "declencheurs": ["difficulte"]
-    },
-    {
-      "id": "inaptitude-reclassement",
-      "titre": "Inaptitude : le refus d'un poste conforme peut suffire à épuiser l'obligation de reclassement",
-      "source": { "nom": "Lefebvre Dalloz – RJS 12/26", "reference": "Cass. soc. 30-9-2026 n° 25-17.448 F-D", "url": "" },
-      "datePublication": "2026-12-01", "statut": "jurisprudence", "importance": 1,
-      "secteurs": ["*"], "poles": { "droit_social": 1 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "Aucun.",
-        "fiscal": "Aucun.",
-        "social": "Le poste proposé doit respecter le Code du travail et les préconisations du médecin du travail.",
-        "juridique": "L'employeur est alors présumé avoir rempli son obligation.",
-        "dateApplication": "Immédiate (jurisprudence)."
-      },
-      "action": "Mettre à jour la trame de procédure d'inaptitude.",
-      "declencheurs": []
-    },
-    {
-      "id": "livreurs-travail-dissimule",
-      "titre": "Livreurs indépendants : une plateforme condamnée pour travail dissimulé",
-      "source": { "nom": "Lefebvre Dalloz – BS 12/26", "reference": "Cass. crim. 6-10-2026 n° 24-86.715 F-B", "url": "" },
-      "datePublication": "2026-12-01", "statut": "jurisprudence", "importance": 2,
-      "secteurs": ["5610C", "5610A"], "poles": { "droit_social": 0.9, "juridique": 0.5 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "La livraison pèse de plus en plus dans le CA de la restauration rapide.",
-        "fiscal": "Aucun.",
-        "social": "Les critères classiques du lien de subordination s'appliquent aux livreurs.",
-        "juridique": "Risque de requalification pour un restaurant qui fait travailler des livreurs indépendants en direct.",
-        "dateApplication": "Immédiate (jurisprudence)."
-      },
-      "action": "Interroger les clients qui livrent sur leur organisation (plateforme ou livreurs en direct).",
-      "declencheurs": ["livraison"]
-    },
-    {
-      "id": "cp-maladie-assiette",
-      "titre": "Congés payés : l'indemnité intègre 80 % du salaire théorique des périodes de maladie",
-      "source": { "nom": "Lefebvre Dalloz – Feuillet rapide FR 45/26", "reference": "Rubrique Paie, inf. 13", "url": "" },
-      "datePublication": "2026-11-26", "statut": "jurisprudence", "importance": 2,
-      "secteurs": ["*"], "poles": { "social_paie": 1, "droit_social": 0.4 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "Coût supplémentaire pour les employeurs à fort absentéisme.",
-        "fiscal": "Aucun.",
-        "social": "La méthode du dixième doit intégrer 80 % du salaire qu'aurait perçu le salarié pendant ses arrêts maladie.",
-        "juridique": "Aucun.",
-        "dateApplication": "Immédiate."
-      },
-      "action": "Vérifier le paramétrage de l'indemnité de CP dans le logiciel de paie.",
-      "declencheurs": ["masse_salariale"]
-    },
-    {
-      "id": "conjoncture-ca-t3",
-      "titre": "Restauration traditionnelle : chiffre d'affaires moyen en baisse de 9,7 % au troisième trimestre",
-      "source": { "nom": "Vinetur (données UMIH)", "reference": "Publication du 11 décembre 2026", "url": "https://www.vinetur.com/fr/20261211113094/average-revenue-at-frances-traditional-restaurants-fell-97-in-the-third-quarter.html" },
-      "datePublication": "2026-12-11", "statut": "conjoncture", "importance": 3,
-      "secteurs": ["5610A", "5630Z"], "poles": { "comptabilite": 0.7, "juridique": 0.3, "fiscal": 0.2 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "Recul sur un an plus marqué qu'au trimestre précédent (-6,6 %), sur un échantillon de plus de 22 000 restaurants, dans les 15 régions observées.",
-        "fiscal": "Moduler les acomptes d'IS si le résultat baisse.",
-        "social": "Pression sur les effectifs et les heures.",
-        "juridique": "Anticiper les procédures de prévention (mandat ad hoc, conciliation).",
-        "dateApplication": "Sans objet."
-      },
-      "action": "Établir un prévisionnel de trésorerie pour les clients traditionnels en recul.",
-      "declencheurs": ["difficulte"]
-    },
-    {
-      "id": "defaillances-chr",
-      "titre": "Défaillances : +7,3 % sur un an dans l'hébergement-restauration, la restauration rapide se dégrade plus vite",
-      "source": { "nom": "Vinetur (données FailliteTracker)", "reference": "Publication du 26 novembre 2026", "url": "https://www.vinetur.com/fr/pdf/112025/french-hospitality-business-failures-rose-to-9474-up-563-from-2019.pdf" },
-      "datePublication": "2026-11-26", "statut": "conjoncture", "importance": 3,
-      "secteurs": ["5610A", "5610C", "5630Z", "5510Z"], "poles": { "comptabilite": 0.7, "juridique": 0.5 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "Sur les 12 mois à fin octobre : 3 856 défaillances en restauration traditionnelle (+4,4 %) et 3 565 en restauration rapide (+9,0 %). Deux procédures sur trois aboutissent directement à une liquidation.",
-        "fiscal": "Aucun.",
-        "social": "Aucun.",
-        "juridique": "L'entrée en procédure se fait tard : la prévention doit commencer avant la cessation des paiements.",
-        "dateApplication": "Sans objet."
-      },
-      "action": "Lancer une revue des clients aux indicateurs dégradés (EBE négatif, trésorerie en baisse).",
-      "declencheurs": ["difficulte"]
-    },
-    {
-      "id": "couts-hotrec",
-      "titre": "Europe : les coûts des denrées restent la première inquiétude des restaurateurs",
-      "source": { "nom": "Vinetur (enquête HOTREC)", "reference": "Publication du 7 décembre 2026", "url": "https://www.vinetur.com/fr/20261207112757/69-of-european-restaurant-operators-surveyed-cite-food-and-drink-costs-as-a-concern.html" },
-      "datePublication": "2026-12-07", "statut": "conjoncture", "importance": 1,
-      "secteurs": ["5610A", "5610C", "5621Z", "5629A", "5629B", "5630Z"], "poles": { "comptabilite": 0.5 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "69 % des restaurateurs interrogés citent les achats de denrées et boissons, 63 % les salaires et charges.",
-        "fiscal": "Aucun.",
-        "social": "Aucun.",
-        "juridique": "Aucun.",
-        "dateApplication": "Sans objet."
-      },
-      "action": "Suivre le taux de marge matière des clients au-dessus de 45 %.",
-      "declencheurs": ["tension_matiere"]
-    },
-    {
-      "id": "rapide-parts-de-marche",
-      "titre": "La restauration rapide continue de gagner des parts de marché sur la restauration à table",
-      "source": { "nom": "Xerfi", "reference": "Étude « Les enseignes de restauration rapide à l'horizon 2030 »", "url": "https://www.xerfi.com/presentationetude/la-restauration-rapide_sme115" },
-      "datePublication": "2026-11-01", "statut": "conjoncture", "importance": 1,
-      "secteurs": ["5610C", "5610A"], "poles": { "comptabilite": 0.4 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "Marché d'environ 41 Md€ porté par la vente à emporter et la livraison, mais défaillances en hausse : croissance et fragilité coexistent.",
-        "fiscal": "Aucun.",
-        "social": "Aucun.",
-        "juridique": "Aucun.",
-        "dateApplication": "Sans objet."
-      },
-      "action": "Accompagner le financement des clients en croissance.",
-      "declencheurs": ["croissance"]
-    },
-    {
-      "id": "origine-poissons-restaurants",
-      "titre": "Loi d'urgence agricole : affichage de l'origine des poissons et mollusques étendu aux restaurants",
-      "source": { "nom": "Ministère de l'Agriculture", "reference": "Communiqué du 19 août 2026 (loi promulguée le 18 août 2026)", "url": "https://agriculture.gouv.fr/telecharger/155597" },
-      "datePublication": "2026-08-19", "statut": "en_vigueur", "importance": 2,
-      "secteurs": ["5610A", "5610C", "5621Z", "5629A", "5629B"], "poles": { "juridique": 1 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "Coût de traçabilité fournisseurs, valorisation possible des approvisionnements français.",
-        "fiscal": "Aucun.",
-        "social": "Aucun.",
-        "juridique": "Origine des poissons et mollusques à afficher en restaurant ; la loi prévoit aussi une transparence sur l'origine des achats pour certains restaurants commerciaux. Modalités selon les textes d'application.",
-        "dateApplication": "Selon décrets d'application (à suivre)."
-      },
-      "action": "Informer les clients concernés ; suivre la parution des décrets.",
-      "declencheurs": []
-    },
-    {
-      "id": "cession-fonds-deprecie",
-      "titre": "Cession d'un fonds commercial déprécié : traitement comptable et fiscal",
-      "source": { "nom": "Lefebvre Dalloz – Feuillet rapide comptable FRC 11/26", "reference": "p. 12", "url": "" },
-      "datePublication": "2026-11-15", "statut": "en_vigueur", "importance": 1,
-      "secteurs": ["*"], "poles": { "comptabilite": 0.8, "fiscal": 0.6 },
-      "dateApplication": null,
-      "angles": {
-        "economique": "Cas fréquent en restauration (fonds acquis cher, valeur en baisse).",
-        "fiscal": "Articulation entre reprise de dépréciation et plus ou moins-value de cession.",
-        "social": "Aucun.",
-        "juridique": "Aucun.",
-        "dateApplication": "Sans objet."
-      },
-      "action": "Utiliser la fiche pour les dossiers de cession de fonds.",
-      "declencheurs": ["transmission"]
-    }
-  ]
+ "semaine": "2026-12-14",
+ "_note": "Veille saisie à partir des abonnements du cabinet (#Documentation) et de sources publiques. Résumés rédigés par le cabinet. statut : en_vigueur | projet | jurisprudence | conjoncture. importance : 1 (info) à 3 (action requise). declencheurs : profils clients concernés (voir src/profil.js).",
+ "items": [
+  {
+   "id": "smic-dec-2026",
+   "titre": "SMIC : +1,6 % au 1er décembre 2026, revalorisation de janvier encore à calculer",
+   "source": {
+    "nom": "L'Essentiel de l'éco",
+    "reference": "Mise à jour du 1er décembre 2026",
+    "url": "https://lessentieldeleco.fr/9925-smic-montant-calcul-cout/"
+   },
+   "datePublication": "2026-12-01",
+   "statut": "en_vigueur",
+   "importance": 3,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 1,
+    "droit_social": 0.3,
+    "comptabilite": 0.3
+   },
+   "dateApplication": "2026-12-01",
+   "angles": {
+    "economique": "Hausse directe du coût horaire dans un secteur où la masse salariale pèse 25 à 50 % du CA. La restauration collective signale déjà une pression sur ses contrats à prix fermes.",
+    "fiscal": "Aucun.",
+    "social": "La revalorisation prévue en janvier est avancée d'un mois et majorée d'un coup de pouce d'environ 0,6 point. Le montant au 1er janvier 2027 dépend du calcul légal de mi-décembre. Paies de décembre à contrôler.",
+    "juridique": "Vérifier que les minima conventionnels restent au-dessus du SMIC.",
+    "dateApplication": "1er décembre 2026 ; nouveau point au 1er janvier 2027."
+   },
+   "action": "Contrôler les taux horaires des paies de décembre ; simuler le surcoût annuel par client.",
+   "declencheurs": [
+    "masse_salariale"
+   ]
+  },
+  {
+   "id": "hcr-grille-nov-2026",
+   "titre": "HCR : nouvelle grille de salaires minimaux étendue, applicable depuis le 1er novembre 2026",
+   "source": {
+    "nom": "Éditions Tissot / GHR",
+    "reference": "Avenant salaires étendu par arrêté du 12 octobre 2026",
+    "url": "https://www.editions-tissot.fr/actualite/droit-du-travail/hotels-cafes-restaurants-revalorisation-des-salaires-minimaux-au-1er-novembre-2026"
+   },
+   "datePublication": "2026-10-20",
+   "statut": "en_vigueur",
+   "importance": 3,
+   "secteurs": [
+    "5610A",
+    "5630Z",
+    "5621Z",
+    "5510Z"
+   ],
+   "ccn": "HCR",
+   "poles": {
+    "social_paie": 1,
+    "droit_social": 0.7
+   },
+   "dateApplication": "2026-11-01",
+   "angles": {
+    "economique": "La grille précédente datait de 2024 ; le rattrapage augmente le coût des premiers niveaux.",
+    "fiscal": "Aucun.",
+    "social": "Grille opposable à tous les employeurs HCR. Tous les minima sont au moins égaux au SMIC à la date d'entrée en vigueur. Rappels de salaire possibles sur novembre.",
+    "juridique": "Avenant étendu : applicable même aux entreprises non adhérentes d'une organisation signataire.",
+    "dateApplication": "1er novembre 2026."
+   },
+   "action": "Vérifier la paie de novembre des clients HCR ; recontrôler les premiers échelons après la hausse du SMIC du 1er décembre.",
+   "declencheurs": [
+    "masse_salariale"
+   ]
+  },
+  {
+   "id": "titres-restaurant-reforme",
+   "titre": "Titres-restaurant : réforme en cours, fin du papier et usage en supermarché pérennisé",
+   "source": {
+    "nom": "Vie-publique.fr / info.gouv.fr",
+    "reference": "Proposition de loi adoptée en 1re lecture par l'Assemblée nationale le 12 octobre 2026",
+    "url": "https://www.vie-publique.fr/loi/304942-moderniser-et-reequilibrer-le-titre-restaurant-proposition-de-loi"
+   },
+   "datePublication": "2026-10-12",
+   "statut": "projet",
+   "importance": 3,
+   "secteurs": [
+    "5610A",
+    "5610B",
+    "5610C",
+    "1071C"
+   ],
+   "poles": {
+    "comptabilite": 0.7,
+    "social_paie": 0.6,
+    "juridique": 0.4
+   },
+   "dateApplication": "2027-01-01",
+   "angles": {
+    "economique": "La possibilité de payer ses courses en supermarché, prévue jusqu'au 31 décembre 2026, serait rendue permanente : la concurrence de la grande distribution sur le déjeuner reste forte.",
+    "fiscal": "Aucun changement annoncé sur l'exonération employeur.",
+    "social": "Pour les clients employeurs : choix d'un émetteur dématérialisé, usage possible le dimanche.",
+    "juridique": "Texte non définitif (navette parlementaire). Selon les annonces, seuls les titres dématérialisés resteraient valables début 2027.",
+    "dateApplication": "1er janvier 2027 annoncé ; fin du papier courant 2027 selon le texte final."
+   },
+   "action": "Identifier les clients dont une part significative du CA est encaissée en titres-restaurant ; préparer le rapprochement des encaissements dématérialisés et la revue des commissions.",
+   "declencheurs": [
+    "titres_restaurant"
+   ]
+  },
+  {
+   "id": "facturation-electronique",
+   "titre": "Facturation électronique : réception obligatoire depuis septembre 2026, émission et e-reporting des PME au 1er septembre 2027",
+   "source": {
+    "nom": "Lefebvre Dalloz – BF 12/26 ; impots.gouv.fr",
+    "reference": "BOI-TVA-DECLA-20-30-50 et s. du 14-10-2026 (commentaires e-reporting)",
+    "url": "https://www.impots.gouv.fr/foire-aux-questions-je-decouvre-la-facturation-electronique"
+   },
+   "datePublication": "2026-10-14",
+   "statut": "en_vigueur",
+   "importance": 3,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "comptabilite": 1,
+    "fiscal": 0.8
+   },
+   "dateApplication": "2027-09-01",
+   "angles": {
+    "economique": "Coût d'abonnement à une plateforme agréée ; gain de temps à terme sur la saisie.",
+    "fiscal": "Les ventes B2C des restaurants relèvent de l'e-reporting (données de transaction et de paiement). Les ventes B2B (traiteurs, collective) devront être facturées électroniquement.",
+    "social": "Aucun.",
+    "juridique": "Réception obligatoire pour toutes les entreprises depuis le 1er septembre 2026. L'administration a publié ses commentaires sur l'e-reporting.",
+    "dateApplication": "Émission et e-reporting des PME et TPE : 1er septembre 2027."
+   },
+   "action": "Cartographier les flux B2B et B2C par client ; proposer le choix et le paramétrage de la plateforme agréée.",
+   "declencheurs": [
+    "b2b",
+    "b2c"
+   ]
+  },
+  {
+   "id": "bulletin-paie-2027",
+   "titre": "Nouveau modèle de bulletin de paie obligatoire au 1er janvier 2027",
+   "source": {
+    "nom": "Entreprendre.Service-Public.gouv.fr",
+    "reference": "Actualité A18500 (arrêté du 11 août 2025)",
+    "url": "https://entreprendre.service-public.gouv.fr/actualites/A18500"
+   },
+   "datePublication": "2025-08-14",
+   "statut": "en_vigueur",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 1
+   },
+   "dateApplication": "2027-01-01",
+   "angles": {
+    "economique": "Aucun.",
+    "fiscal": "Aucun.",
+    "social": "Fin du modèle transitoire : toutes les paies de janvier 2027 devront suivre le modèle définitif.",
+    "juridique": "Obligation pour tout employeur, quel que soit l'effectif.",
+    "dateApplication": "1er janvier 2027."
+   },
+   "action": "Vérifier le paramétrage du logiciel de paie avant la paie de janvier.",
+   "declencheurs": [
+    "masse_salariale"
+   ]
+  },
+  {
+   "id": "pass-2027",
+   "titre": "Plafond de la sécurité sociale porté à 4 075 € par mois en 2027",
+   "source": {
+    "nom": "Lefebvre Dalloz – Bulletin des associations",
+    "reference": "Novembre 2026, rubrique collaborateurs",
+    "url": ""
+   },
+   "datePublication": "2026-11-15",
+   "statut": "en_vigueur",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 1
+   },
+   "dateApplication": "2027-01-01",
+   "angles": {
+    "economique": "Aucun.",
+    "fiscal": "Sert de seuil à plusieurs régimes (dont l'imposition des indemnités de rupture prévue par le PLF 2027).",
+    "social": "Mise à jour des tranches de cotisations et des plafonds d'exonération.",
+    "juridique": "Aucun.",
+    "dateApplication": "1er janvier 2027."
+   },
+   "action": "Mettre à jour les paramètres de paie 2027.",
+   "declencheurs": [
+    "masse_salariale"
+   ]
+  },
+  {
+   "id": "ij-atmp-plafond",
+   "titre": "Indemnités journalières AT/MP : plafond abaissé depuis le 1er novembre 2026",
+   "source": {
+    "nom": "Lefebvre Dalloz – BS 12/26",
+    "reference": "Décret 2026-909 du 30-9-2026",
+    "url": ""
+   },
+   "datePublication": "2026-12-01",
+   "statut": "en_vigueur",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 1,
+    "droit_social": 0.4
+   },
+   "dateApplication": "2026-11-01",
+   "angles": {
+    "economique": "Secteur exposé aux accidents du travail (coupures, brûlures, chutes) : coût accru des arrêts.",
+    "fiscal": "Aucun.",
+    "social": "Le salaire journalier retenu passe de 0,834 % à 0,226 % du plafond annuel : la part prise en charge par l'employeur (maintien de salaire) augmente.",
+    "juridique": "Aucun.",
+    "dateApplication": "Arrêts indemnisés depuis le 1er novembre 2026."
+   },
+   "action": "Recalculer le maintien de salaire sur les arrêts AT/MP en cours.",
+   "declencheurs": [
+    "masse_salariale"
+   ]
+  },
+  {
+   "id": "atmp-taux-unique",
+   "titre": "Tarification AT/MP : taux unique automatique par catégorie de risque à partir de 2027",
+   "source": {
+    "nom": "Lefebvre Dalloz – BS 12/26",
+    "reference": "Décret 2026-951 du 13-10-2026",
+    "url": ""
+   },
+   "datePublication": "2026-12-01",
+   "statut": "en_vigueur",
+   "importance": 1,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 1
+   },
+   "dateApplication": "2027-01-01",
+   "angles": {
+    "economique": "Neutre en moyenne ; effet selon la sinistralité de chaque établissement.",
+    "fiscal": "Aucun.",
+    "social": "Les entreprises en tarification mixte ou individuelle se voient appliquer un taux commun à leurs établissements de même risque, sans option.",
+    "juridique": "Aucun.",
+    "dateApplication": "2027."
+   },
+   "action": "Contrôler les notifications de taux 2027 des clients multi-établissements.",
+   "declencheurs": [
+    "grande_structure"
+   ]
+  },
+  {
+   "id": "prime-transport-2026",
+   "titre": "Prime transport / carburant : plafond d'exonération relevé à 1 000 € pour 2026",
+   "source": {
+    "nom": "Lefebvre Dalloz – BS 12/26 et FR 38/26",
+    "reference": "Décrets 2026-973 et 2026-974 du 20-10-2026 ; PLF 2027 art. 2",
+    "url": ""
+   },
+   "datePublication": "2026-10-21",
+   "statut": "en_vigueur",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 1,
+    "fiscal": 0.3
+   },
+   "dateApplication": "2026-12-31",
+   "angles": {
+    "economique": "Levier de rémunération nette à coût social réduit, dans un secteur en tension de recrutement.",
+    "fiscal": "Le PLF 2027 étendrait l'exonération d'impôt sur le revenu pour 2026.",
+    "social": "Plafonds d'exonération de cotisations relevés à 1 000 € pour l'année 2026 uniquement.",
+    "juridique": "Aucun.",
+    "dateApplication": "Primes versées au titre de 2026 : décision avant la dernière paie de l'année."
+   },
+   "action": "Proposer la prime aux clients employeurs avant la paie de décembre.",
+   "declencheurs": [
+    "masse_salariale"
+   ]
+  },
+  {
+   "id": "aide-apprentissage",
+   "titre": "Aide à l'embauche d'apprentis : contrats à démarrer avant le 1er janvier 2027, reconduction 2027 en préparation",
+   "source": {
+    "nom": "economie.gouv.fr / Éditions Tissot",
+    "reference": "Décret 2026-168 du 6 mars 2026 ; projet de décret 2027",
+    "url": "https://www.editions-tissot.fr/actualite/droit-du-travail/aide-a-lapprentissage-2027-ce-qui-se-prepare"
+   },
+   "datePublication": "2026-11-12",
+   "statut": "en_vigueur",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 1,
+    "droit_social": 0.3
+   },
+   "dateApplication": "2026-12-31",
+   "angles": {
+    "economique": "Réduit le coût d'un recrutement sur des métiers en tension (cuisine, service).",
+    "fiscal": "Aucun.",
+    "social": "Aide exceptionnelle pour les contrats conclus depuis le 8 mars 2026 dont l'exécution débute avant le 1er janvier 2027. Montant selon l'effectif et le diplôme ; versée la première année.",
+    "juridique": "Reconduction 2027 dans les mêmes conditions annoncée mais non publiée.",
+    "dateApplication": "Début d'exécution avant le 1er janvier 2027 pour le dispositif actuel."
+   },
+   "action": "Signaler l'échéance aux clients qui recrutent ; suivre la publication du décret 2027.",
+   "declencheurs": [
+    "croissance",
+    "masse_salariale"
+   ]
+  },
+  {
+   "id": "pourboires-2028",
+   "titre": "Pourboires : exonération fiscale et sociale prolongée jusqu'au 31 décembre 2028",
+   "source": {
+    "nom": "BOFiP / CMS Francis Lefebvre",
+    "reference": "Loi 2026-103 du 19-2-2026 de finances pour 2026, art. 5",
+    "url": "https://bofip.impots.gouv.fr/node/377304"
+   },
+   "datePublication": "2026-04-07",
+   "statut": "en_vigueur",
+   "importance": 2,
+   "secteurs": [
+    "5610A",
+    "5630Z",
+    "5510Z",
+    "5621Z"
+   ],
+   "poles": {
+    "social_paie": 1,
+    "fiscal": 0.3
+   },
+   "dateApplication": "2026-01-01",
+   "angles": {
+    "economique": "Complément de revenu des salariés en contact avec la clientèle ; argument de recrutement.",
+    "fiscal": "Exonération d'impôt sur le revenu pour les pourboires de 2026, 2027 et 2028.",
+    "social": "Exonération de cotisations sous conditions de rémunération du salarié.",
+    "juridique": "Les pourboires versés par carte et reversés par l'employeur sont couverts.",
+    "dateApplication": "Périodes d'emploi du 1er janvier 2026 au 31 décembre 2028."
+   },
+   "action": "Vérifier le traitement en paie des pourboires reversés par carte bancaire.",
+   "declencheurs": [
+    "service_a_table"
+   ]
+  },
+  {
+   "id": "plf2027-pacte-papin",
+   "titre": "PLF 2027 « Pacte Papin » : rachat par les salariés à droits réduits et suramortissement pour les reprises de PME 2027-2029",
+   "source": {
+    "nom": "Lefebvre Dalloz – Feuillet rapide FR 38/26 (spécial PLF 2027)",
+    "reference": "Projet art. 10 ; inf. 9, 16 et 38",
+    "url": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17B3210.html"
+   },
+   "datePublication": "2026-10-09",
+   "statut": "projet",
+   "importance": 3,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "fiscal": 1,
+    "juridique": 0.8,
+    "comptabilite": 0.4
+   },
+   "dateApplication": "2027-01-01",
+   "angles": {
+    "economique": "Secteur à forte rotation des fonds de commerce ; ces mesures baissent le coût d'une reprise, en particulier par les salariés.",
+    "fiscal": "Pour le salarié repreneur, droits de mutation ramenés à 0,1 % sur l'acquisition du fonds de commerce ou des parts sociales (au lieu de 3 % pour les parts et jusqu'à 5 % pour un fonds). Suramortissement d'une partie des investissements réalisés dans les premiers mois de la reprise (PME d'au moins 5 ans, activité poursuivie 5 ans). Abattement dirigeant doublé pour le cédant.",
+    "social": "Rachat par les salariés encouragé.",
+    "juridique": "Conditions de cession : à titre onéreux, totalité des titres ou plus de 50 % des droits de vote, cédant sans fonction après la cession.",
+    "dateApplication": "Reprises du 1er janvier 2027 au 31 décembre 2029, sous réserve du vote."
+   },
+   "action": "Repérer les dirigeants proches de la cession et les projets de reprise ; reporter si possible la signature après le 1er janvier 2027.",
+   "declencheurs": [
+    "transmission"
+   ]
+  },
+  {
+   "id": "plf2027-indemnites-rupture",
+   "titre": "PLF 2027 : indemnités de rupture imposables au-delà d'un plafond de la sécurité sociale",
+   "source": {
+    "nom": "Lefebvre Dalloz – Feuillet rapide FR 38/26",
+    "reference": "Projet art. 2, I-B ; inf. 4",
+    "url": ""
+   },
+   "datePublication": "2026-10-09",
+   "statut": "projet",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "droit_social": 0.8,
+    "fiscal": 0.6,
+    "social_paie": 0.5
+   },
+   "dateApplication": "2026-01-01",
+   "angles": {
+    "economique": "Renchérit les ruptures négociées pour les salariés.",
+    "fiscal": "Toute indemnité de rupture serait soumise à l'impôt sur le revenu au-delà du plafond annuel, quelle que soit sa nature, dès les revenus 2026.",
+    "social": "À intégrer dans les simulations de ruptures conventionnelles.",
+    "juridique": "Mesure en discussion au Parlement.",
+    "dateApplication": "Imposition des revenus de 2026 si adoptée."
+   },
+   "action": "Informer les clients qui envisagent des ruptures en fin d'année.",
+   "declencheurs": [
+    "difficulte"
+   ]
+  },
+  {
+   "id": "plf2027-controle-fec",
+   "titre": "PLF 2027 : contrôle des comptabilités informatisées entièrement dématérialisé",
+   "source": {
+    "nom": "Lefebvre Dalloz – Feuillet rapide FR 38/26",
+    "reference": "Projet art. 31 ; inf. 44",
+    "url": ""
+   },
+   "datePublication": "2026-10-09",
+   "statut": "projet",
+   "importance": 1,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "comptabilite": 1,
+    "fiscal": 0.6
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Aucun.",
+    "fiscal": "Les résultats des traitements informatiques seraient communiqués uniquement sous forme dématérialisée. Le texte renverrait aux règles d'enregistrement du PCG pour le FEC, sans numéro d'article.",
+    "social": "Aucun.",
+    "juridique": "Un arrêté fixerait les normes de production des copies de fichiers.",
+    "dateApplication": "À la publication de la loi et de l'arrêté."
+   },
+   "action": "Contrôler la conformité des FEC produits par le cabinet (voir anomalies de dates relevées sur deux dossiers).",
+   "declencheurs": []
+  },
+  {
+   "id": "acompte-is-15-dec",
+   "titre": "IS : dernier acompte de l'exercice au plus tard le 15 décembre",
+   "source": {
+    "nom": "Lefebvre Dalloz – Feuillet rapide FR 45/26",
+    "reference": "Suivi pratique, inf. 17",
+    "url": ""
+   },
+   "datePublication": "2026-11-26",
+   "statut": "en_vigueur",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "fiscal": 1,
+    "comptabilite": 0.4
+   },
+   "dateApplication": "2026-12-15",
+   "angles": {
+    "economique": "Sortie de trésorerie de mi-décembre.",
+    "fiscal": "Acompte dû pour les sociétés à l'IS clôturant au 31 décembre. Modulation possible si le résultat attendu baisse.",
+    "social": "Aucun.",
+    "juridique": "Aucun.",
+    "dateApplication": "15 décembre 2026."
+   },
+   "action": "Contrôler les acomptes des clients bénéficiaires clôturant au 31/12.",
+   "declencheurs": [
+    "cloture_decembre"
+   ]
+  },
+  {
+   "id": "cca-taux-t3-2026",
+   "titre": "Comptes courants d'associés : taux maximal d'intérêts déductibles de 4,63 % (T3 2026)",
+   "source": {
+    "nom": "Lefebvre Dalloz – BF 12/26",
+    "reference": "Avis ECOT2625422V du 25-9-2026",
+    "url": ""
+   },
+   "datePublication": "2026-12-01",
+   "statut": "en_vigueur",
+   "importance": 1,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "fiscal": 0.8,
+    "comptabilite": 0.6
+   },
+   "dateApplication": "2026-09-30",
+   "angles": {
+    "economique": "Aucun.",
+    "fiscal": "Taux plafond de déduction des intérêts versés aux associés pour les exercices clos au troisième trimestre.",
+    "social": "Aucun.",
+    "juridique": "Aucun.",
+    "dateApplication": "Exercices clos entre juillet et septembre 2026."
+   },
+   "action": "Appliquer le taux aux clôtures de juillet à septembre (plusieurs dossiers clôturent au 30/09).",
+   "declencheurs": [
+    "cloture_t3"
+   ]
+  },
+  {
+   "id": "bail-clause-indexation",
+   "titre": "Bail commercial : la hausse automatique de loyer sans durée ni plafond est réputée non écrite",
+   "source": {
+    "nom": "Lefebvre Dalloz – RJDA 12/26",
+    "reference": "Cass. 3e civ. 3-9-2026 n° 25-14.904 FS-B",
+    "url": ""
+   },
+   "datePublication": "2026-12-01",
+   "statut": "jurisprudence",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "juridique": 1
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Le loyer est le deuxième poste de charges fixes d'un restaurant.",
+    "fiscal": "Aucun.",
+    "social": "Aucun.",
+    "juridique": "Une clause d'augmentation forfaitaire et automatique, sans limite de durée ni plafond, est une clause de révision à la seule hausse : elle est réputée non écrite.",
+    "dateApplication": "Immédiate (jurisprudence)."
+   },
+   "action": "Proposer un audit des baux aux clients dont les loyers pèsent le plus.",
+   "declencheurs": [
+    "loyer"
+   ]
+  },
+  {
+   "id": "licenciement-eco-ca",
+   "titre": "Licenciement économique : une baisse de CA sur la durée légale ne suffit pas",
+   "source": {
+    "nom": "Lefebvre Dalloz – RJS 12/26",
+    "reference": "Cass. soc. 7-10-2026 n° 25-10.107 FS-B",
+    "url": ""
+   },
+   "datePublication": "2026-12-01",
+   "statut": "jurisprudence",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "droit_social": 1
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Concerne les clients dont l'activité recule.",
+    "fiscal": "Aucun.",
+    "social": "Le juge doit vérifier que la baisse est assez importante pour justifier la suppression de poste.",
+    "juridique": "Le seul critère du nombre de trimestres de baisse ne sécurise plus le motif.",
+    "dateApplication": "Immédiate (jurisprudence)."
+   },
+   "action": "Documenter l'ampleur de la baisse avant toute procédure chez les clients en recul.",
+   "declencheurs": [
+    "difficulte"
+   ]
+  },
+  {
+   "id": "inaptitude-reclassement",
+   "titre": "Inaptitude : le refus d'un poste conforme peut suffire à épuiser l'obligation de reclassement",
+   "source": {
+    "nom": "Lefebvre Dalloz – RJS 12/26",
+    "reference": "Cass. soc. 30-9-2026 n° 25-17.448 F-D",
+    "url": ""
+   },
+   "datePublication": "2026-12-01",
+   "statut": "jurisprudence",
+   "importance": 1,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "droit_social": 1
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Aucun.",
+    "fiscal": "Aucun.",
+    "social": "Le poste proposé doit respecter le Code du travail et les préconisations du médecin du travail.",
+    "juridique": "L'employeur est alors présumé avoir rempli son obligation.",
+    "dateApplication": "Immédiate (jurisprudence)."
+   },
+   "action": "Mettre à jour la trame de procédure d'inaptitude.",
+   "declencheurs": []
+  },
+  {
+   "id": "livreurs-travail-dissimule",
+   "titre": "Livreurs indépendants : une plateforme condamnée pour travail dissimulé",
+   "source": {
+    "nom": "Lefebvre Dalloz – BS 12/26",
+    "reference": "Cass. crim. 6-10-2026 n° 24-86.715 F-B",
+    "url": ""
+   },
+   "datePublication": "2026-12-01",
+   "statut": "jurisprudence",
+   "importance": 2,
+   "secteurs": [
+    "5610C",
+    "5610A"
+   ],
+   "poles": {
+    "droit_social": 0.9,
+    "juridique": 0.5
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "La livraison pèse de plus en plus dans le CA de la restauration rapide.",
+    "fiscal": "Aucun.",
+    "social": "Les critères classiques du lien de subordination s'appliquent aux livreurs.",
+    "juridique": "Risque de requalification pour un restaurant qui fait travailler des livreurs indépendants en direct.",
+    "dateApplication": "Immédiate (jurisprudence)."
+   },
+   "action": "Interroger les clients qui livrent sur leur organisation (plateforme ou livreurs en direct).",
+   "declencheurs": [
+    "livraison"
+   ]
+  },
+  {
+   "id": "cp-maladie-assiette",
+   "titre": "Congés payés : l'indemnité intègre 80 % du salaire théorique des périodes de maladie",
+   "source": {
+    "nom": "Lefebvre Dalloz – Feuillet rapide FR 45/26",
+    "reference": "Rubrique Paie, inf. 13",
+    "url": ""
+   },
+   "datePublication": "2026-11-26",
+   "statut": "jurisprudence",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 1,
+    "droit_social": 0.4
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Coût supplémentaire pour les employeurs à fort absentéisme.",
+    "fiscal": "Aucun.",
+    "social": "La méthode du dixième doit intégrer 80 % du salaire qu'aurait perçu le salarié pendant ses arrêts maladie.",
+    "juridique": "Aucun.",
+    "dateApplication": "Immédiate."
+   },
+   "action": "Vérifier le paramétrage de l'indemnité de CP dans le logiciel de paie.",
+   "declencheurs": [
+    "masse_salariale"
+   ]
+  },
+  {
+   "id": "conjoncture-ca-t3",
+   "titre": "Restauration traditionnelle : chiffre d'affaires moyen en baisse de 9,7 % au troisième trimestre",
+   "source": {
+    "nom": "Vinetur (données UMIH)",
+    "reference": "Publication du 11 décembre 2026",
+    "url": "https://www.vinetur.com/fr/20261211113094/average-revenue-at-frances-traditional-restaurants-fell-97-in-the-third-quarter.html"
+   },
+   "datePublication": "2026-12-11",
+   "statut": "conjoncture",
+   "importance": 3,
+   "secteurs": [
+    "5610A",
+    "5630Z"
+   ],
+   "poles": {
+    "comptabilite": 0.7,
+    "juridique": 0.3,
+    "fiscal": 0.2
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Recul sur un an plus marqué qu'au trimestre précédent (-6,6 %), sur un échantillon de plus de 22 000 restaurants, dans les 15 régions observées.",
+    "fiscal": "Moduler les acomptes d'IS si le résultat baisse.",
+    "social": "Pression sur les effectifs et les heures.",
+    "juridique": "Anticiper les procédures de prévention (mandat ad hoc, conciliation).",
+    "dateApplication": "Sans objet."
+   },
+   "action": "Établir un prévisionnel de trésorerie pour les clients traditionnels en recul.",
+   "declencheurs": [
+    "difficulte"
+   ]
+  },
+  {
+   "id": "defaillances-chr",
+   "titre": "Défaillances : +7,3 % sur un an dans l'hébergement-restauration, la restauration rapide se dégrade plus vite",
+   "source": {
+    "nom": "Vinetur (données FailliteTracker)",
+    "reference": "Publication du 26 novembre 2026",
+    "url": "https://www.vinetur.com/fr/pdf/112025/french-hospitality-business-failures-rose-to-9474-up-563-from-2019.pdf"
+   },
+   "datePublication": "2026-11-26",
+   "statut": "conjoncture",
+   "importance": 3,
+   "secteurs": [
+    "5610A",
+    "5610C",
+    "5630Z",
+    "5510Z"
+   ],
+   "poles": {
+    "comptabilite": 0.7,
+    "juridique": 0.5
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Sur les 12 mois à fin octobre : 3 856 défaillances en restauration traditionnelle (+4,4 %) et 3 565 en restauration rapide (+9,0 %). Deux procédures sur trois aboutissent directement à une liquidation.",
+    "fiscal": "Aucun.",
+    "social": "Aucun.",
+    "juridique": "L'entrée en procédure se fait tard : la prévention doit commencer avant la cessation des paiements.",
+    "dateApplication": "Sans objet."
+   },
+   "action": "Lancer une revue des clients aux indicateurs dégradés (EBE négatif, trésorerie en baisse).",
+   "declencheurs": [
+    "difficulte"
+   ]
+  },
+  {
+   "id": "couts-hotrec",
+   "titre": "Europe : les coûts des denrées restent la première inquiétude des restaurateurs",
+   "source": {
+    "nom": "Vinetur (enquête HOTREC)",
+    "reference": "Publication du 7 décembre 2026",
+    "url": "https://www.vinetur.com/fr/20261207112757/69-of-european-restaurant-operators-surveyed-cite-food-and-drink-costs-as-a-concern.html"
+   },
+   "datePublication": "2026-12-07",
+   "statut": "conjoncture",
+   "importance": 1,
+   "secteurs": [
+    "5610A",
+    "5610C",
+    "5621Z",
+    "5629A",
+    "5629B",
+    "5630Z"
+   ],
+   "poles": {
+    "comptabilite": 0.5
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "69 % des restaurateurs interrogés citent les achats de denrées et boissons, 63 % les salaires et charges.",
+    "fiscal": "Aucun.",
+    "social": "Aucun.",
+    "juridique": "Aucun.",
+    "dateApplication": "Sans objet."
+   },
+   "action": "Suivre le taux de marge matière des clients au-dessus de 45 %.",
+   "declencheurs": [
+    "tension_matiere"
+   ]
+  },
+  {
+   "id": "rapide-parts-de-marche",
+   "titre": "La restauration rapide continue de gagner des parts de marché sur la restauration à table",
+   "source": {
+    "nom": "Xerfi",
+    "reference": "Étude « Les enseignes de restauration rapide à l'horizon 2030 »",
+    "url": "https://www.xerfi.com/presentationetude/la-restauration-rapide_sme115"
+   },
+   "datePublication": "2026-11-01",
+   "statut": "conjoncture",
+   "importance": 1,
+   "secteurs": [
+    "5610C",
+    "5610A"
+   ],
+   "poles": {
+    "comptabilite": 0.4
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Marché d'environ 41 Md€ porté par la vente à emporter et la livraison, mais défaillances en hausse : croissance et fragilité coexistent.",
+    "fiscal": "Aucun.",
+    "social": "Aucun.",
+    "juridique": "Aucun.",
+    "dateApplication": "Sans objet."
+   },
+   "action": "Accompagner le financement des clients en croissance.",
+   "declencheurs": [
+    "croissance"
+   ]
+  },
+  {
+   "id": "origine-poissons-restaurants",
+   "titre": "Loi d'urgence agricole : affichage de l'origine des poissons et mollusques étendu aux restaurants",
+   "source": {
+    "nom": "Ministère de l'Agriculture",
+    "reference": "Communiqué du 19 août 2026 (loi promulguée le 18 août 2026)",
+    "url": "https://agriculture.gouv.fr/telecharger/155597"
+   },
+   "datePublication": "2026-08-19",
+   "statut": "en_vigueur",
+   "importance": 2,
+   "secteurs": [
+    "5610A",
+    "5610C",
+    "5621Z",
+    "5629A",
+    "5629B"
+   ],
+   "poles": {
+    "juridique": 1
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Coût de traçabilité fournisseurs, valorisation possible des approvisionnements français.",
+    "fiscal": "Aucun.",
+    "social": "Aucun.",
+    "juridique": "Origine des poissons et mollusques à afficher en restaurant ; la loi prévoit aussi une transparence sur l'origine des achats pour certains restaurants commerciaux. Modalités selon les textes d'application.",
+    "dateApplication": "Selon décrets d'application (à suivre)."
+   },
+   "action": "Informer les clients concernés ; suivre la parution des décrets.",
+   "declencheurs": []
+  },
+  {
+   "id": "cession-fonds-deprecie",
+   "titre": "Cession d'un fonds commercial déprécié : traitement comptable et fiscal",
+   "source": {
+    "nom": "Lefebvre Dalloz – Feuillet rapide comptable FRC 11/26",
+    "reference": "p. 12",
+    "url": ""
+   },
+   "datePublication": "2026-11-15",
+   "statut": "en_vigueur",
+   "importance": 1,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "comptabilite": 0.8,
+    "fiscal": 0.6
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Cas fréquent en restauration (fonds acquis cher, valeur en baisse).",
+    "fiscal": "Articulation entre reprise de dépréciation et plus ou moins-value de cession.",
+    "social": "Aucun.",
+    "juridique": "Aucun.",
+    "dateApplication": "Sans objet."
+   },
+   "action": "Utiliser la fiche pour les dossiers de cession de fonds.",
+   "declencheurs": [
+    "transmission"
+   ]
+  },
+  {
+   "id": "urssaf-inondations-npdc",
+   "titre": "Inondations dans le Nord-Pas-de-Calais : l'URSSAF ouvre des mesures exceptionnelles pour les entreprises touchées",
+   "source": {
+    "nom": "Éditions Tissot (mesures URSSAF)",
+    "reference": "Publié le 23/11/2026, mis à jour le 24/11/2026",
+    "url": "https://www.editions-tissot.fr/actualite/droit-du-travail/inondations-lurssaf-met-en-place-des-mesures-exceptionnelles-pour-les-entreprises-touchees"
+   },
+   "datePublication": "2026-11-23",
+   "statut": "en_vigueur",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 1,
+    "comptabilite": 0.5
+   },
+   "dateApplication": "2026-11-17",
+   "angles": {
+    "economique": "Soulage la trésorerie des établissements sinistrés depuis le 17 novembre 2026.",
+    "fiscal": "Aucun.",
+    "social": "Tolérance sur les déclarations en retard, délais de paiement des cotisations sur demande, majorations et pénalités remises d'office. Indépendants : aide d'urgence du CPSTI jusqu'à 2 000 €.",
+    "juridique": "Demande par messagerie URSSAF (« Déclarer une situation exceptionnelle ») ou au 3957.",
+    "dateApplication": "Depuis le 17 novembre 2026 ; aucune date limite publiée."
+   },
+   "action": "Identifier les clients du Nord touchés par les inondations et déposer la demande de délai pour eux.",
+   "declencheurs": [
+    "difficulte"
+   ]
+  },
+  {
+   "id": "urssaf-doeth-arnaque",
+   "titre": "Alerte fraude : faux courrier URSSAF réclamant la contribution DOETH avant le 24 décembre 2026",
+   "source": {
+    "nom": "net-entreprises.fr (alerte URSSAF)",
+    "reference": "Contribution DOETH : attention aux courriers frauduleux",
+    "url": "https://www.net-entreprises.fr/contribution-doeth-attention-aux-courriers-frauduleux/"
+   },
+   "datePublication": "2026-11-27",
+   "statut": "en_vigueur",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 1,
+    "comptabilite": 0.6
+   },
+   "dateApplication": "2026-12-24",
+   "angles": {
+    "economique": "Risque de virement frauduleux pour les employeurs assujettis à l'OETH.",
+    "fiscal": "Aucun.",
+    "social": "Le courrier « DOETH – Année 2027 » demande un virement avant le 24 décembre 2026 ; il n'émane pas de l'URSSAF. Des appels téléphoniques l'accompagnent.",
+    "juridique": "Ne pas répondre ; signaler à l'URSSAF.",
+    "dateApplication": "Avant le 24 décembre 2026."
+   },
+   "action": "Prévenir les clients employeurs : aucun virement DOETH sur courrier ou appel ; transmettre tout courrier reçu au cabinet.",
+   "declencheurs": [
+    "masse_salariale"
+   ]
+  },
+  {
+   "id": "code-ape-naf2025",
+   "titre": "Nouveau code APE (nomenclature NAF 2025) au 1er janvier 2027",
+   "source": {
+    "nom": "Éditions Tissot",
+    "reference": "Publié le 20/11/2026",
+    "url": "https://www.editions-tissot.fr/actualite/droit-du-travail/nouveau-code-ape-au-1er-janvier-2027-il-est-grand-temps-de-se-preparer-au-changement"
+   },
+   "datePublication": "2026-11-20",
+   "statut": "en_vigueur",
+   "importance": 2,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 0.9,
+    "juridique": 0.5,
+    "comptabilite": 0.4
+   },
+   "dateApplication": "2027-01-01",
+   "angles": {
+    "economique": "Aucun.",
+    "fiscal": "Aucun.",
+    "social": "L'INSEE attribue automatiquement un nouveau code à chaque entreprise du répertoire Sirene (732 à 747 sous-classes). Le code figure sur le bulletin de paie : à mettre à jour avant la paie de janvier 2027.",
+    "juridique": "Le code aide à identifier la convention collective et l'OPCO, sans valeur juridique : l'activité réelle prime.",
+    "dateApplication": "1er janvier 2027."
+   },
+   "action": "Vérifier le nouveau code de chaque client et la cohérence avec sa convention collective ; mettre à jour le paramétrage paie et la table des secteurs de l'outil.",
+   "declencheurs": [
+    "masse_salariale"
+   ]
+  },
+  {
+   "id": "versement-mobilite-2027",
+   "titre": "Versement mobilité : changements de taux au 1er janvier 2027",
+   "source": {
+    "nom": "Éditions Tissot (circulaire URSSAF n° 2026-03)",
+    "reference": "Publié le 20/11/2026, mis à jour le 03/12/2026",
+    "url": "https://www.editions-tissot.fr/actualite/droit-du-travail/versement-mobilite-des-changements-applicables-au-1er-janvier"
+   },
+   "datePublication": "2026-11-20",
+   "statut": "en_vigueur",
+   "importance": 3,
+   "secteurs": [
+    "*"
+   ],
+   "poles": {
+    "social_paie": 1
+   },
+   "dateApplication": "2027-01-01",
+   "angles": {
+    "economique": "Variation du coût employeur selon l'autorité de mobilité.",
+    "fiscal": "Aucun.",
+    "social": "Le taux change dans une dizaine d'autorités organisatrices de mobilité ; l'URSSAF a complété la liste le 2 décembre 2026.",
+    "juridique": "Aucun.",
+    "dateApplication": "1er janvier 2027."
+   },
+   "action": "Contrôler le taux de versement mobilité paramétré pour chaque établissement employeur.",
+   "declencheurs": [
+    "masse_salariale"
+   ]
+  },
+  {
+   "id": "datagouv-parc-59-2026-12-14",
+   "titre": "Parc d'entreprises actives de la restauration dans le Nord (data.gouv.fr, relevé du 14 décembre 2026)",
+   "source": {
+    "nom": "data.gouv.fr – API Recherche d'entreprises (Sirene / RNE)",
+    "reference": "Relevé du 14/12/2026, filtre département 59, état actif",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?departement=59&activite_principale=56.10A&etat_administratif=A"
+   },
+   "datePublication": "2026-12-14",
+   "statut": "conjoncture",
+   "importance": 1,
+   "secteurs": [
+    "5610A",
+    "5610C",
+    "5621Z",
+    "5629A",
+    "5629B",
+    "5630Z"
+   ],
+   "poles": {
+    "comptabilite": 0.5,
+    "juridique": 0.3
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Entreprises actives dans le département 59 : restauration rapide (56.10C) 6 298 ; restauration traditionnelle (56.10A) 3 991 ; débits de boissons (56.30Z) 2 382 ; traiteurs (56.21Z) 835 ; restauration collective sous contrat (56.29B) 76 ; restauration collective (56.29A) 24. La restauration rapide pèse 46 % du parc local. Premier relevé : l'évolution sera calculée au prochain lancement.",
+    "fiscal": "Aucun.",
+    "social": "Aucun.",
+    "juridique": "Comptage par entreprise (siège), pas par établissement.",
+    "dateApplication": "Sans objet."
+   },
+   "action": "Situer le portefeuille dans le marché local ; cibler la prospection sur la restauration rapide, segment le plus nombreux.",
+   "declencheurs": [
+    "croissance"
+   ]
+  },
+  {
+   "id": "observatoire-oec-umih-2025",
+   "titre": "Observatoire OEC–UMIH 2025 : rentabilité en baisse, au moins un quart des restaurants déficitaires",
+   "source": {
+    "nom": "Ordre des experts-comptables et UMIH – Observatoire économique des secteurs d'activité 2025 (base Statexpert)",
+    "reference": "Fiches 56.10A et 56.10C, exercices 2023 à 2025",
+    "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf"
+   },
+   "datePublication": "2026-08-26",
+   "statut": "conjoncture",
+   "importance": 2,
+   "secteurs": [
+    "5610A",
+    "5610C"
+   ],
+   "poles": {
+    "comptabilite": 1,
+    "social_paie": 0.5
+   },
+   "dateApplication": null,
+   "angles": {
+    "economique": "Restauration traditionnelle : personnel 37,3 % du CA, EBE 8,5 %, résultat 4,5 %. Restauration rapide : personnel 28,3 %, EBE 10,7 %, résultat 3,9 %. Dans les deux secteurs, le premier quartile du résultat est négatif. Les Hauts-de-France figurent parmi les régions sous vigilance (restauration traditionnelle).",
+    "fiscal": "Aucun.",
+    "social": "Le poids du personnel est le premier écart entre clients d'un même secteur.",
+    "juridique": "Aucun.",
+    "dateApplication": "Sans objet."
+   },
+   "action": "Comparer chaque client aux ratios de son secteur (fiche client) et proposer un diagnostic aux écarts de plus de 3 points.",
+   "declencheurs": [
+    "ecart_personnel",
+    "ecart_matiere",
+    "excedent_tresorerie"
+   ]
+  }
+ ]
 }

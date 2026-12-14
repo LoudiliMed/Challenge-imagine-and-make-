@@ -1,0 +1,33 @@
+[
+ {
+  "date": "2026-12-14",
+  "departement": "59",
+  "source": "WebFetch API Recherche d'entreprises",
+  "naf": {
+   "5610A": {
+    "actives": 3991,
+    "fermees": null
+   },
+   "5610C": {
+    "actives": 6298,
+    "fermees": null
+   },
+   "5621Z": {
+    "actives": 835,
+    "fermees": null
+   },
+   "5629A": {
+    "actives": 24,
+    "fermees": null
+   },
+   "5629B": {
+    "actives": 76,
+    "fermees": null
+   },
+   "5630Z": {
+    "actives": 2382,
+    "fermees": null
+   }
+  }
+ }
+]

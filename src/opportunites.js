@@ -99,7 +99,35 @@ const REGLES = [
     signal: (p) => `Service à table (${p.libelleNaf}), ${p.etp} ETP estimés`,
     amorce: (p) => `Les pourboires restent exonérés d'impôt et de cotisations jusqu'à fin 2028, y compris lorsqu'ils sont payés par carte puis reversés. Nous mettons en place une procédure simple de collecte et de reversement en paie : un argument concret pour recruter.`,
   },
+  {
+    id: 'diagnostic-personnel', nature: 'favorable', force: (p) => p.declencheurs.ecart_personnel, item: 'observatoire-oec-umih-2025', pole: 'social_paie', type: 'nouvelle',
+    mission: 'Diagnostic de productivité : planning, CA par heure travaillée, organisation des services',
+    test: (p) => ecartDe(p, 'personnel') >= 0.05,
+    signal: (p) => `Personnel à ${pct(p.tauxMasse)} du CA contre ${pct(refDe(p, 'personnel'))} dans le secteur (+${pts(ecartDe(p, 'personnel'))})`,
+    gain: (p) => ecartDe(p, 'personnel') * p.ca,
+    amorce: (p) => `Vos frais de personnel représentent ${pct(p.tauxMasse)} de votre chiffre d'affaires. La moyenne de votre secteur est de ${pct(refDe(p, 'personnel'))} (Observatoire des experts-comptables 2025). Revenir à la moyenne représenterait environ ${eur(ecartDe(p, 'personnel') * p.ca)} par an. Nous vous proposons un diagnostic de vos plannings et de votre chiffre d'affaires par heure travaillée, avec un plan d'action chiffré.`,
+  },
+  {
+    id: 'ingenierie-carte', nature: 'favorable', force: (p) => p.declencheurs.ecart_matiere, item: 'observatoire-oec-umih-2025', pole: 'comptabilite', type: 'nouvelle',
+    mission: 'Ingénierie de la carte : fiches techniques, coût matière par plat, prix de vente',
+    test: (p) => ecartDe(p, 'matiere') >= 0.04,
+    signal: (p) => `Achats à ${pct(p.tauxMatiere)} du CA contre ${pct(refDe(p, 'matiere'))} dans le secteur (+${pts(ecartDe(p, 'matiere'))})`,
+    gain: (p) => ecartDe(p, 'matiere') * p.ca,
+    amorce: (p) => `Vos achats consommés représentent ${pct(p.tauxMatiere)} de votre chiffre d'affaires, contre ${pct(refDe(p, 'matiere'))} en moyenne dans votre secteur. L'écart vaut environ ${eur(ecartDe(p, 'matiere') * p.ca)} de marge par an. Nous établissons le coût matière de chaque plat, repérons les plats non rentables et ajustons la carte et les prix.`,
+  },
+  {
+    id: 'excedent-tresorerie', nature: 'favorable', force: (p) => p.declencheurs.excedent_tresorerie, item: 'observatoire-oec-umih-2025', pole: 'fiscal', type: 'nouvelle',
+    mission: 'Placement de la trésorerie excédentaire et rémunération du dirigeant',
+    test: (p) => p.declencheurs.excedent_tresorerie >= 0.3,
+    signal: (p) => `Trésorerie de ${eur(p.tresorerie)} en fin d'exercice, soit ${pct(p.tresorerie / p.ca)} du CA, exercice bénéficiaire`,
+    gain: () => 0,
+    amorce: (p) => `Votre trésorerie atteint ${eur(p.tresorerie)}, alors que la rentabilité du secteur baisse. Une partie peut être placée ou servir à optimiser votre rémunération (salaire, dividendes, épargne salariale). Nous vous présentons deux ou trois scénarios chiffrés.`,
+  },
 ];
+
+const refDe = (p, id) => { const l = p.bench && p.bench.lignes.find((x) => x.id === id); return l ? l.secteur : null; };
+const ecartDe = (p, id) => { const l = p.bench && p.bench.lignes.find((x) => x.id === id); return l && l.verdict !== 'à vérifier' ? l.ecart : 0; };
+const pts = (x) => `${(x * 100).toFixed(1).replace('.', ',')} pts`;
 
 function detecter(profils, matrice) {
   const res = [];
@@ -112,7 +140,7 @@ function detecter(profils, matrice) {
       // Pertinence de la piste = score de l'actualité pondéré par la force du signal FEC (de 50 % à 100 %)
       const pert = Math.round(scoreItem * (0.5 + 0.5 * r.force(p)));
       if (pert < SEUIL_PISTE) continue;
-      opps.push({ regle: r.id, item: r.item, pole: r.pole, type: r.type, nature: r.nature, mission: r.mission, signal: r.signal(p), amorce: r.amorce(p), pertinence: pert });
+      opps.push({ regle: r.id, item: r.item, pole: r.pole, type: r.type, nature: r.nature, mission: r.mission, signal: r.signal(p), amorce: r.amorce(p), gain: r.gain ? Math.round(r.gain(p)) : 0, pertinence: pert });
     }
     if (!opps.length) continue;
     opps.sort((a, b) => b.pertinence - a.pertinence);

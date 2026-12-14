@@ -21,6 +21,55 @@
   "partTitresRestaurant": 0.101,
   "partLoyer": 0.23,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.114,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.488,
+     "secteur": 0.3127,
+     "ecart": 0.176,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.065,
+     "secteur": 0.283,
+     "ecart": -0.218,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.114,
+     "secteur": 0.1071,
+     "ecart": 0.007,
+     "verdict": "proche"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.114,
+     "secteur": 0.0392,
+     "ecart": 0.075,
+     "verdict": "mieux"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0,
+     "secteur": 0.2476,
+     "ecart": -0.248,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 0.1,
   "investissements": 37981,
@@ -41,6 +90,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.69,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 1,
+   "excedent_tresorerie": 0,
    "cloture_t3": 1
   }
  },
@@ -66,6 +118,55 @@
   "partTitresRestaurant": 0.039,
   "partLoyer": 0.005,
   "commissionsLivraison": 0,
+  "tauxResultat": -0.039,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.083,
+     "secteur": 0.3127,
+     "ecart": -0.23,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.75,
+     "secteur": 0.283,
+     "ecart": 0.467,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": -0.069,
+     "secteur": 0.1071,
+     "ecart": -0.176,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": -0.039,
+     "secteur": 0.0392,
+     "ecart": -0.079,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0,
+     "secteur": 0.2476,
+     "ecart": -0.248,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 12,
   "etp": 1.2,
   "investissements": 0,
@@ -86,6 +187,9 @@
    "beneficiaire": 0,
    "tension_matiere": 0,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -113,6 +217,55 @@
   "partTitresRestaurant": 0.257,
   "partLoyer": 0.118,
   "commissionsLivraison": 8546,
+  "tauxResultat": 0.175,
+  "tauxDette": 0.044,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.396,
+     "secteur": 0.3127,
+     "ecart": 0.084,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.17,
+     "secteur": 0.283,
+     "ecart": -0.113,
+     "verdict": "mieux"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.221,
+     "secteur": 0.1071,
+     "ecart": 0.114,
+     "verdict": "mieux"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.175,
+     "secteur": 0.0392,
+     "ecart": 0.136,
+     "verdict": "mieux"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.044,
+     "secteur": 0.2476,
+     "ecart": -0.204,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 1.4,
   "investissements": 0,
@@ -133,6 +286,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.23,
    "cloture_decembre": 1,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0.54,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -161,6 +317,55 @@
   "partTitresRestaurant": 0,
   "partLoyer": 0.096,
   "commissionsLivraison": 0,
+  "tauxResultat": -1.685,
+  "tauxDette": -0.003,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 2.218,
+     "secteur": 0.3127,
+     "ecart": 1.906,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.083,
+     "secteur": 0.283,
+     "ecart": -0.2,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": -1.685,
+     "secteur": 0.1071,
+     "ecart": -1.792,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": -1.685,
+     "secteur": 0.0392,
+     "ecart": -1.725,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": -0.003,
+     "secteur": 0.2476,
+     "ecart": -0.25,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 1,
   "etp": 0.2,
   "investissements": 0,
@@ -181,6 +386,9 @@
    "beneficiaire": 0,
    "tension_matiere": 1,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -208,6 +416,55 @@
   "partTitresRestaurant": 0.046,
   "partLoyer": 0.174,
   "commissionsLivraison": 31,
+  "tauxResultat": -0.053,
+  "tauxDette": 0.068,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.28,
+     "secteur": 0.3071,
+     "ecart": -0.027,
+     "verdict": "proche"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.449,
+     "secteur": 0.3733,
+     "ecart": 0.075,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": -0.036,
+     "secteur": 0.0853,
+     "ecart": -0.121,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": -0.053,
+     "secteur": 0.045,
+     "ecart": -0.098,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.068,
+     "secteur": 0.314,
+     "ecart": -0.246,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 1,
   "etp": 2.4,
   "investissements": 0,
@@ -228,6 +485,9 @@
    "beneficiaire": 0,
    "tension_matiere": 0,
    "cloture_decembre": 0,
+   "ecart_personnel": 0.45,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -253,6 +513,55 @@
   "partTitresRestaurant": 0.006,
   "partLoyer": 0.003,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.283,
+  "tauxDette": -0.085,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.296,
+     "secteur": 0.3071,
+     "ecart": -0.011,
+     "verdict": "proche"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.363,
+     "secteur": 0.3733,
+     "ecart": -0.01,
+     "verdict": "proche"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.276,
+     "secteur": 0.0853,
+     "ecart": 0.191,
+     "verdict": "mieux"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.283,
+     "secteur": 0.045,
+     "ecart": 0.238,
+     "verdict": "mieux"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": -0.085,
+     "secteur": 0.314,
+     "ecart": -0.399,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 3.6,
   "investissements": 739,
@@ -273,6 +582,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0,
    "cloture_decembre": 1,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -300,6 +612,55 @@
   "partTitresRestaurant": 0.069,
   "partLoyer": 0.084,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.192,
+  "tauxDette": 0.016,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.373,
+     "secteur": 0.3127,
+     "ecart": 0.061,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.254,
+     "secteur": 0.283,
+     "ecart": -0.029,
+     "verdict": "proche"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.187,
+     "secteur": 0.1071,
+     "ecart": 0.08,
+     "verdict": "mieux"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.192,
+     "secteur": 0.0392,
+     "ecart": 0.153,
+     "verdict": "mieux"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.016,
+     "secteur": 0.2476,
+     "ecart": -0.231,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 1,
   "etp": 1.6,
   "investissements": 1691,
@@ -320,6 +681,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.12,
    "cloture_decembre": 1,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0.31,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -347,6 +711,55 @@
   "partTitresRestaurant": 0.008,
   "partLoyer": 0.102,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.063,
+  "tauxDette": 0.28,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.378,
+     "secteur": 0.3071,
+     "ecart": 0.071,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.411,
+     "secteur": 0.3733,
+     "ecart": 0.038,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.052,
+     "secteur": 0.0853,
+     "ecart": -0.033,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.063,
+     "secteur": 0.045,
+     "ecart": 0.018,
+     "verdict": "proche"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.28,
+     "secteur": 0.314,
+     "ecart": -0.034,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 1,
   "etp": 2.7,
   "investissements": 1224,
@@ -367,6 +780,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.14,
    "cloture_decembre": 1,
+   "ecart_personnel": 0.08,
+   "ecart_matiere": 0.41,
+   "excedent_tresorerie": 0.05,
    "cloture_t3": 0
   }
  },
@@ -392,6 +808,55 @@
   "partTitresRestaurant": 0.031,
   "partLoyer": 0.047,
   "commissionsLivraison": 80,
+  "tauxResultat": -0.038,
+  "tauxDette": 0.066,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.111,
+     "secteur": 0.3071,
+     "ecart": -0.196,
+     "verdict": "mieux"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.837,
+     "secteur": 0.3733,
+     "ecart": 0.463,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": -0.067,
+     "secteur": 0.0853,
+     "ecart": -0.152,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": -0.038,
+     "secteur": 0.045,
+     "ecart": -0.083,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.066,
+     "secteur": 0.314,
+     "ecart": -0.248,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 5,
   "etp": 15.6,
   "investissements": 128,
@@ -412,6 +877,9 @@
    "beneficiaire": 0,
    "tension_matiere": 0,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -437,6 +905,55 @@
   "partTitresRestaurant": 0.815,
   "partLoyer": 0.889,
   "commissionsLivraison": 0,
+  "tauxResultat": -3.081,
+  "tauxDette": 0.396,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 2.009,
+     "secteur": 0.3127,
+     "ecart": 1.696,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": -0.079,
+     "secteur": 0.283,
+     "ecart": -0.362,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": -3.078,
+     "secteur": 0.1071,
+     "ecart": -3.185,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": -3.081,
+     "secteur": 0.0392,
+     "ecart": -3.12,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.396,
+     "secteur": 0.2476,
+     "ecart": 0.148,
+     "verdict": "moins bien"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": -0.1,
   "investissements": 58054,
@@ -457,6 +974,9 @@
    "beneficiaire": 0,
    "tension_matiere": 1,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -482,6 +1002,55 @@
   "partTitresRestaurant": 0,
   "partLoyer": 0.16,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.012,
+  "tauxDette": 0.108,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.258,
+     "secteur": 0.3071,
+     "ecart": -0.049,
+     "verdict": "mieux"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.483,
+     "secteur": 0.3733,
+     "ecart": 0.109,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": -0.005,
+     "secteur": 0.0853,
+     "ecart": -0.09,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.012,
+     "secteur": 0.045,
+     "ecart": -0.033,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.108,
+     "secteur": 0.314,
+     "ecart": -0.206,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 22,
   "etp": 2,
   "investissements": 0,
@@ -502,6 +1071,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0,
    "cloture_decembre": 1,
+   "ecart_personnel": 0.79,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 1,
    "cloture_t3": 0
   }
  },
@@ -529,6 +1101,55 @@
   "partTitresRestaurant": 0.026,
   "partLoyer": 0.284,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.038,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.541,
+     "secteur": 0.3127,
+     "ecart": 0.228,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0,
+     "secteur": 0.283,
+     "ecart": -0.283,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.072,
+     "secteur": 0.1071,
+     "ecart": -0.035,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.038,
+     "secteur": 0.0392,
+     "ecart": -0.002,
+     "verdict": "proche"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0,
+     "secteur": 0.2476,
+     "ecart": -0.248,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 0,
   "investissements": 28781,
@@ -549,6 +1170,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.95,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 1,
+   "excedent_tresorerie": 0,
    "cloture_t3": 1
   }
  },
@@ -574,6 +1198,55 @@
   "partTitresRestaurant": 0,
   "partLoyer": 0.058,
   "commissionsLivraison": 0,
+  "tauxResultat": -0.24,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.8,
+     "secteur": 0.3127,
+     "ecart": 0.487,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.308,
+     "secteur": 0.283,
+     "ecart": 0.025,
+     "verdict": "proche"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": -0.257,
+     "secteur": 0.1071,
+     "ecart": -0.364,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": -0.24,
+     "secteur": 0.0392,
+     "ecart": -0.279,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0,
+     "secteur": 0.2476,
+     "ecart": -0.248,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 1.4,
   "investissements": 0,
@@ -594,6 +1267,9 @@
    "beneficiaire": 0,
    "tension_matiere": 1,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 1
   }
  },
@@ -619,6 +1295,55 @@
   "partTitresRestaurant": 0.014,
   "partLoyer": 0.019,
   "commissionsLivraison": 55521,
+  "tauxResultat": 0.004,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.525,
+     "secteur": 0.3127,
+     "ecart": 0.212,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.278,
+     "secteur": 0.283,
+     "ecart": -0.005,
+     "verdict": "proche"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.016,
+     "secteur": 0.1071,
+     "ecart": -0.091,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.004,
+     "secteur": 0.0392,
+     "ecart": -0.035,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0,
+     "secteur": 0.2476,
+     "ecart": -0.248,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 7.3,
   "investissements": 56102,
@@ -639,6 +1364,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.87,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 1,
+   "excedent_tresorerie": 0,
    "cloture_t3": 1
   }
  },
@@ -664,6 +1392,55 @@
   "partTitresRestaurant": 0.006,
   "partLoyer": 0.055,
   "commissionsLivraison": 0,
+  "tauxResultat": -0.064,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.65,
+     "secteur": 0.3071,
+     "ecart": 0.343,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.243,
+     "secteur": 0.3733,
+     "ecart": -0.13,
+     "verdict": "mieux"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": -0.062,
+     "secteur": 0.0853,
+     "ecart": -0.148,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": -0.064,
+     "secteur": 0.045,
+     "ecart": -0.109,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0,
+     "secteur": 0.314,
+     "ecart": -0.314,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 13,
   "etp": 0.9,
   "investissements": 483,
@@ -684,6 +1461,9 @@
    "beneficiaire": 0,
    "tension_matiere": 1,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -709,6 +1489,23 @@
   "partTitresRestaurant": 0,
   "partLoyer": 0.081,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.137,
+  "tauxDette": 0.062,
+  "bench": {
+   "source": "Banque de France, fascicule sectoriel 2025, secteur 56 Restauration (médiane, excédent brut global / CA)",
+   "echantillon": "9 212 entreprises, exercice 2025",
+   "url": "https://www.banque-france.fr/system/files/2026-12/fascicule-sectoriel-restauration-56-2025.pdf",
+   "lignes": [
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.063,
+     "secteur": 0.084,
+     "ecart": -0.021,
+     "verdict": "proche"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 1.7,
   "investissements": 0,
@@ -729,6 +1526,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.53,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -756,6 +1556,55 @@
   "partTitresRestaurant": 0.022,
   "partLoyer": 0.078,
   "commissionsLivraison": 1084,
+  "tauxResultat": 0.042,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.49,
+     "secteur": 0.3127,
+     "ecart": 0.177,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.351,
+     "secteur": 0.283,
+     "ecart": 0.068,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.063,
+     "secteur": 0.1071,
+     "ecart": -0.044,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.042,
+     "secteur": 0.0392,
+     "ecart": 0.003,
+     "verdict": "proche"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0,
+     "secteur": 0.2476,
+     "ecart": -0.248,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 3.8,
   "investissements": 8690,
@@ -776,6 +1625,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.7,
    "cloture_decembre": 0,
+   "ecart_personnel": 0.38,
+   "ecart_matiere": 1,
+   "excedent_tresorerie": 0,
    "cloture_t3": 1
   }
  },
@@ -803,6 +1655,23 @@
   "partTitresRestaurant": 0,
   "partLoyer": 0.088,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.355,
+  "tauxDette": 1.317,
+  "bench": {
+   "source": "Banque de France, fascicule sectoriel 2025, secteur 56 Restauration (médiane, excédent brut global / CA)",
+   "echantillon": "9 212 entreprises, exercice 2025",
+   "url": "https://www.banque-france.fr/system/files/2026-12/fascicule-sectoriel-restauration-56-2025.pdf",
+   "lignes": [
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.35,
+     "secteur": 0.084,
+     "ecart": 0.266,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 4,
   "etp": 0.2,
   "investissements": 0,
@@ -823,6 +1692,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0,
    "cloture_decembre": 1,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -848,6 +1720,55 @@
   "partTitresRestaurant": 0.044,
   "partLoyer": 0.109,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.061,
+  "tauxDette": 0.061,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.482,
+     "secteur": 0.3127,
+     "ecart": 0.169,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.202,
+     "secteur": 0.283,
+     "ecart": -0.081,
+     "verdict": "mieux"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.083,
+     "secteur": 0.1071,
+     "ecart": -0.024,
+     "verdict": "proche"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.061,
+     "secteur": 0.0392,
+     "ecart": 0.022,
+     "verdict": "proche"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.061,
+     "secteur": 0.2476,
+     "ecart": -0.186,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 1.6,
   "investissements": 20146,
@@ -868,6 +1789,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.66,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 1,
+   "excedent_tresorerie": 0,
    "cloture_t3": 1
   }
  },
@@ -895,6 +1819,55 @@
   "partTitresRestaurant": 0.02,
   "partLoyer": 0.066,
   "commissionsLivraison": 26675,
+  "tauxResultat": 0.087,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.477,
+     "secteur": 0.3127,
+     "ecart": 0.164,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.238,
+     "secteur": 0.283,
+     "ecart": -0.045,
+     "verdict": "mieux"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.08,
+     "secteur": 0.1071,
+     "ecart": -0.027,
+     "verdict": "proche"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.087,
+     "secteur": 0.0392,
+     "ecart": 0.048,
+     "verdict": "mieux"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0,
+     "secteur": 0.2476,
+     "ecart": -0.248,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 9,
   "etp": 4.1,
   "investissements": 12281,
@@ -915,6 +1888,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.63,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 1,
+   "excedent_tresorerie": 0,
    "cloture_t3": 1
   }
  },
@@ -944,6 +1920,23 @@
   "partTitresRestaurant": 0,
   "partLoyer": 0.02,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.275,
+  "tauxDette": 0.12,
+  "bench": {
+   "source": "Banque de France, fascicule sectoriel 2025, secteur 56 Restauration (médiane, excédent brut global / CA)",
+   "echantillon": "9 212 entreprises, exercice 2025",
+   "url": "https://www.banque-france.fr/system/files/2026-12/fascicule-sectoriel-restauration-56-2025.pdf",
+   "lignes": [
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.253,
+     "secteur": 0.084,
+     "ecart": 0.169,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 38,
   "etp": 3,
   "investissements": 1802,
@@ -964,6 +1957,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.02,
    "cloture_decembre": 1,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -991,6 +1987,55 @@
   "partTitresRestaurant": 0.051,
   "partLoyer": 0.117,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.257,
+  "tauxDette": 0.053,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.286,
+     "secteur": 0.3071,
+     "ecart": -0.022,
+     "verdict": "proche"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.26,
+     "secteur": 0.3733,
+     "ecart": -0.113,
+     "verdict": "mieux"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.246,
+     "secteur": 0.0853,
+     "ecart": 0.16,
+     "verdict": "mieux"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.257,
+     "secteur": 0.045,
+     "ecart": 0.212,
+     "verdict": "mieux"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.053,
+     "secteur": 0.314,
+     "ecart": -0.261,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 9.7,
   "investissements": 0,
@@ -1011,6 +2056,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0,
    "cloture_decembre": 1,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -1047,6 +2095,23 @@
   "partTitresRestaurant": 0,
   "partLoyer": 0.016,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.092,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Banque de France, fascicule sectoriel 2025, secteur 56 Restauration (médiane, excédent brut global / CA)",
+   "echantillon": "9 212 entreprises, exercice 2025",
+   "url": "https://www.banque-france.fr/system/files/2026-12/fascicule-sectoriel-restauration-56-2025.pdf",
+   "lignes": [
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.125,
+     "secteur": 0.084,
+     "ecart": 0.041,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 1,
   "etp": 62.5,
   "investissements": 1618719,
@@ -1067,6 +2132,9 @@
    "beneficiaire": 1,
    "tension_matiere": 1,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 1
   }
  },
@@ -1092,6 +2160,55 @@
   "partTitresRestaurant": 0,
   "partLoyer": 0.11,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.049,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.343,
+     "secteur": 0.3071,
+     "ecart": 0.036,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.375,
+     "secteur": 0.3733,
+     "ecart": 0.002,
+     "verdict": "proche"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.045,
+     "secteur": 0.0853,
+     "ecart": -0.04,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.049,
+     "secteur": 0.045,
+     "ecart": 0.004,
+     "verdict": "proche"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0,
+     "secteur": 0.314,
+     "ecart": -0.314,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 4.9,
   "investissements": 0,
@@ -1112,6 +2229,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0,
    "cloture_decembre": 1,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0.06,
+   "excedent_tresorerie": 0.17,
    "cloture_t3": 0
   }
  },
@@ -1148,6 +2268,23 @@
   "partTitresRestaurant": 0,
   "partLoyer": 0,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.142,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Banque de France, fascicule sectoriel 2025, secteur 56 Restauration (médiane, excédent brut global / CA)",
+   "echantillon": "9 212 entreprises, exercice 2025",
+   "url": "https://www.banque-france.fr/system/files/2026-12/fascicule-sectoriel-restauration-56-2025.pdf",
+   "lignes": [
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.184,
+     "secteur": 0.084,
+     "ecart": 0.1,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 1,
   "etp": 2,
   "investissements": 9957,
@@ -1168,6 +2305,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.92,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0.68,
    "cloture_t3": 1
   }
  },
@@ -1195,6 +2335,55 @@
   "partTitresRestaurant": 0.014,
   "partLoyer": 0.297,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.832,
+  "tauxDette": 0,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.424,
+     "secteur": 0.3071,
+     "ecart": 0.117,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.177,
+     "secteur": 0.3733,
+     "ecart": -0.196,
+     "verdict": "mieux"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": -0.05,
+     "secteur": 0.0853,
+     "ecart": -0.135,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.832,
+     "secteur": 0.045,
+     "ecart": 0.787,
+     "verdict": "mieux"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0,
+     "secteur": 0.314,
+     "ecart": -0.314,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 0.5,
   "investissements": 0,
@@ -1215,6 +2404,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.37,
    "cloture_decembre": 1,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0.87,
+   "excedent_tresorerie": 0,
    "cloture_t3": 1
   }
  },
@@ -1240,6 +2432,55 @@
   "partTitresRestaurant": 0.017,
   "partLoyer": 0.063,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.133,
+  "tauxDette": 0.023,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "16 376 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.412,
+     "secteur": 0.3127,
+     "ecart": 0.099,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.277,
+     "secteur": 0.283,
+     "ecart": -0.006,
+     "verdict": "proche"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.19,
+     "secteur": 0.1071,
+     "ecart": 0.083,
+     "verdict": "mieux"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.133,
+     "secteur": 0.0392,
+     "ecart": 0.094,
+     "verdict": "mieux"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.023,
+     "secteur": 0.2476,
+     "ecart": -0.225,
+     "verdict": "mieux"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 12.8,
   "investissements": 99874,
@@ -1260,6 +2501,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.31,
    "cloture_decembre": 1,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0.69,
+   "excedent_tresorerie": 0.1,
    "cloture_t3": 0
   }
  },
@@ -1287,6 +2531,55 @@
   "partTitresRestaurant": 0.037,
   "partLoyer": 0.076,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.017,
+  "tauxDette": 0.365,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.301,
+     "secteur": 0.3071,
+     "ecart": -0.006,
+     "verdict": "proche"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.369,
+     "secteur": 0.3733,
+     "ecart": -0.004,
+     "verdict": "proche"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.144,
+     "secteur": 0.0853,
+     "ecart": 0.058,
+     "verdict": "mieux"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.017,
+     "secteur": 0.045,
+     "ecart": -0.028,
+     "verdict": "proche"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.365,
+     "secteur": 0.314,
+     "ecart": 0.051,
+     "verdict": "moins bien"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 23.7,
   "investissements": 0,
@@ -1307,6 +2600,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0,
    "cloture_decembre": 1,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0.1,
    "cloture_t3": 0
   }
  },
@@ -1334,6 +2630,55 @@
   "partTitresRestaurant": 0.05,
   "partLoyer": 0.113,
   "commissionsLivraison": 0,
+  "tauxResultat": -0.023,
+  "tauxDette": 0.831,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.3,
+     "secteur": 0.3071,
+     "ecart": -0.007,
+     "verdict": "proche"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": 0.388,
+     "secteur": 0.3733,
+     "ecart": 0.014,
+     "verdict": "proche"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.107,
+     "secteur": 0.0853,
+     "ecart": 0.022,
+     "verdict": "proche"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": -0.023,
+     "secteur": 0.045,
+     "ecart": -0.068,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.831,
+     "secteur": 0.314,
+     "ecart": 0.517,
+     "verdict": "moins bien"
+    }
+   ]
+  },
   "nbClientsB2B": 0,
   "etp": 27.4,
   "investissements": 14606,
@@ -1354,6 +2699,9 @@
    "beneficiaire": 0,
    "tension_matiere": 0,
    "cloture_decembre": 0,
+   "ecart_personnel": 0,
+   "ecart_matiere": 0,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  },
@@ -1381,6 +2729,55 @@
   "partTitresRestaurant": 0.07,
   "partLoyer": -0.029,
   "commissionsLivraison": 0,
+  "tauxResultat": 0.321,
+  "tauxDette": 0.303,
+  "bench": {
+   "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+   "echantillon": "28 784 entreprises, exercice 2025",
+   "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+   "lignes": [
+    {
+     "id": "matiere",
+     "lib": "Achats consommés",
+     "client": 0.527,
+     "secteur": 0.3071,
+     "ecart": 0.22,
+     "verdict": "moins bien"
+    },
+    {
+     "id": "personnel",
+     "lib": "Frais de personnel",
+     "client": -0.009,
+     "secteur": 0.3733,
+     "ecart": -0.382,
+     "verdict": "à vérifier"
+    },
+    {
+     "id": "ebe",
+     "lib": "EBE",
+     "client": 0.316,
+     "secteur": 0.0853,
+     "ecart": 0.231,
+     "verdict": "mieux"
+    },
+    {
+     "id": "resultat",
+     "lib": "Résultat",
+     "client": 0.321,
+     "secteur": 0.045,
+     "ecart": 0.276,
+     "verdict": "mieux"
+    },
+    {
+     "id": "endettement",
+     "lib": "Emprunts",
+     "client": 0.303,
+     "secteur": 0.314,
+     "ecart": -0.011,
+     "verdict": "proche"
+    }
+   ]
+  },
   "nbClientsB2B": 1,
   "etp": -0.1,
   "investissements": 0,
@@ -1401,6 +2798,9 @@
    "beneficiaire": 1,
    "tension_matiere": 0.88,
    "cloture_decembre": 1,
+   "ecart_personnel": 0,
+   "ecart_matiere": 1,
+   "excedent_tresorerie": 0,
    "cloture_t3": 0
   }
  }

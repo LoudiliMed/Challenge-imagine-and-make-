@@ -1,0 +1,23 @@
+{
+  "_note": "Ratios de référence par secteur, en part du CA HT. Mettre à jour à chaque nouvel observatoire.",
+  "secteurs": {
+    "5610A": {
+      "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+      "echantillon": "28 784 entreprises, exercice 2025",
+      "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610A_Restauration_traditionnelle.pdf",
+      "matiere": 0.3071, "personnel": 0.3733, "ebe": 0.0853, "resultat": 0.0450, "endettement": 0.3140
+    },
+    "5610C": {
+      "source": "Observatoire économique des secteurs d'activité 2025 (Ordre des experts-comptables, base Statexpert, avec l'UMIH)",
+      "echantillon": "16 376 entreprises, exercice 2025",
+      "url": "https://www.umih.fr/assets/files/site/ressources/observatoires-et-etudes/260823_Observatoire_2025_5610C_Restauration_rapide.pdf",
+      "matiere": 0.3127, "personnel": 0.2830, "ebe": 0.1071, "resultat": 0.0392, "endettement": 0.2476
+    }
+  },
+  "defaut": {
+    "source": "Banque de France, fascicule sectoriel 2025, secteur 56 Restauration (médiane, excédent brut global / CA)",
+    "echantillon": "9 212 entreprises, exercice 2025",
+    "url": "https://www.banque-france.fr/system/files/2026-12/fascicule-sectoriel-restauration-56-2025.pdf",
+    "ebe": 0.084
+  }
+}

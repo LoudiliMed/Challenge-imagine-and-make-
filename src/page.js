@@ -18,6 +18,9 @@ const MISSION_COURTE = {
   livraison: 'Rentabilité et sécurisation du canal livraison',
   'audit-bail': 'Audit du bail commercial',
   pourboires: 'Mise en place du reversement des pourboires',
+  'diagnostic-personnel': 'Diagnostic de productivité (personnel au-dessus du secteur)',
+  'ingenierie-carte': 'Ingénierie de la carte (coût matière au-dessus du secteur)',
+  'excedent-tresorerie': 'Placement de la trésorerie et rémunération du dirigeant',
 };
 
 function page(ctx) {
@@ -36,10 +39,11 @@ function page(ctx) {
       clients: clients.map((c) => ({ code: c.code, s: m[it.id][c.code].score, mo: m[it.id][c.code].motif || null })).filter((x) => x.s >= 40).sort((a, b) => b.s - a.s),
     })),
     clients: Object.fromEntries(clients.map((c) => [c.code, { act: c.libelleNaf, naf: c.naf, ca: c.ca, ev: c.croissance, ebe: c.ebe, te: c.tauxEbe, ms: c.tauxMasse, mat: c.tauxMatiere,
-      tr: c.partTitresRestaurant, loy: c.partLoyer, etp: c.etp, b2b: c.nbClientsB2B, liv: c.commissionsLivraison, anc: c.anciennete, ex: c.exercice, ccn: c.ccn }])),
+      tr: c.partTitresRestaurant, loy: c.partLoyer, etp: c.etp, b2b: c.nbClientsB2B, liv: c.commissionsLivraison, anc: c.anciennete, ex: c.exercice, ccn: c.ccn,
+      bm: c.bench ? { src: c.bench.source, ech: c.bench.echantillon, url: c.bench.url, l: c.bench.lignes.map((l) => [l.lib, l.client, l.secteur, l.verdict]) } : null }])),
     opps: opps.map((c) => ({
       code: c.code, prio: c.priorite, cat: c.categorie,
-      pistes: c.opportunites.map((o) => ({ m: MISSION_COURTE[o.regle] || o.mission, pole: o.pole, nature: o.nature, signal: o.signal, amorce: o.amorce, item: o.item, p: o.pertinence })),
+      pistes: c.opportunites.map((o) => ({ m: MISSION_COURTE[o.regle] || o.mission, pole: o.pole, nature: o.nature, signal: o.signal, amorce: o.amorce, item: o.item, p: o.pertinence, g: o.gain || 0 })),
     })),
   };
 
@@ -56,12 +60,20 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
+<style>.agenda{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin:0 0 8px}@media(max-width:700px){.agenda{grid-template-columns:1fr}}
+.ech{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;width:100%;text-align:left;background:var(--carte);border:0;border-bottom:1px solid var(--ligne);padding:9px 12px;min-height:44px}.ech:hover{background:var(--zebra)}.ech b{color:var(--acc);font-size:14px}.ech span{font-size:15px}
+.cpt{background:var(--carte);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.cpt div b{display:block;font-size:22px}.cpt small{font-size:13px}.cpt button{grid-column:1/-1;margin-top:4px}
+.cmp td.v{font-weight:700}.cmp .mieux{color:#2f7d4a}.cmp .moins{color:var(--acc)}.cmp .verif{color:var(--doux);font-style:italic}
+.piste{border-top:1px solid var(--ligne);padding:12px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.actions select{font:inherit;font-size:15px;min-height:40px;padding:6px 8px;border:1px solid var(--ligne);border-radius:4px;background:var(--carte);color:var(--encre)}.actions a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid var(--encre);border-radius:4px;text-decoration:none;font-weight:500}.gain{font-weight:700;color:#2f7d4a}
+.etat{font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--zebra);white-space:nowrap}.etat.signe{background:#2f7d4a;color:#fff}.etat.propose{background:var(--encre);color:var(--carte)}</style>
 <style>#accueil{min-height:100vh;display:grid;place-items:center;padding:40px 0}.sur{color:var(--doux);margin:0 0 8px}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 28px}.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
 .role{text-align:left;background:var(--carte);border:1px solid var(--ligne);border-radius:6px;padding:18px 20px;min-height:96px;transition:border-color .15s}
 .role:hover{border-color:var(--encre)}.role b{display:block;font-size:20px}.role small{display:block;margin-top:4px}.role.assoc{background:var(--encre);color:var(--carte);border-color:var(--encre)}.role.assoc small{color:inherit;opacity:.75}</style>
 <section id="accueil"><div class="w"><p class="sur">Note de veille · Portefeuille restauration · ${clients.length} dossiers</p>
 <h1>Semaine du ${dateFr(semaine)}</h1>
+<div class="agenda"><div><h2 class="grp" style="margin-top:0">À ne pas manquer</h2><div id="echeances"></div></div>
+<div><h2 class="grp" style="margin-top:0">Suivi des propositions</h2><div id="suivi"></div></div></div>
 <h2 class="grp">Par secteur d’activité</h2><div class="roles" id="secteurs"></div>
 <div class="roles" style="margin-top:12px"><button class="role mat" id="ouvrirMat"><b>Matrice croisée des secteurs</b><small>Quelles actualités touchent quels secteurs, en un tableau</small></button><button class="role ent" id="ouvrirEnt"><b>Par entreprise</b><small>La fiche de chacun des ${clients.length} clients</small></button></div>
 <h2 class="grp">Par pôle du cabinet</h2><div class="roles petits" id="roles"></div></div></section>
@@ -115,7 +127,7 @@ h2{font-size:24px;margin:34px 0 4px}h2 span{color:var(--doux);font-weight:400;fo
 <section id="ent"><div class="barre"><div class="w"><b>Par entreprise</b><button class="lien" id="changer2">Changer de profil</button></div></div>
 <div class="w"><h2>Les ${clients.length} clients</h2><p class="aide">Cliquez sur une ligne pour voir le tableau de ce qui peut intéresser ce client.</p>
 <input class="rech" id="rech" type="search" placeholder="Rechercher un code client ou une activité" aria-label="Rechercher">
-<div class="scroll" style="overflow-x:auto"><table class="tab"><thead><tr><th>Client</th><th class="cache-m">Activité</th><th class="num">CA</th><th class="num cache-m">Évol.</th><th class="num">Sujets</th><th>Statut</th></tr></thead><tbody id="listeEnt"></tbody></table></div></div></section>
+<div class="scroll" style="overflow-x:auto"><table class="tab"><thead><tr><th>Client</th><th class="cache-m">Activité</th><th class="num">CA</th><th class="num cache-m">Évol.</th><th class="num">Sujets</th><th>Statut</th><th>Suivi</th></tr></thead><tbody id="listeEnt"></tbody></table></div></div></section>
 
 <style>#voile{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:10}#voile.on{display:block}
 #panneau{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--carte);z-index:11;transform:translateX(100%);transition:transform .2s;overflow-y:auto;padding:20px 22px 40px;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
@@ -194,7 +206,7 @@ function statut(code){const o=D.opps.find(x=>x.code===code);if(!o)return '<span 
 function sujetsDe(code){return D.items.map(i=>{const x=i.clients.find(c=>c.code===code);return x?{i,s:x.s,mo:x.mo}:null}).filter(Boolean).sort((a,b)=>b.s-a.s);}
 function listeEnt(){const q=$('rech').value.trim().toLowerCase();
  $('listeEnt').innerHTML=Object.entries(D.clients).filter(([k,c])=>!q||k.includes(q)||c.act.toLowerCase().includes(q)).sort((a,b)=>sujetsDe(b[0]).length-sujetsDe(a[0]).length)
- .map(([k,c])=>'<tr data-c="'+k+'"><td><b>'+k+'</b></td><td class="cache-m">'+e(c.act)+'</td><td class="num">'+keur(c.ca)+'</td><td class="num cache-m">'+ev(c.ev)+'</td><td class="num">'+sujetsDe(k).length+'</td><td>'+statut(k)+'</td></tr>').join('');}
+ .map(([k,c])=>'<tr data-c="'+k+'"><td><b>'+k+'</b></td><td class="cache-m">'+e(c.act)+'</td><td class="num">'+keur(c.ca)+'</td><td class="num cache-m">'+ev(c.ev)+'</td><td class="num">'+sujetsDe(k).length+'</td><td>'+statut(k)+'</td><td>'+etatTag(k)+'</td></tr>').join('');}
 $('rech').addEventListener('input',listeEnt);
 const SECT={};Object.entries(D.clients).forEach(([k,c])=>{(SECT[c.naf]=SECT[c.naf]||{naf:c.naf,act:c.act,codes:[]}).codes.push(k);});
 const SECTS=Object.values(SECT).sort((a,b)=>b.codes.length-a.codes.length);
@@ -216,21 +228,49 @@ function ouvrirMatrice(){const its=D.items.filter(i=>i.clients.length>0).sort((a
  montrer('matv');}
 document.querySelectorAll('#actSect,#cliSect,#mx').forEach(t=>t.addEventListener('click',ev2=>{const c=ev2.target.closest('[data-i],[data-c]');if(!c)return;if(c.dataset.i)detailItem(c.dataset.i);else ficheClient(c.dataset.c);}));
 $('listeEnt').addEventListener('click',ev2=>{const tr=ev2.target.closest('tr');if(tr)ficheClient(tr.dataset.c);});
-function ficheClient(code){const cl=D.clients[code];const o=D.opps.find(x=>x.code===code);const sj=sujetsDe(code);
+const ETATS=[['','À faire'],['appele','Appelé'],['propose','Proposition envoyée'],['signe','Signée'],['refus','Sans suite']];
+const cleSuivi='veille-suivi';let suivi=lire(cleSuivi)||{};
+function etatTag(code){const x=suivi[code];if(!x||!x.e)return '';const lib=ETATS.find(t=>t[0]===x.e)[1];return '<span class="etat '+x.e+'">'+e(lib)+'</span>';}
+const VERD={'mieux':['mieux','Mieux que le secteur'],'moins bien':['moins','Moins bien que le secteur'],'proche':['','Dans la moyenne'],'à vérifier':['verif','Donnée à vérifier']};
+function comparaison(cl){if(!cl.bm)return '';
+ return '<b>Comparé au secteur</b><div style="overflow-x:auto"><table class="tab tint cmp"><thead><tr><th>Poste (en % du CA)</th><th class="num">Client</th><th class="num">Secteur</th><th>Lecture</th></tr></thead><tbody>'+
+ cl.bm.l.map(([lib,c,sct,v])=>{const k=VERD[v]||['',''];return '<tr><td>'+e(lib)+'</td><td class="num v">'+pc(c)+'</td><td class="num">'+pc(sct)+'</td><td class="'+k[0]+'">'+e(k[1])+'</td></tr>';}).join('')+
+ '</tbody></table></div><small>Source : '+e(cl.bm.src)+' — '+e(cl.bm.ech)+(cl.bm.url?' — <a href="'+e(cl.bm.url)+'" target="_blank" rel="noopener">consulter</a>':'')+'</small>';}
+function mail(p){return 'mailto:?subject='+encodeURIComponent('Proposition : '+p.m)+'&body='+encodeURIComponent('Bonjour,\\n\\n'+p.amorce+'\\n\\nPouvons-nous en parler lors d’un rendez-vous de 30 minutes dans les deux semaines ?\\n\\nBien cordialement,\\n');}
+const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+function ficheClient(code){const cl=D.clients[code];const o=D.opps.find(x=>x.code===code);const sj=sujetsDe(code);const et=(suivi[code]||{}).e||'';
   panneau('<small>'+e(cl.act)+' · '+e(cl.ccn)+' · comptes clos en '+e(cl.ex.slice(9,13))+'</small><h3>Client '+code+'</h3>'+
-  '<div class="kpi"><div><small>Chiffre d\\'affaires</small><b>'+keur(cl.ca)+'</b><small>'+ev(cl.ev)+' sur un an</small></div><div><small>EBE</small><b>'+pc(cl.te)+'</b><small>du CA</small></div><div><small>Salaires</small><b>'+pc(cl.ms)+'</b><small>du CA · '+cl.etp+' ETP</small></div><div><small>Achats</small><b>'+pc(cl.mat)+'</b><small>du CA</small></div><div><small>Loyer</small><b>'+pc(cl.loy)+'</b><small>du CA</small></div></div>'+
-  '<b>Ce qui peut l\\'intéresser ('+sj.length+')</b><div style="overflow-x:auto"><table class="tab tint"><thead><tr><th>Sujet</th><th>Pourquoi lui</th><th>Échéance</th><th>Pôle</th><th>Niveau</th></tr></thead><tbody>'+
-  (sj.length?sj.map(x=>'<tr data-i="'+x.i.id+'"><td><b>'+e(x.i.sujet)+'</b></td><td>'+e(pourquoi(x.mo,cl))+'</td><td>'+(x.i.date?dc(x.i.date):'—')+'</td><td>'+e(x.i.poles.map(p=>nomPole[p]).join(', '))+'</td><td class="niv">'+(x.s>=60?'Fort':'Moyen')+'</td></tr>').join(''):'<tr><td colspan="5">Aucun sujet au-dessus du seuil cette semaine.</td></tr>')+'</tbody></table></div>'+
-  '<p style="margin-top:18px"><b>Missions à lui proposer</b></p>'+(o?o.pistes.map(p=>'<p><b>'+(p.nature==='alerte'?'Vigilance : ':'')+e(p.m)+'</b> <small>· '+e(nomPole[p.pole])+'</small><br><small>'+e(p.signal)+'</small></p>'+(p.nature==='favorable'?'<blockquote>'+e(p.amorce)+'</blockquote>':'')).join(''):'<p class="aide">Pas de mission identifiée cette semaine.</p>'),true);
+  '<div class="kpi"><div><small>Chiffre d’affaires</small><b>'+keur(cl.ca)+'</b><small>'+ev(cl.ev)+' sur un an</small></div><div><small>EBE</small><b>'+pc(cl.te)+'</b><small>du CA</small></div><div><small>Effectif estimé</small><b>'+cl.etp+' ETP</b></div></div>'+
+  comparaison(cl)+
+  '<p style="margin-top:22px"><b>Missions à lui proposer</b></p>'+
+  (o?'<div class="actions" style="margin:0 0 6px"><label for="selSuivi">Suivi</label><select id="selSuivi" data-suivi="'+code+'">'+ETATS.map(t=>'<option value="'+t[0]+'"'+(t[0]===et?' selected':'')+'>'+e(t[1])+'</option>').join('')+'</select></div>'+
+   o.pistes.map(p=>'<div class="piste"><b>'+(p.nature==='alerte'?'Vigilance : ':'')+e(p.m)+'</b> <small>· '+e(nomPole[p.pole])+'</small><br><small>'+e(p.signal)+'</small>'+(p.g>0?'<br><span class="gain">Écart avec la moyenne du secteur : '+eur(p.g)+' par an</span>':'')+
+   (p.nature==='favorable'?'<blockquote>'+e(p.amorce)+'</blockquote><div class="actions"><a href="'+e(mail(p))+'">Préparer l’e-mail</a></div>':'')+'</div>').join('')
+   :'<p class="aide">Pas de mission identifiée cette semaine.</p>')+
+  '<p style="margin-top:22px"><b>Ce qui peut l’intéresser ('+sj.length+')</b></p><div style="overflow-x:auto"><table class="tab tint"><thead><tr><th>Sujet</th><th>Pourquoi lui</th><th>Échéance</th><th>Niveau</th></tr></thead><tbody>'+
+  (sj.length?sj.map(x=>'<tr data-i="'+x.i.id+'"><td><b>'+e(x.i.sujet)+'</b></td><td>'+e(pourquoi(x.mo,cl))+'</td><td>'+(x.i.date?dc(x.i.date):'—')+'</td><td class="niv">'+(x.s>=60?'Fort':'Moyen')+'</td></tr>').join(''):'<tr><td colspan="4">Aucun sujet au-dessus du seuil cette semaine.</td></tr>')+'</tbody></table></div>',true);
   $('panneau').querySelectorAll('tr[data-i]').forEach(tr=>{tr.style.cursor='pointer';tr.onclick=()=>detailItem(tr.dataset.i);});}
+function accueil(){
+ const ech=D.items.filter(i=>i.date&&i.j>=-7&&i.j<=75&&i.clients.length).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
+ $('echeances').innerHTML=ech.map(i=>'<button class="ech" data-i="'+i.id+'"><b>'+dc(i.date)+'</b><span>'+e(i.titre.length>72?i.titre.slice(0,70)+'…':i.titre)+' <small>· '+i.clients.length+' client'+(i.clients.length>1?'s':'')+'</small></span></button>').join('')||'<div class="vide">Aucune échéance proche.</div>';
+ const fav=D.opps.filter(o=>o.cat==='favorable');const n=k=>fav.filter(o=>((suivi[o.code]||{}).e||'')===k).length;
+ $('suivi').innerHTML='<div class="cpt"><div><b>'+n('')+'</b><small>clients à appeler</small></div><div><b>'+n('appele')+'</b><small>appelés</small></div><div><b>'+n('propose')+'</b><small>propositions envoyées</small></div><div><b>'+n('signe')+'</b><small>missions signées</small></div><button class="lien" id="export">Exporter le suivi (CSV)</button></div>';}
+function exporter(){const l=[['client','activite','mission_principale','pole','ecart_secteur_euros_an','suivi','date_suivi']];
+ D.opps.filter(o=>o.cat==='favorable').forEach(o=>{const p=o.pistes.find(x=>x.nature==='favorable');const x=suivi[o.code]||{};l.push([o.code,D.clients[o.code].act,p.m,nomPole[p.pole],p.g||'',(ETATS.find(t=>t[0]===(x.e||''))||['',''])[1],x.d||'']);});
+ const txt='﻿'+l.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\\n');
+ const nom='suivi_propositions_${semaine}.csv';
+ if(DL){DL.save({filename:nom,data:txt}).catch(()=>{});return;}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=nom;document.body.appendChild(a);a.click();a.remove();}
+let DL=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d;}).catch(()=>{});
+accueil();
 
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.r)ouvrirRole(b.dataset.r);else if(b.dataset.i)detailItem(b.dataset.i);else if(b.dataset.c)ficheClient(b.dataset.c);
   else if(b.id==='fermer')fermer();else if(b.id==='changer'){$('vue').classList.remove('on');$('accueil').style.display='';}
   else if(b.dataset.s)ouvrirSecteur(b.dataset.s);else if(b.id==='ouvrirMat')ouvrirMatrice();else if(b.classList.contains('retour'))montrer('accueil');
   else if(b.id==='ouvrirEnt'){$('accueil').style.display='none';$('ent').classList.add('on');listeEnt();window.scrollTo(0,0);}else if(b.id==='changer2'){$('ent').classList.remove('on');$('accueil').style.display='';}
-  else if(b.id==='methode')panneau($('tplMethode').innerHTML);});
-document.addEventListener('change',ev=>{const c=ev.target;if(c.dataset.f){faites[c.dataset.f]=c.checked;ecrire(cleFait,faites);c.closest('.ligne').classList.toggle('faite',c.checked);}});
+  else if(b.id==='methode')panneau($('tplMethode').innerHTML);else if(b.id==='export')exporter();});
+document.addEventListener('change',ev=>{const c=ev.target;if(c.dataset.suivi){suivi[c.dataset.suivi]={e:c.value,d:new Date().toISOString().slice(0,10)};ecrire(cleSuivi,suivi);accueil();if($('ent').classList.contains('on'))listeEnt();return;}if(c.dataset.f){faites[c.dataset.f]=c.checked;ecrire(cleFait,faites);c.closest('.ligne').classList.toggle('faite',c.checked);}});
 $('voile').addEventListener('click',fermer);document.addEventListener('keydown',ev=>{if(ev.key==='Escape')fermer();});
 const r0=lire('veille-role');if(r0&&ROLES.some(r=>r.id===r0))ouvrirRole(r0);
 }</script>

@@ -97,6 +97,7 @@ function generer({ racine, semaine, items, profils, m, routage, poles, opps, jou
   <ol><li><b>Collecte</b> : flux RSS (presse spécialisée, sources officielles), lecture des abonnements du cabinet (Lefebvre Dalloz : Feuillet rapide, BS, RJS, RJDA, BRDA, FRC) et données data.gouv.fr (option <code>--datagouv</code> : parc d'entreprises actives et fermées par code NAF, jeux de données du catalogue ; mêmes données accessibles dans Claude via le serveur MCP officiel).</li>
   <li><b>Synthèse</b> : chaque information est résumée selon cinq angles (économique, fiscal, social, juridique, date d'application). Les items collectés automatiquement sont classés par mots-clés, ou par Claude si une clé API est fournie.</li>
   <li><b>Scoring</b> : score client = 100 × secteur (NAF / convention collective) × urgence (délai avant application) × importance × exposition. L'exposition est calculée sur les FEC du client : poids de la masse salariale, part des titres-restaurant, clients professionnels, évolution du CA, EBE, loyers, commissions de livraison.</li>
+  <li><b>Comparaison au secteur</b> : achats, personnel, EBE, résultat et emprunts de chaque client sont comparés aux moyennes de l'Observatoire des experts-comptables 2025 (56.10A, 56.10C), ou à la médiane Banque de France du secteur 56 pour les autres activités. Un écart de plus de 3 points déclenche une piste chiffrée (gain = écart × CA). Une valeur hors de toute plausibilité est marquée « à vérifier » et n'est pas utilisée.</li>
   <li><b>Routage</b> : une information est envoyée à un pôle si son poids pour ce pôle atteint 0,5. Un client est cité à partir d'un score de 40.</li></ol>
   <h3>Fréquence</h3><p>Synthèse hebdomadaire le lundi ; alerte immédiate si une mesure d'importance 3 s'applique dans les 30 jours. Les revues de référence sont hebdomadaires ou bimensuelles : un rythme quotidien produirait du bruit, un rythme mensuel ferait manquer des échéances (acompte d'IS du 15 décembre, prime transport avant la paie de décembre, aide à l'apprentissage avant le 1er janvier).</p>
   <h3>Limites</h3><ul>
@@ -154,9 +155,16 @@ function generer({ racine, semaine, items, profils, m, routage, poles, opps, jou
   const sc = [['information', 'client', 'naf', 'score', 'declencheur']];
   for (const it of tries) for (const p of exploitables) { const r = m[it.id][p.code]; if (r.score) sc.push([it.titre, p.code, p.naf, r.score, r.motif || '']); }
   fs.writeFileSync(path.join(out, 'scores_clients.csv'), '﻿' + csv(sc));
-  const op = [['client', 'naf', 'score_client', 'priorite', 'categorie', 'mission', 'type', 'nature', 'pole', 'pertinence', 'signal_fec', 'amorce_commerciale', 'actualite', 'source']];
-  for (const c of opps) for (const o of c.opportunites) op.push([c.code, c.naf, c.score, c.priorite, c.categorie, o.mission, o.type, o.nature, poleNoms[o.pole], o.pertinence, o.signal, o.amorce, parId[o.item].titre, `${parId[o.item].source.nom} ${parId[o.item].source.reference || ''}`]);
+  const op = [['client', 'naf', 'score_client', 'priorite', 'categorie', 'mission', 'type', 'nature', 'pole', 'pertinence', 'ecart_secteur_euros_an', 'signal_fec', 'amorce_commerciale', 'actualite', 'source']];
+  for (const c of opps) for (const o of c.opportunites) op.push([c.code, c.naf, c.score, c.priorite, c.categorie, o.mission, o.type, o.nature, poleNoms[o.pole], o.pertinence, o.gain || '', o.signal, o.amorce, parId[o.item].titre, `${parId[o.item].source.nom} ${parId[o.item].source.reference || ''}`]);
   fs.writeFileSync(path.join(out, 'clients_signaux_favorables.csv'), '﻿' + csv(op));
+  // Contrôle des données : ratios aberrants et anomalies de FEC, à corriger avant d'appeler le client
+  const ctl = [['client', 'naf', 'point', 'valeur', 'reference_secteur', 'action']];
+  for (const p of profils) {
+    for (const a of p.anomalies || []) ctl.push([p.code, p.naf, 'FEC', a, '', 'Demander un nouvel export FEC']);
+    for (const l of (p.bench && p.bench.lignes) || []) if (l.verdict === 'à vérifier') ctl.push([p.code, p.naf, l.lib, `${(l.client * 100).toFixed(1).replace('.', ',')} % du CA`, `${(l.secteur * 100).toFixed(1).replace('.', ',')} %`, l.client < l.secteur ? 'Vérifier : exploitant sans salarié, ou charges mal imputées (comptes 60 / 64)' : 'Vérifier l\'imputation des comptes 60 / 64 et la durée de l\'exercice']);
+  }
+  fs.writeFileSync(path.join(out, 'controle_donnees.csv'), '﻿' + csv(ctl));
   return { fSynthese };
 }
 

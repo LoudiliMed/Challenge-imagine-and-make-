@@ -25,6 +25,16 @@ function parserRSS(xml, source) {
   }).filter((i) => i.titre);
 }
 
+// Bruit : mots à exclure (config/sources.json > filtres.exclure) et quasi-doublons
+// (même sujet repris par plusieurs médias : plus de 60 % de mots communs dans le titre).
+const motsDe = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter((m) => m.length > 3));
+function similaire(a, b) {
+  const A = motsDe(a), B = motsDe(b);
+  if (!A.size || !B.size) return false;
+  let n = 0; for (const m of A) if (B.has(m)) n++;
+  return n / Math.min(A.size, B.size) >= 0.6;
+}
+
 async function collecter(racine, { joursMax = 10, dateRef = new Date() } = {}) {
   const cfg = JSON.parse(fs.readFileSync(path.join(racine, 'config/sources.json'), 'utf8'));
   const fichier = path.join(racine, 'data/collecte_auto.json');
@@ -32,6 +42,8 @@ async function collecter(racine, { joursMax = 10, dateRef = new Date() } = {}) {
   const vus = new Set(existant.map((i) => i.url || i.titre));
   const journal = [];
   const nouveaux = [];
+  const exclure = ((cfg.filtres && cfg.filtres.exclure) || []).map((m) => m.toLowerCase());
+  let ignores = 0;
   const limite = new Date(dateRef.getTime() - joursMax * 864e5).toISOString().slice(0, 10);
 
   for (const src of cfg.rss) {
@@ -43,6 +55,8 @@ async function collecter(racine, { joursMax = 10, dateRef = new Date() } = {}) {
       for (const it of items) {
         const cle = it.url || it.titre;
         if (vus.has(cle)) continue;
+        const txt = `${it.titre} ${it.description}`.toLowerCase();
+        if (exclure.some((m) => txt.includes(m)) || [...existant, ...nouveaux].some((x) => similaire(x.titre, it.titre))) { ignores++; continue; }
         vus.add(cle); nouveaux.push({ ...it, auto: true }); n++;
       }
       journal.push({ source: src.nom, statut: 'ok', nouveaux: n });
@@ -52,7 +66,8 @@ async function collecter(racine, { joursMax = 10, dateRef = new Date() } = {}) {
   }
   const tout = [...existant, ...nouveaux];
   fs.writeFileSync(fichier, JSON.stringify(tout, null, 1));
+  journal.push({ source: 'Filtres (mots exclus, doublons)', statut: 'ok', nouveaux: 0, ignores });
   return { nouveaux: nouveaux.length, total: tout.length, journal };
 }
 
-module.exports = { collecter, parserRSS };
+module.exports = { collecter, parserRSS, similaire };

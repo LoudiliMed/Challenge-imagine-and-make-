@@ -63,7 +63,7 @@ async function collecterDataGouv(racine, { secteurs, dateRef }) {
   const lignes = Object.entries(releve.naf).map(([naf, v]) => {
     const p = precedent && precedent.naf[naf];
     const evol = p ? ` (${v.actives - p.actives >= 0 ? '+' : ''}${v.actives - p.actives} depuis le ${precedent.date})` : '';
-    return `${lib[naf] || naf} : ${v.plafond ? '10 000 ou plus' : v.actives.toLocaleString('fr-FR')} entreprises actives${evol}, ${v.fermees.toLocaleString('fr-FR')} fermées au total`;
+    return `${lib[naf] || naf} : ${v.plafond ? '10 000 ou plus' : v.actives.toLocaleString('fr-FR')} entreprises actives${evol}, ${v.fermees == null ? 'fermées non relevées' : v.fermees.toLocaleString('fr-FR') + ' fermées au total'}`;
   });
   const vusJeux = new Set();
   const jeuxUniques = jeux.filter((j) => !vusJeux.has(j.url) && vusJeux.add(j.url)).slice(0, 6);

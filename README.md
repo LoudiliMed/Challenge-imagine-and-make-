@@ -19,15 +19,5 @@ C'est tout. La page s'ouvre dans le navigateur.
 
 1. **Cliquer sur un secteur** pour voir les actualités qui le touchent.
 2. **Cliquer sur une actualité** pour voir le détail et la source.
-3. **Cliquer sur « Par entreprise »** pour voir chaque client et ce qui peut l'intéresser.
-
-## Ajouter une actualité
-
-Ouvrir `data/veille_semaine.json`, copier une actualité existante, la modifier, puis relancer `node run.js`.
-
-## Pour aller plus loin
-
-```bash
-node run.js --fec "dossier des FEC"   # recalculer les chiffres des clients
-node run.js --datagouv                # ajouter les chiffres data.gouv
-```
+3. **Cliquer sur « Par entreprise »**, puis sur un client : ses chiffres comparés au secteur et les missions à lui proposer.
+4. **Dans la fiche**, cliquer « Préparer l'e-mail », puis noter le suivi (appelé, proposition envoyée, signée).

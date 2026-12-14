@@ -25,7 +25,29 @@ function anomalies(code, exercices) {
   return out;
 }
 
-function construireProfil(client, exercices, secteurs) {
+// Comparaison aux ratios du secteur (config/benchmarks.json). Écart en points de CA.
+// sens : +1 si une valeur haute est favorable (EBE, résultat), -1 sinon (matière, personnel, dette).
+const INDICS = [
+  { id: 'matiere', lib: 'Achats consommés', sens: -1 },
+  { id: 'personnel', lib: 'Frais de personnel', sens: -1 },
+  { id: 'ebe', lib: 'EBE', sens: 1 },
+  { id: 'resultat', lib: 'Résultat', sens: 1 },
+  { id: 'endettement', lib: 'Emprunts', sens: -1 },
+];
+function comparer(valeurs, ref) {
+  if (!ref) return null;
+  const lignes = INDICS.filter((i) => ref[i.id] != null && valeurs[i.id] != null).map((i) => {
+    const ecart = valeurs[i.id] - ref[i.id];
+    const pts = Math.abs(ecart) * 100;
+    // Valeur hors de toute plausibilité (moins de 30 % ou plus de 2 fois la référence) : imputation à vérifier.
+    const aberrant = i.sens < 0 && i.id !== 'endettement' && (valeurs[i.id] < 0.3 * ref[i.id] || valeurs[i.id] > 2 * ref[i.id]);
+    const verdict = aberrant ? 'à vérifier' : pts < 3 ? 'proche' : ecart * i.sens > 0 ? 'mieux' : 'moins bien';
+    return { id: i.id, lib: i.lib, client: +valeurs[i.id].toFixed(3), secteur: ref[i.id], ecart: +ecart.toFixed(3), verdict };
+  });
+  return { source: ref.source, echantillon: ref.echantillon, url: ref.url, lignes };
+}
+
+function construireProfil(client, exercices, secteurs, benchmarks) {
   const sect = secteurs.find((s) => s.naf === client.naf) || {};
   const ex = exercicesExploitables(exercices).map(annualise);
   const base = { code: client.code, naf: client.naf, libelleNaf: client.libelleNaf, ccn: sect.ccn || 'À vérifier',
@@ -44,6 +66,12 @@ function construireProfil(client, exercices, secteurs) {
   const resultatCumule = ex.reduce((s, e) => s + e.resultat, 0);
   const anciennete = Math.max(...exercices.map((e) => +String(e.fin || '0').slice(0, 4))) - Math.min(...exercices.map((e) => +String(e.debut || '9999').slice(0, 4))) + 1;
 
+  const bm = benchmarks ? (benchmarks.secteurs[client.naf] || benchmarks.defaut) : null;
+  const tauxResultat = ratio(d.resultat, d.ca);
+  const tauxDette = ratio(d.emprunts || 0, d.ca);
+  const bench = comparer({ matiere: tauxMatiere, personnel: tauxMasse, ebe: tauxEbe, resultat: tauxResultat, endettement: tauxDette }, bm);
+  const ec = (id) => { const l = bench && bench.lignes.find((x) => x.id === id); return l && l.verdict !== 'à vérifier' ? l.ecart : 0; };
+
   const restauB2C = !['5629A', '5629B'].includes(client.naf);
   const declencheurs = {
     masse_salariale: clamp((tauxMasse - 0.15) / 0.3),
@@ -60,6 +88,9 @@ function construireProfil(client, exercices, secteurs) {
     beneficiaire: d.resultat > 0 ? 1 : 0,
     tension_matiere: clamp((tauxMatiere - 0.35) / 0.2),
     cloture_decembre: d.resultat > 0 && (String(d.fin).endsWith('1231') || String(d.debut).endsWith('0101')) ? 1 : 0,
+    ecart_personnel: clamp((ec('personnel') - 0.03) / 0.1),
+    ecart_matiere: clamp((ec('matiere') - 0.03) / 0.1),
+    excedent_tresorerie: d.resultat > 0 ? clamp((ratio(d.tresorerieFin, d.ca) - 0.15) / 0.3) : 0,
     cloture_t3: /^\d{4}0[789]\d\d$/.test(String(d.fin)) ? 1 : 0,
   };
   for (const k of Object.keys(declencheurs)) declencheurs[k] = +declencheurs[k].toFixed(2);
@@ -70,6 +101,7 @@ function construireProfil(client, exercices, secteurs) {
     ebe: Math.round(d.ebe * d.facteur), resultat: Math.round(d.resultat * d.facteur), tresorerie: d.tresorerieFin,
     tauxMasse: +tauxMasse.toFixed(3), tauxMatiere: +tauxMatiere.toFixed(3), tauxEbe: +tauxEbe.toFixed(3),
     partTitresRestaurant: +partTR.toFixed(3), partLoyer: +partLoyer.toFixed(3), commissionsLivraison: livraison,
+    tauxResultat: +tauxResultat.toFixed(3), tauxDette: +tauxDette.toFixed(3), bench,
     nbClientsB2B: d.nbClientsB2B, etp: d.etpEstimes, investissements: d.investissements, pge: d.pge, resultatCumule,
     declencheurs,
   };
