@@ -1,9 +1,7 @@
-# Veille automatique, chaque jour à 6 h (heure de Paris) :
-#   - collecte (RSS + data.gouv), scoring et mise à jour de la page sur GitHub Pages ;
-#   - alerte immédiate (issue GitHub, donc e-mail) si une information est urgente :
-#     importance 3 et échéance dans les 30 jours, ou fraude ;
-#   - la synthèse reste celle de la semaine (lundi en cours).
-# Lancement manuel : onglet Actions > Veille quotidienne > Run workflow.
+# Veille automatique, chaque jour à 6 h (heure de Paris), à chaque push et à la demande :
+#   1. construire : collecte (RSS + data.gouv), scoring, prévision, page HTML, alertes immédiates (issues GitHub) ;
+#   2. publier : mise en ligne de la page sur GitHub Pages.
+# Deux tâches séparées : si la publication échoue, « Re-run failed jobs » ne relance qu'elle, sans doublon.
 name: Veille quotidienne
 
 on:
@@ -11,41 +9,46 @@ on:
     - cron: '0 5 * * *'
   workflow_dispatch:
   push:
-    branches: [main]   # chaque push met aussi la page à jour
-
-permissions:
-  contents: read
-  pages: write
-  issues: write
-  id-token: write
+    branches: [main]
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  veille:
+  construire:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
+    permissions:
+      contents: read
+      issues: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
       - name: Générer la note
         run: mkdir -p out && npm run build
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Alertes immédiates
-        continue-on-error: true   # une erreur d'alerte ne bloque pas la mise en ligne de la page
+        continue-on-error: true   # une erreur d'alerte ne bloque pas la mise en ligne
         run: node scripts/alertes-github.js
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
       - id: deploiement
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
