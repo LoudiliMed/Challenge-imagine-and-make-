@@ -23,6 +23,25 @@ const MISSION_COURTE = {
   'excedent-tresorerie': 'Placement de la trésorerie et rémunération du dirigeant',
 };
 
+// Thèmes pour la matrice clients × thèmes (regroupe les actualités par grand sujet)
+const THEMES = [
+  ['paie', 'Paie et charges', /smic|hcr|bulletin|pass-|ij-atmp|atmp|prime-transport|apprentissage|versement-mobilite|code-ape|cp-maladie|pourboires/],
+  ['tr', 'Titres-restaurant', /titres-restaurant/],
+  ['fiscal', 'Fiscalité', /plf2027-(?!indemnites|pacte)|acompte-is|cca-taux|facturation/],
+  ['social', 'Droit social', /licenciement|inaptitude|livreurs|indemnites-rupture/],
+  ['bail', 'Bail et fonds', /bail|cession-fonds/],
+  ['transmission', 'Transmission', /pacte-papin/],
+  ['marche', 'Marché et rentabilité', /conjoncture|defaillances|couts-hotrec|rapide-parts|observatoire|datagouv|origine-poissons/],
+  ['urgence', 'Fraude et sinistres', /doeth|inondations/],
+];
+const THEME_POLE = { social_paie: 'paie', fiscal: 'fiscal', droit_social: 'social', juridique: 'bail', comptabilite: 'marche' };
+function themeDe(it) {
+  const t = THEMES.find(([, , re]) => re.test(it.id));
+  if (t) return t[0];
+  const pole = Object.entries(it.poles || {}).sort((a, b) => b[1] - a[1])[0];
+  return (pole && THEME_POLE[pole[0]]) || 'marche';
+}
+
 function page(ctx) {
   const { semaine, items, profils, m, poles, opps, dateRef, methodeHtml } = ctx;
   const clients = profils.filter((p) => p.exploitable);
@@ -32,10 +51,11 @@ function page(ctx) {
   // Données envoyées à la page (aucun nom de tiers : codes dossiers et agrégats uniquement)
   const data = {
     poles: poles.map((p) => ({ id: p.id, nom: p.nom })),
+    themes: THEMES.map(([id, nom]) => ({ id, nom })),
     items: items.map((it) => ({
       id: it.id, sujet: it.statut === 'conjoncture' ? it.titre : it.titre.split(' : ')[0], titre: it.titre, imp: it.importance, statut: it.statut,
       date: it.dateApplication, j: jours(it), action: it.action, poles: polesDe(it),
-      angles: it.angles, source: it.source,
+      angles: it.angles, source: it.source, th: themeDe(it),
       clients: clients.map((c) => ({ code: c.code, s: m[it.id][c.code].score, mo: m[it.id][c.code].motif || null })).filter((x) => x.s >= 40).sort((a, b) => b.s - a.s),
     })),
     clients: Object.fromEntries(clients.map((c) => [c.code, { act: c.libelleNaf, naf: c.naf, ca: c.ca, ev: c.croissance, ebe: c.ebe, te: c.tauxEbe, ms: c.tauxMasse, mat: c.tauxMatiere,
@@ -50,49 +70,65 @@ function page(ctx) {
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veille restauration – semaine du ${dateFr(semaine)}</title>
 <meta name="claude:search" content="Note de veille hebdomadaire d'un cabinet d'expertise comptable pour un portefeuille de restaurants. On choisit son rôle (associé ou pôle) et l'on obtient sa liste de tâches datées, ses clients à appeler avec la mission à proposer, et quelques informations ; le détail de chaque actualité s'ouvre dans un panneau. Format tableau de bord personnel, liste de tâches.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--fond:light-dark(#e7e4df,#171513);--carte:light-dark(#fff,#211e1b);--encre:light-dark(#191714,#ece8e2);--doux:light-dark(#625c55,#a59e96);--ligne:light-dark(#d9d4cc,#3a3530);--acc:light-dark(#c8371e,#ef6a4f);--zebra:light-dark(#f4f1ed,#1c1a17)}
+:root{color-scheme:light dark;--fond:light-dark(#f3f5fb,#0b0d24);--carte:light-dark(#fff,#151839);--encre:light-dark(#10135a,#e8eaff);--doux:light-dark(#5b6089,#a3a8d6);--ligne:light-dark(#dde1f0,#2a2e5c);--acc:light-dark(#d9661a,#ff9a4d);--zebra:light-dark(#f0f2fa,#1b1f47);--marine:#12127a;--jaune:#f2bd3c;--jaune2:#e5ab22;--r:14px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}a{color:inherit}
-.w{max-width:880px;margin:0 auto;padding:0 20px}small{color:var(--doux);font-size:14px}
+.w{max-width:880px;margin:0 auto;padding:0 20px}small{color:var(--doux);font-size:14px}h1,h2,h3,.role b,.barre b{font-family:"Red Hat Display",Inter,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>.agenda{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin:0 0 8px}@media(max-width:700px){.agenda{grid-template-columns:1fr}}
-.ech{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;width:100%;text-align:left;background:var(--carte);border:0;border-bottom:1px solid var(--ligne);padding:9px 12px;min-height:44px}.ech:hover{background:var(--zebra)}.ech b{color:var(--acc);font-size:14px}.ech span{font-size:15px}
-.cpt{background:var(--carte);padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.cpt div b{display:block;font-size:22px}.cpt small{font-size:13px}.cpt button{grid-column:1/-1;margin-top:4px}
+.ech{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ligne);padding:9px 4px;min-height:44px}.ech:last-child{border-bottom:0}.ech:hover{background:var(--zebra)}.ech b{color:var(--acc);font-size:14px}.ech span{font-size:15px}
+.cpt{padding:4px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.cpt div b{display:block;font-size:22px}.cpt small{font-size:13px}.cpt button{grid-column:1/-1;margin-top:4px}
 .cmp td.v{font-weight:700}.cmp .mieux{color:#2f7d4a}.cmp .moins{color:var(--acc)}.cmp .verif{color:var(--doux);font-style:italic}
 .piste{border-top:1px solid var(--ligne);padding:12px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.actions select{font:inherit;font-size:15px;min-height:40px;padding:6px 8px;border:1px solid var(--ligne);border-radius:4px;background:var(--carte);color:var(--encre)}.actions a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid var(--encre);border-radius:4px;text-decoration:none;font-weight:500}.gain{font-weight:700;color:#2f7d4a}
 .etat{font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--zebra);white-space:nowrap}.etat.signe{background:#2f7d4a;color:#fff}.etat.propose{background:var(--encre);color:var(--carte)}</style>
-<style>#accueil{min-height:100vh;display:grid;place-items:center;padding:40px 0}.sur{color:var(--doux);margin:0 0 8px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 28px}.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-.role{text-align:left;background:var(--carte);border:1px solid var(--ligne);border-radius:6px;padding:18px 20px;min-height:96px;transition:border-color .15s}
-.role:hover{border-color:var(--encre)}.role b{display:block;font-size:20px}.role small{display:block;margin-top:4px}.role.assoc{background:var(--encre);color:var(--carte);border-color:var(--encre)}.role.assoc small{color:inherit;opacity:.75}</style>
-<section id="accueil"><div class="w"><p class="sur">Note de veille · Portefeuille restauration · ${clients.length} dossiers</p>
+<style>#accueil{padding:0 0 60px}.sur{margin:0 0 10px;opacity:.85;font-size:15px}
+.nav{background:var(--carte);border-bottom:1px solid var(--ligne)}.nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;max-width:1100px}
+.marque{display:flex;align-items:center;gap:10px;font:700 18px "Red Hat Display",sans-serif;color:var(--encre);background:none;border:0;padding:0}.marque i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--marine);color:var(--jaune);font-style:normal;font-size:14px}
+.liens{display:flex;gap:6px;flex-wrap:wrap}.liens button{background:none;border:0;padding:8px 12px;border-radius:999px;font-weight:500;color:var(--encre);min-height:40px}.liens button:hover{background:var(--zebra)}
+.hero{background:linear-gradient(120deg,#14148a 0%,#2135b0 45%,#3d8fd1 100%);color:#fff;padding:56px 0 64px}.hero .w{max-width:1100px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}.hero p.chapo{font-size:18px;max-width:640px;opacity:.92;margin:0 0 30px}
+.cherche{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.88);border-radius:999px;padding:6px 6px 6px 22px;max-width:520px;flex:1 1 320px}.cherche input{flex:1;border:0;background:none;font:inherit;font-size:17px;color:#10135a;min-height:44px;outline:none}.cherche input::placeholder{color:#2b3a8f}
+.cherche button{width:48px;height:48px;border-radius:50%;border:0;background:var(--jaune);display:grid;place-items:center;color:#10135a;font-size:20px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.btn{border:0;border-radius:999px;padding:14px 26px;font-weight:600;font-size:16px;min-height:52px}.btn.j{background:var(--jaune);color:#10135a}.btn.j:hover{background:var(--jaune2)}.btn.b{background:#fff;color:#10135a}.btn.b:hover{background:#e9edff}
+.corps{max-width:1100px;margin-top:-28px}.corps .agenda>div,.carte{background:var(--carte);border-radius:var(--r);box-shadow:0 6px 24px rgba(16,19,90,.08);padding:18px 20px}
+.corps .agenda{position:relative}.corps .agenda .grp{margin:0 0 8px}.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.role{text-align:left;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:18px 20px;min-height:96px;transition:border-color .15s,box-shadow .15s;box-shadow:0 2px 10px rgba(16,19,90,.05)}
+.role:hover{border-color:var(--marine);box-shadow:0 8px 24px rgba(16,19,90,.12)}.role b{display:block;font-size:20px}.role small{display:block;margin-top:4px}.role.assoc{background:var(--encre);color:var(--carte);border-color:var(--encre)}.role.assoc small{color:inherit;opacity:.75}</style>
+<section id="accueil">
+<nav class="nav"><div class="w"><button class="marque" id="maison"><i>VR</i>Veille restauration</button>
+<div class="liens"><button id="navMat">Matrices</button><button id="navEnt">Par entreprise</button><button id="navMeth">Méthode</button></div></div></nav>
+<header class="hero"><div class="w"><p class="sur">Note de veille · Portefeuille restauration · ${clients.length} dossiers</p>
 <h1>Semaine du ${dateFr(semaine)}</h1>
+<p class="chapo">Ce qui change pour vos clients, qui appeler en premier, et quelle mission leur proposer.</p>
+<div class="cta"><form class="cherche" id="fCherche" role="search"><input id="qCherche" type="search" placeholder="Un client, un secteur, un sujet…" aria-label="Rechercher un client, un secteur ou un sujet"><button aria-label="Rechercher"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+<button class="btn j" data-r="associe">Clients à appeler</button><button class="btn b" id="ouvrirMat2">Matrices</button></div></div></header>
+<div class="w corps">
 <div class="agenda"><div><h2 class="grp" style="margin-top:0">À ne pas manquer</h2><div id="echeances"></div></div>
 <div><h2 class="grp" style="margin-top:0">Suivi des propositions</h2><div id="suivi"></div></div></div>
 <h2 class="grp">Par secteur d’activité</h2><div class="roles" id="secteurs"></div>
-<div class="roles" style="margin-top:12px"><button class="role mat" id="ouvrirMat"><b>Matrice croisée des secteurs</b><small>Quelles actualités touchent quels secteurs, en un tableau</small></button><button class="role ent" id="ouvrirEnt"><b>Par entreprise</b><small>La fiche de chacun des ${clients.length} clients</small></button></div>
+<div class="roles" style="margin-top:12px"><button class="role mat" id="ouvrirMat"><b>Matrices</b><small>Qui appeler, qui est touché par quoi, où sont les missions</small></button><button class="role ent" id="ouvrirEnt"><b>Par entreprise</b><small>La fiche de chacun des ${clients.length} clients</small></button></div>
 <h2 class="grp">Par pôle du cabinet</h2><div class="roles petits" id="roles"></div></div></section>
 
-<style>#vue{display:none;padding:0 0 60px}#vue.on{display:block}.barre{position:sticky;top:0;z-index:5;background:var(--fond);border-bottom:1px solid var(--ligne)}
+<style>#vue{display:none;padding:0 0 60px}#vue.on{display:block}.barre{position:sticky;top:0;z-index:5;background:var(--marine);color:#fff;border-bottom:0}.barre .lien{background:var(--jaune);border-color:var(--jaune);color:#10135a}
 .barre .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}.barre b{font-size:18px}
-.lien{background:none;border:1px solid var(--ligne);border-radius:4px;padding:8px 12px;min-height:44px}
+.lien{background:var(--carte);border:1px solid var(--ligne);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:500}.lien:hover{border-color:var(--marine)}
 h2{font-size:24px;margin:34px 0 4px}h2 span{color:var(--doux);font-weight:400;font-size:17px}.aide{color:var(--doux);margin:0 0 12px}
-.liste{background:var(--carte);border-top:2px solid var(--encre)}.ligne{display:grid;grid-template-columns:auto 76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 14px;border-bottom:1px solid var(--ligne)}
+.liste{background:var(--carte);border-radius:var(--r);overflow:hidden;box-shadow:0 2px 12px rgba(16,19,90,.06)}.ligne{display:grid;grid-template-columns:auto 76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 14px;border-bottom:1px solid var(--ligne)}
 .ligne.faite{opacity:.45}.ligne.faite .txt b{text-decoration:line-through}
 .coche{width:24px;height:24px;accent-color:var(--acc)}.date{font-weight:700;color:var(--acc);font-size:15px;line-height:1.2}.date small{display:block;font-weight:400}
 .txt b{display:block;font-weight:500}.txt button{background:none;border:0;padding:0;color:var(--doux);font-size:14px;text-decoration:underline}
 .nb{background:var(--zebra);border:0;border-radius:4px;padding:8px 12px;min-height:44px;white-space:nowrap;font-weight:500}
 .cli{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;width:100%;text-align:left;background:var(--carte);border:0;border-bottom:1px solid var(--ligne);padding:12px 14px;min-height:44px}.cli:hover{background:var(--zebra)}.cli .code{font-weight:700}
-.cli .m{display:block;font-weight:500;margin-top:2px}.cli small{display:block}.cli>span>small:first-of-type{display:inline}.masque{display:none}.voirplus{display:block;width:100%;background:var(--carte);border:0;border-bottom:1px solid var(--ligne);padding:12px 14px;min-height:44px;text-align:left;color:var(--acc);font-weight:500}.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--acc);color:#fff;white-space:nowrap;align-self:start}.tag.al{background:var(--encre);color:var(--carte)}
+.cli .m{display:block;font-weight:500;margin-top:2px}.cli small{display:block}.cli>span>small:first-of-type{display:inline}.masque{display:none}.voirplus{display:block;width:100%;background:var(--carte);border:0;border-bottom:1px solid var(--ligne);padding:12px 14px;min-height:44px;text-align:left;color:var(--acc);font-weight:500}.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--jaune);color:#10135a;white-space:nowrap;align-self:start}.tag.al{background:var(--encre);color:var(--carte)}
 .info{display:block;width:100%;text-align:left;background:var(--carte);border:0;border-bottom:1px solid var(--ligne);padding:12px 14px;min-height:44px}.info:hover{background:var(--zebra)}
 .plus{margin-top:8px}.vide{padding:16px 14px;color:var(--doux);background:var(--carte)}
 @media(max-width:560px){.ligne{grid-template-columns:auto minmax(0,1fr);}.ligne .date{grid-column:2}.ligne .txt{grid-column:1/-1}.ligne .nb{grid-column:1/-1;justify-self:start}}</style>
-<section id="vue"><div class="barre"><div class="w"><b id="titreRole"></b><button class="lien" id="changer">Changer de profil</button></div></div>
+<section id="vue"><div class="barre"><div class="w"><b id="titreRole"></b><button class="lien" id="changer">Accueil</button></div></div>
 <div class="w">
 <h2>Vos tâches <span id="nbT"></span></h2><p class="aide">Cochez quand c'est fait. Le bouton de droite montre les clients concernés.</p><div class="liste" id="taches"></div>
 <h2>Vos clients à appeler <span id="nbC"></span></h2><p class="aide">Cliquez sur un client pour lire l'argumentaire et sa fiche.</p><div class="liste" id="appels"></div>
@@ -102,10 +138,10 @@ h2{font-size:24px;margin:34px 0 4px}h2 span{color:var(--doux);font-weight:400;fo
 </div></section>
 
 <style>#ent{display:none;padding:0 0 60px}#ent.on{display:block}.rech{font:inherit;font-size:16px;width:100%;padding:10px 12px;min-height:44px;border:1px solid var(--ligne);border-radius:4px;background:var(--carte);color:var(--encre);margin:6px 0 12px}
-.tab{width:100%;border-collapse:collapse;background:var(--carte);border-top:2px solid var(--encre)}.tab th{text-align:left;font-size:13px;font-weight:500;color:var(--doux);padding:10px 12px;border-bottom:1px solid var(--ligne)}
+.tab{width:100%;border-collapse:collapse;background:var(--carte);border-top:3px solid var(--marine)}.tab th{text-align:left;font-size:13px;font-weight:500;color:var(--doux);padding:10px 12px;border-bottom:1px solid var(--ligne)}
 .tab td{padding:11px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}.tab tbody tr{cursor:pointer}.tab tbody tr:hover{background:var(--zebra)}.num{text-align:right;white-space:nowrap}
-.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap}.st.a{background:var(--acc);color:#fff}.st.v{background:var(--encre);color:var(--carte)}.st.r{color:var(--doux);border:1px solid var(--ligne)}
-.role.ent,.role.mat{border:2px solid var(--acc)}.role.ent b,.role.mat b{color:var(--acc)}.grp{font-size:15px;font-weight:500;color:var(--doux);margin:26px 0 10px}.roles.petits .role{min-height:0;padding:12px 16px}.roles.petits .role b{font-size:16px}.roles.petits .role small{display:none}.sect b{font-size:19px}#panneau.large{width:min(760px,100%)}
+.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap}.st.a{background:var(--jaune);color:#10135a;border-radius:999px}.st.v{background:var(--encre);color:var(--carte)}.st.r{color:var(--doux);border:1px solid var(--ligne)}
+.role.ent,.role.mat{background:var(--marine);border-color:var(--marine);color:#fff}.role.ent small,.role.mat small{color:#cfd5ff}.role.ent:hover,.role.mat:hover{background:#1d1d9c}.grp{font-size:15px;font-weight:500;color:var(--doux);margin:26px 0 10px}.roles.petits .role{min-height:0;padding:12px 16px}.roles.petits .role b{font-size:16px}.roles.petits .role small{display:none}.sect b{font-size:19px}#panneau.large{width:min(760px,100%)}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 18px}.kpi div{background:var(--zebra);padding:8px 10px}.kpi b{display:block;font-size:18px}.kpi small{font-size:12px}
 .tint th{font-size:12px}.tint td{font-size:14px}.niv{font-size:12px;font-weight:700;color:var(--acc)}
 @media(max-width:600px){.cache-m{display:none}}</style>
@@ -124,7 +160,18 @@ h2{font-size:24px;margin:34px 0 4px}h2 span{color:var(--doux);font-weight:400;fo
 <p class="leg"><span><i style="background:rgba(200,55,30,.85)"></i>plus de 2/3 des clients</span><span><i style="background:rgba(200,55,30,.45)"></i>entre 1/3 et 2/3</span><span><i style="background:rgba(200,55,30,.15)"></i>moins de 1/3</span><span>— non concerné</span></p>
 <div style="overflow-x:auto"><table class="mx" id="mx"></table></div></div></section>
 
-<section id="ent"><div class="barre"><div class="w"><b>Par entreprise</b><button class="lien" id="changer2">Changer de profil</button></div></div>
+<style>.onglets{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}.onglets button{border:1px solid var(--ligne);background:var(--carte);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:500}.onglets button.on{background:var(--marine);border-color:var(--marine);color:#fff}
+.q{font:600 26px "Red Hat Display",sans-serif;margin:18px 0 4px}.cartegraph{background:var(--carte);border-radius:var(--r);box-shadow:0 6px 24px rgba(16,19,90,.08);padding:16px}
+#quad svg{width:100%;height:auto;display:block}#quad circle{cursor:pointer;stroke:#fff;stroke-width:1.5}#quad circle:hover{stroke:#10135a;stroke-width:3}#quad text{font:13px Inter,sans-serif;fill:var(--doux)}#quad .zone{font:600 15px "Red Hat Display",sans-serif;paint-order:stroke;stroke:var(--carte);stroke-width:5px;stroke-linejoin:round}
+.top5{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.top5 button{border:1px solid var(--ligne);background:var(--carte);border-radius:999px;padding:8px 14px;min-height:40px}.top5 button b{margin-right:6px}
+.hm{border-collapse:separate;border-spacing:4px;font-size:14px}.hm th{font-weight:500;color:var(--doux);font-size:13px;padding:4px 6px}.hm thead th{vertical-align:bottom;text-align:center;min-width:76px}.hm tbody th{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--carte)}.hm tbody th b{color:var(--encre);margin-right:6px}
+.hm td{width:76px;height:34px;border-radius:8px;text-align:center;cursor:pointer;font-weight:600}.hm td.z{background:var(--zebra);color:transparent;cursor:default}
+.mm td{min-width:120px;height:56px;line-height:1.25}.mm td small{display:block;font-size:12px;font-weight:500;color:inherit;opacity:.85}.mm tbody th{white-space:normal;min-width:220px;max-width:280px;font-size:14px}</style>
+<section id="mats" class="vue2"><div class="barre"><div class="w" style="max-width:1100px"><b>Matrices</b><button class="lien retour">Accueil</button></div></div>
+<div class="w" style="max-width:1100px"><div class="onglets" role="tablist"><button data-tab="quad" class="on">Qui appeler en premier ?</button><button data-tab="themes">Qui est touché par quoi ?</button><button data-tab="missions">Où sont les missions ?</button><button data-tab="secteurs">Actualités × secteurs</button></div>
+<div id="mBody"></div></div></section>
+
+<section id="ent"><div class="barre"><div class="w"><b>Par entreprise</b><button class="lien" id="changer2">Accueil</button></div></div>
 <div class="w"><h2>Les ${clients.length} clients</h2><p class="aide">Cliquez sur une ligne pour voir le tableau de ce qui peut intéresser ce client.</p>
 <input class="rech" id="rech" type="search" placeholder="Rechercher un code client ou une activité" aria-label="Rechercher">
 <div class="scroll" style="overflow-x:auto"><table class="tab"><thead><tr><th>Client</th><th class="cache-m">Activité</th><th class="num">CA</th><th class="num cache-m">Évol.</th><th class="num">Sujets</th><th>Statut</th><th>Suivi</th></tr></thead><tbody id="listeEnt"></tbody></table></div></div></section>
@@ -213,7 +260,7 @@ const SECTS=Object.values(SECT).sort((a,b)=>b.codes.length-a.codes.length);
 const med=a=>{const t=a.filter(x=>x!=null).sort((x,y)=>x-y);return t.length?t[Math.floor((t.length-1)/2)]:null;};
 const touche=(i,sc)=>i.clients.filter(x=>sc.codes.includes(x.code)).length;
 $('secteurs').innerHTML=SECTS.map(sc=>'<button class="role sect" data-s="'+sc.naf+'"><b>'+e(sc.act)+'</b><small>'+sc.codes.length+' client'+(sc.codes.length>1?'s':'')+' · code NAF '+sc.naf+'</small></button>').join('');
-function montrer(id){['accueil','vue','ent','sect','matv'].forEach(x=>{const el=$(x);if(x==='accueil')el.style.display=(id==='accueil'?'':'none');else el.classList.toggle('on',x===id);});window.scrollTo(0,0);}
+function montrer(id){['accueil','vue','ent','sect','matv','mats'].forEach(x=>{const el=$(x);if(x==='accueil')el.style.display=(id==='accueil'?'':'none');else el.classList.toggle('on',x===id);});window.scrollTo(0,0);}
 function ouvrirSecteur(naf){const sc=SECT[naf];$('titreSect').textContent=sc.act+' · '+sc.codes.length+' clients';
  const cl=sc.codes.map(k=>D.clients[k]);const aAppeler=sc.codes.filter(k=>{const o=D.opps.find(x=>x.code===k);return o&&o.cat==='favorable';}).length;
  $('kpiSect').innerHTML='<div><small>Clients</small><b>'+sc.codes.length+'</b></div><div><small>CA médian</small><b>'+keur(med(cl.map(c=>c.ca)))+'</b></div><div><small>Évolution médiane</small><b>'+ev(med(cl.map(c=>c.ev)))+'</b></div><div><small>Salaires médians</small><b>'+pc(med(cl.map(c=>c.ms)))+'</b><small>du CA</small></div><div><small>À appeler</small><b>'+aAppeler+'</b></div>';
@@ -264,10 +311,59 @@ function exporter(){const l=[['client','activite','mission_principale','pole','e
 let DL=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d;}).catch(()=>{});
 accueil();
 
+
+// ---------- Matrices
+const ebeRef=cl=>{const l=cl.bm&&cl.bm.l.find(x=>x[0]==='EBE');return l?l[2]:0.084;};
+let ongletMat='quad';
+function ouvrirMats(t){ongletMat=t||ongletMat;document.querySelectorAll('.onglets button').forEach(b=>b.classList.toggle('on',b.dataset.tab===ongletMat));
+ ({quad:matQuad,themes:matThemes,missions:matMissions,secteurs:matSecteurs})[ongletMat]();montrer('mats');}
+function matQuad(){const pts=Object.entries(D.clients).map(([k,c])=>({k,c,x:Math.max(-20,Math.min(20,((c.te||0)-ebeRef(c))*100)),y:sujetsDe(k).length}));
+ const ys=pts.map(p=>p.y).sort((a,b)=>a-b),ym=ys[Math.floor(ys.length/2)],ymax=Math.max(...ys)+1,cmax=Math.max(...pts.map(p=>p.c.ca||0));
+ const W=760,H=460,L=56,R=20,T=20,B=48,X=x=>L+(x+20)/40*(W-L-R),Y=y=>T+(1-y/ymax)*(H-T-B),xm=X(0),yc=Y(ym);
+ const zone=p=>p.x>=0?(p.y>=ym?'prio':'sain'):(p.y>=ym?'acc':'surv');
+ const COUL={prio:'#f2bd3c',acc:'#d9661a',surv:'#8b90b8',sain:'#3d6fd1'};
+ const LIB={prio:'À appeler en priorité',acc:'À accompagner',surv:'À surveiller',sain:'Sains : entretien annuel'};
+ let g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Clients selon la rentabilité et le nombre de sujets">'+
+ '<rect x="'+xm+'" y="'+T+'" width="'+(W-R-xm)+'" height="'+(yc-T)+'" fill="#f2bd3c" opacity=".14"/><rect x="'+L+'" y="'+T+'" width="'+(xm-L)+'" height="'+(yc-T)+'" fill="#d9661a" opacity=".08"/>'+
+ '<line x1="'+xm+'" x2="'+xm+'" y1="'+T+'" y2="'+(H-B)+'" stroke="currentColor" opacity=".25"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+yc+'" y2="'+yc+'" stroke="currentColor" opacity=".25"/>'+
+ '<text class="zone" x="'+(W-R-8)+'" y="'+(T+22)+'" text-anchor="end" style="fill:#b07d06">'+LIB.prio+'</text><text class="zone" x="'+(L+8)+'" y="'+(T+22)+'" style="fill:#d9661a">'+LIB.acc+'</text>'+
+ '<text class="zone" x="'+(L+8)+'" y="'+(H-B-10)+'">'+LIB.surv+'</text><text class="zone" x="'+(W-R-8)+'" y="'+(H-B-10)+'" text-anchor="end" style="fill:#3d6fd1">'+LIB.sain+'</text>'+
+ '<text x="'+((L+W-R)/2)+'" y="'+(H-12)+'" text-anchor="middle">Rentabilité (EBE) par rapport au secteur, en points de CA  →</text>'+
+ '<text x="'+L+'" y="'+(H-B+18)+'">−20</text><text x="'+xm+'" y="'+(H-B+18)+'" text-anchor="middle">moyenne</text><text x="'+(W-R)+'" y="'+(H-B+18)+'" text-anchor="end">+20</text>'+
+ '<text transform="translate(16 '+((T+H-B)/2)+') rotate(-90)" text-anchor="middle">Nombre de sujets qui le concernent  →</text>';
+ pts.sort((a,b)=>(b.c.ca||0)-(a.c.ca||0)).forEach(p=>{const z=zone(p);g+='<circle data-c="'+p.k+'" cx="'+X(p.x).toFixed(1)+'" cy="'+(Y(p.y)+((parseInt(p.k.slice(-2),10)%7)-3)).toFixed(1)+'" r="'+(6+Math.sqrt((p.c.ca||0)/cmax)*12).toFixed(1)+'" fill="'+COUL[z]+'" fill-opacity=".9"><title>Client '+p.k+' · '+e(p.c.act)+' · '+LIB[z]+'</title></circle>';});
+ g+='</svg>';
+ const top=pts.filter(p=>zone(p)==='prio').sort((a,b)=>b.y-a.y||b.x-a.x).slice(0,6);
+ $('mBody').innerHTML='<p class="q">Qui appeler en premier ?</p><p class="aide">Chaque point est un client ; sa taille dépend de son chiffre d’affaires. En haut à droite : rentable et très concerné par l’actualité, donc prêt à investir dans une mission. Cliquez sur un point.</p>'+
+ '<div class="cartegraph" id="quad">'+g+'</div>'+(top.length?'<p style="margin:18px 0 0"><b>Les premiers à appeler</b></p><div class="top5">'+top.map(p=>'<button data-c="'+p.k+'"><b>'+p.k+'</b>'+e(p.c.act)+'</button>').join('')+'</div>':'');}
+function chaleur(v){const a=Math.min(1,v/100);return 'background:rgba(33,53,176,'+(0.12+a*0.83).toFixed(2)+');color:'+(a>0.45?'#fff':'#10135a');}
+function matThemes(){const T=D.themes.filter(t=>D.items.some(i=>i.th===t.id&&i.clients.length));
+ const rows=Object.entries(D.clients).map(([k,c])=>{const sj=sujetsDe(k);return {k,c,cells:T.map(t=>{const x=sj.filter(s=>s.i.th===t.id);return {n:x.length,max:x.length?Math.max(...x.map(s=>s.s)):0};}),tot:sj.length};}).sort((a,b)=>b.tot-a.tot);
+ $('mBody').innerHTML='<p class="q">Qui est touché par quoi ?</p><p class="aide">Le chiffre indique le nombre de sujets du thème qui concernent le client. Plus la case est foncée, plus l’enjeu est fort. Cliquez pour ouvrir la fiche.</p>'+
+ '<div class="cartegraph" style="overflow-x:auto"><table class="hm"><thead><tr><th></th>'+T.map(t=>'<th>'+e(t.nom)+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(r=>'<tr><th><b>'+r.k+'</b>'+e(r.c.act.replace('Restauration ','Rest. '))+'</th>'+r.cells.map(c=>c.n?'<td data-c="'+r.k+'" style="'+chaleur(c.max)+'">'+c.n+'</td>':'<td class="z">0</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+function matMissions(){const M={};
+ D.opps.filter(o=>o.cat==='favorable').forEach(o=>o.pistes.filter(p=>p.nature==='favorable').forEach(p=>{const naf=D.clients[o.code].naf;(M[p.m]=M[p.m]||{});(M[p.m][naf]=M[p.m][naf]||{codes:[],g:0});M[p.m][naf].codes.push(o.code);M[p.m][naf].g+=p.g||0;}));
+ const rows=Object.entries(M).map(([m,c])=>({m,c,n:Object.values(c).reduce((s,x)=>s+x.codes.length,0)})).sort((a,b)=>b.n-a.n);const S=SECTS.filter(sc=>rows.some(r=>r.c[sc.naf]));const nmax=Math.max(1,...rows.flatMap(r=>Object.values(r.c).map(x=>x.codes.length)));
+ window.MISS=M;
+ $('mBody').innerHTML='<p class="q">Où sont les missions ?</p><p class="aide">Nombre de clients à qui proposer chaque mission, par secteur. Quand c’est chiffré, l’écart avec la moyenne du secteur est indiqué en euros par an. Cliquez pour voir les clients.</p>'+
+ '<div class="cartegraph" style="overflow-x:auto"><table class="hm mm"><thead><tr><th></th>'+S.map(sc=>'<th>'+e(sc.act.replace('Restauration ','Rest. '))+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+
+ rows.map((r,i)=>'<tr><th>'+e(r.m)+'</th>'+S.map(sc=>{const x=r.c[sc.naf];return x?'<td data-mi="'+i+'" data-naf="'+sc.naf+'" style="'+chaleur(x.codes.length/nmax*100)+'">'+x.codes.length+' client'+(x.codes.length>1?'s':'')+(x.g>0?'<small>'+keur(x.g)+' / an</small>':'')+'</td>':'<td class="z">0</td>';}).join('')+'<td style="background:var(--zebra);font-weight:700">'+r.n+'</td></tr>').join('')+'</tbody></table></div>';
+ window.MISSR=rows;}
+function matSecteurs(){ouvrirMatrice();$('mBody').innerHTML='<p class="q">Quelles actualités touchent quels secteurs ?</p><p class="aide">Chaque case indique combien de clients du secteur sont concernés. Cliquez pour le détail.</p><div class="cartegraph" style="overflow-x:auto"><table class="mx">'+$('mx').innerHTML+'</table></div>';montrer('mats');}
+$('mBody').addEventListener('click',ev2=>{const c=ev2.target.closest('[data-c],[data-i],[data-mi]');if(!c)return;
+ if(c.dataset.mi!=null){const r=window.MISSR[+c.dataset.mi],x=r.c[c.dataset.naf];panneau('<small>'+e(SECT[c.dataset.naf].act)+'</small><h3>'+e(r.m)+'</h3>'+(x.g>0?'<p class="gain">Écart avec la moyenne du secteur : '+eur(x.g)+' par an au total</p>':'')+'<b>Clients ('+x.codes.length+')</b><div class="chips">'+x.codes.map(k=>'<button class="chip" data-c="'+k+'">'+k+'</button>').join('')+'</div>');return;}
+ if(c.dataset.c&&c.tagName!=='BUTTON')ficheClient(c.dataset.c);else if(c.dataset.i)detailItem(c.dataset.i);});
+// Recherche
+$('fCherche').addEventListener('submit',ev2=>{ev2.preventDefault();const q=$('qCherche').value.trim();if(!q)return;const ql=q.toLowerCase();
+ if(D.clients[q])return ficheClient(q);
+ const sc=SECTS.find(x=>x.act.toLowerCase().includes(ql)||x.naf.toLowerCase()===ql.replace('.',''));if(sc)return ouvrirSecteur(sc.naf);
+ const it=D.items.find(i=>i.titre.toLowerCase().includes(ql));if(it)return detailItem(it.id);
+ $('rech').value=q;montrer('ent');listeEnt();});
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.r)ouvrirRole(b.dataset.r);else if(b.dataset.i)detailItem(b.dataset.i);else if(b.dataset.c)ficheClient(b.dataset.c);
   else if(b.id==='fermer')fermer();else if(b.id==='changer'){$('vue').classList.remove('on');$('accueil').style.display='';}
-  else if(b.dataset.s)ouvrirSecteur(b.dataset.s);else if(b.id==='ouvrirMat')ouvrirMatrice();else if(b.classList.contains('retour'))montrer('accueil');
+  else if(b.dataset.s)ouvrirSecteur(b.dataset.s);else if(b.id==='ouvrirMat'||b.id==='ouvrirMat2'||b.id==='navMat')ouvrirMats('quad');else if(b.dataset.tab)ouvrirMats(b.dataset.tab);else if(b.id==='maison')montrer('accueil');else if(b.id==='navMeth')panneau($('tplMethode').innerHTML);else if(b.id==='navEnt'){montrer('ent');listeEnt();}else if(b.classList.contains('retour'))montrer('accueil');
   else if(b.id==='ouvrirEnt'){$('accueil').style.display='none';$('ent').classList.add('on');listeEnt();window.scrollTo(0,0);}else if(b.id==='changer2'){$('ent').classList.remove('on');$('accueil').style.display='';}
   else if(b.id==='methode')panneau($('tplMethode').innerHTML);else if(b.id==='export')exporter();});
 document.addEventListener('change',ev=>{const c=ev.target;if(c.dataset.suivi){suivi[c.dataset.suivi]={e:c.value,d:new Date().toISOString().slice(0,10)};ecrire(cleSuivi,suivi);accueil();if($('ent').classList.contains('on'))listeEnt();return;}if(c.dataset.f){faites[c.dataset.f]=c.checked;ecrire(cleFait,faites);c.closest('.ligne').classList.toggle('faite',c.checked);}});
