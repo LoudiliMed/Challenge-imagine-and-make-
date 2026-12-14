@@ -37,6 +37,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Alertes immédiates
+        continue-on-error: true   # une erreur d'alerte ne bloque pas la mise en ligne de la page
         run: node scripts/alertes-github.js
         env:
           GITHUB_TOKEN: ${{ github.token }}
