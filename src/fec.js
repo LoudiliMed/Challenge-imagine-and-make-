@@ -56,11 +56,19 @@ function indicateurs(lignes) {
   const r = { ca: 0, achatsConso: 0, chargesExt: 0, impotsTaxes: 0, salaires: 0, chargesSociales: 0, subventions: 0,
     produits: 0, charges: 0, treso: 0, emprunts: 0, capitauxPropres: 0, dettesFiscSoc: 0, investissements: 0,
     loyers: 0, energie: 0, interim: 0, encaissementsTR: 0, commissionsLivraison: 0, pge: false, apprentis: false,
-    pourboires: false, clientsB2B: new Set(), ventesB2B: 0, dateMin: '99999999', dateMax: '00000000' };
+    pourboires: false, clientsB2B: new Set(), ventesB2B: 0, dateMin: '99999999', dateMax: '00000000', tresoOuv: 0, mois: {} };
   for (const l of lignes) {
     const c = l.compte, solde = l.cr - l.d; // solde créditeur
     const an = /^(AN|RAN|ANO|OUV)/i.test(l.j);
     if (!an && l.date) { if (l.date < r.dateMin) r.dateMin = l.date; if (l.date > r.dateMax) r.dateMax = l.date; }
+    // Série mensuelle (prévision de trésorerie) : flux de trésorerie (51, 53), CA et charges décaissables par mois
+    if ((c.startsWith('51') || c.startsWith('53')) && an) r.tresoOuv += l.d - l.cr;
+    if (!an && /^\d{8}$/.test(l.date)) {
+      const mm = (r.mois[l.date.slice(0, 6)] = r.mois[l.date.slice(0, 6)] || { flux: 0, ca: 0, charges: 0 });
+      if (c.startsWith('51') || c.startsWith('53')) mm.flux += l.d - l.cr;
+      if (c.startsWith('70')) mm.ca += solde;
+      if (/^6[0-4]/.test(c)) mm.charges -= solde;
+    }
     if (c.startsWith('70')) r.ca += solde;
     if (c.startsWith('60')) r.achatsConso -= solde;
     if (c.startsWith('6061')) r.energie -= solde;
@@ -94,7 +102,8 @@ function indicateurs(lignes) {
     debut: r.dateMin, fin: r.dateMax, dureeJours: duree, partiel: duree !== null && duree < 330, ca: arr(r.ca), achatsConso: arr(r.achatsConso), chargesExternes: arr(r.chargesExt),
     loyers: arr(r.loyers), energie: arr(r.energie), interim: arr(r.interim), salaires: arr(r.salaires),
     chargesSociales: arr(r.chargesSociales), masseSalariale: arr(masse), ebe: arr(vaEbe), resultat: arr(r.produits - r.charges),
-    tresorerieFin: arr(r.treso), emprunts: arr(r.emprunts), capitauxPropres: arr(r.capitauxPropres),
+    tresorerieFin: arr(r.treso), tresorerieOuverture: arr(r.tresoOuv),
+    mensuel: Object.keys(r.mois).sort().map((m) => ({ m, flux: arr(r.mois[m].flux), ca: arr(r.mois[m].ca), charges: arr(r.mois[m].charges) })), emprunts: arr(r.emprunts), capitauxPropres: arr(r.capitauxPropres),
     dettesFiscalesSociales: arr(r.dettesFiscSoc), investissements: arr(r.investissements),
     encaissementsTitresRestaurant: arr(r.encaissementsTR), commissionsLivraison: arr(r.commissionsLivraison),
     nbClientsB2B: r.clientsB2B.size, ventesB2B: arr(r.ventesB2B), pge: r.pge, apprentis: r.apprentis, pourboires: r.pourboires,

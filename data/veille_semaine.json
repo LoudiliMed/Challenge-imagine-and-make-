@@ -724,7 +724,8 @@
    },
    "action": "Lancer une revue des clients aux indicateurs dégradés (EBE négatif, trésorerie en baisse).",
    "declencheurs": [
-    "difficulte"
+    "difficulte",
+    "tension_tresorerie"
    ]
   },
   {

@@ -35,6 +35,13 @@ const arg = (nom) => { const i = process.argv.indexOf(nom); return i > 0 ? proce
   const fec = lire('data/indicateurs_fec.json');
   const clients = lire('data/clients.json');
   let profils = clients.map((c) => construireProfil(c, fec[c.code] || [], secteurs, benchmarks));
+  // Prévision de trésorerie à 3 mois (src/prevision.js) et déclencheur associé
+  const { prevoir } = require('./src/prevision');
+  for (const p of profils) {
+    p.prevision = prevoir(fec[p.code] || []);
+    const r = p.prevision && p.prevision.risque;
+    p.declencheurs = { ...p.declencheurs, tension_tresorerie: r === 'eleve' ? 1 : r === 'surveiller' ? 0.6 : 0 };
+  }
 
   // RGPD : pour une diffusion hors cabinet, remplace les codes dossier par un pseudonyme (HMAC-SHA256).
   // Avec VEILLE_SEL défini, le cabinet retrouve le même pseudonyme à chaque édition ; sans, le lien est perdu.

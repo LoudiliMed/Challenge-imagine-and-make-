@@ -21,6 +21,7 @@ const MISSION_COURTE = {
   'diagnostic-personnel': 'Diagnostic de productivité (personnel au-dessus du secteur)',
   'ingenierie-carte': 'Ingénierie de la carte (coût matière au-dessus du secteur)',
   'excedent-tresorerie': 'Placement de la trésorerie et rémunération du dirigeant',
+  'tension-tresorerie': 'Plan de trésorerie à 13 semaines (tension prévue)',
 };
 
 // Thèmes pour la matrice clients × thèmes (regroupe les actualités par grand sujet)
@@ -60,6 +61,7 @@ function page(ctx) {
     })),
     clients: Object.fromEntries(clients.map((c) => [c.code, { act: c.libelleNaf, naf: c.naf, ca: c.ca, ev: c.croissance, ebe: c.ebe, te: c.tauxEbe, ms: c.tauxMasse, mat: c.tauxMatiere,
       tr: c.partTitresRestaurant, loy: c.partLoyer, etp: c.etp, b2b: c.nbClientsB2B, liv: c.commissionsLivraison, anc: c.anciennete, ex: c.exercice, ccn: c.ccn,
+      pv: c.prevision || null, sim: { ca: c.ca, ach: Math.round((c.tauxMatiere || 0) * c.ca), mas: Math.round((c.tauxMasse || 0) * c.ca), ebe: c.ebe },
       bm: c.bench ? { src: c.bench.source, ech: c.bench.echantillon, url: c.bench.url, l: c.bench.lignes.map((l) => [l.lib, l.client, l.secteur, l.verdict]) } : null }])),
     opps: opps.map((c) => ({
       code: c.code, prio: c.priorite, cat: c.categorie,
@@ -71,9 +73,9 @@ function page(ctx) {
 <title>Prométhée – semaine du ${dateFr(semaine)}</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 rx=%2226%22 fill=%22%2312127a%22/%3E%3Cg transform=%22translate%2860 60%29%22%3E%3Cpath d=%22M-42,0 Q0,-34 42,0 Q0,34 -42,0 Z%22 fill=%22none%22 stroke=%22%23f2bd3c%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3Cpath transform=%22translate%280 1%29 scale%280.46%29%22 d=%22M0,-34 C14,-18 24,-6 24,10 C24,26 13,36 0,36 C-13,36 -24,26 -24,10 C-24,-2 -16,-10 -10,-18 C-8,-8 -4,-4 2,-2 C4,-14 2,-24 0,-34 Z%22 fill=%22%23f2bd3c%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="Note de veille hebdomadaire d'un cabinet d'expertise comptable pour un portefeuille de restaurants. On choisit son rôle (associé ou pôle) et l'on obtient sa liste de tâches datées, ses clients à appeler avec la mission à proposer, et quelques informations ; le détail de chaque actualité s'ouvre dans un panneau. Format tableau de bord personnel, liste de tâches.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--fond:light-dark(#eef7fd,#0c0f30);--carte:light-dark(#fff,#151a45);--encre:light-dark(#1e2266,#e6f3fc);--doux:light-dark(#4f5a8a,#a9c8e2);--ligne:light-dark(#cfe6f5,#2a3270);--acc:light-dark(#d9661a,#ff9a4d);--zebra:light-dark(#e4f3fc,#1a2054);--marine:#1e2266;--bleu:#89cff0;--jaune:#fce205;--jaune2:#e8cf00;--r:14px}
+:root{color-scheme:light dark;--fond:light-dark(#fafbfd,#0c0f30);--carte:light-dark(#fff,#151a45);--encre:light-dark(#1e2266,#e6f3fc);--doux:light-dark(#4f5a8a,#a9c8e2);--ligne:light-dark(#cfe6f5,#2a3270);--acc:light-dark(#d9661a,#ff9a4d);--zebra:light-dark(#e4f3fc,#1a2054);--marine:#1e2266;--bleu:#89cff0;--jaune:#fce205;--jaune2:#e8cf00;--r:14px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}a{color:inherit}
@@ -100,14 +102,32 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0 0 14px;font-weight:6
 .corps .agenda{position:relative}.corps .agenda .grp{margin:0 0 8px}.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
 .role{text-align:left;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:18px 20px;min-height:96px;transition:border-color .15s,box-shadow .15s;box-shadow:0 2px 10px rgba(16,19,90,.05)}
 .role:hover{border-color:var(--marine);box-shadow:0 8px 24px rgba(16,19,90,.12)}.role b{display:block;font-size:20px}.role small{display:block;margin-top:4px}.role.assoc{background:var(--encre);color:var(--carte);border-color:var(--encre)}.role.assoc small{color:inherit;opacity:.75}</style>
+<style>
+.nav{background:var(--fond);border-bottom:1px solid var(--ligne)}.nav .w{max-width:1240px;min-height:78px}.liens{gap:22px}.liens button{font-size:17px;background:none}
+.hero{background:none;color:var(--encre);padding:76px 0 0;text-align:center}.hero .sur{opacity:1;color:var(--doux);font-size:16px;margin-bottom:18px}
+.hero h1{font:600 clamp(40px,6.4vw,92px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em;margin:0 auto 26px;max-width:1040px;color:var(--encre)}
+.hero p.chapo{margin:0 auto 34px;font-size:clamp(17px,1.6vw,21px);opacity:.85;max-width:720px}
+.cta{justify-content:center}
+.pill{display:inline-flex;align-items:center;gap:16px;border:0;border-radius:999px;background:var(--jaune);color:#1e2266;font:600 18px Inter,sans-serif;height:60px;padding:0 28px 0 0}
+.pill i{width:60px;height:60px;flex:none;border-radius:50%;background:var(--marine);color:#fff;display:grid;place-items:center;font-style:normal;transition:transform .25s}.pill:hover i{transform:rotate(45deg)}.pill:hover{background:var(--jaune2)}
+.pill.clair{background:var(--carte);color:var(--encre);box-shadow:inset 0 0 0 1px var(--ligne)}.pill.clair:hover{box-shadow:inset 0 0 0 1px var(--marine)}
+.pill.petit{height:48px;font-size:16px;padding-right:22px;gap:12px}.pill.petit i{width:48px;height:48px}
+.hero .cherche{margin:28px auto 0;background:var(--carte);box-shadow:inset 0 0 0 1px var(--ligne)}.hero .cherche input{color:var(--encre)}.hero .cherche input::placeholder{color:var(--doux)}
+.orbe{display:block;margin:56px auto 0;border:0;background:none;padding:0;width:min(780px,100%);cursor:pointer;color:var(--encre)}.orbe svg{width:100%;height:auto;display:block}.orbe span{display:block;color:var(--doux);font-size:14px;margin-top:12px}
+.orbe .disque{fill:light-dark(#dff1fb,#1a2054)}.orbe:hover .disque{fill:light-dark(#d2ebf9,#212869)}
+.corps{margin-top:48px}
+@media(max-width:760px){.liens,.nav .pill{display:none}}
+.pill i{background:light-dark(var(--marine),var(--bleu));color:light-dark(#fff,#1e2266)}
+</style>
 <section id="accueil">
 <nav class="nav"><div class="w"><button class="marque" id="maison"><svg viewBox="0 0 120 120" width="38" height="38" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#1e2266"/><g transform="translate(60 60)"><path d="M-42,0 Q0,-34 42,0 Q0,34 -42,0 Z" fill="none" stroke="#fce205" stroke-width="5" stroke-linejoin="round"/><path transform="translate(0 1) scale(0.46)" d="M0,-34 C14,-18 24,-6 24,10 C24,26 13,36 0,36 C-13,36 -24,26 -24,10 C-24,-2 -16,-10 -10,-18 C-8,-8 -4,-4 2,-2 C4,-14 2,-24 0,-34 Z" fill="#fce205"/></g></svg><span>Prométhée<small>Voir avant, agir à temps</small></span></button>
-<div class="liens"><button id="navMat">Matrices</button><button id="navEnt">Par entreprise</button><button id="navMeth">Méthode</button></div></div></nav>
-<header class="hero"><div class="w"><p class="sur">Prométhée · Note de veille · Portefeuille restauration · ${clients.length} dossiers</p>
-<h1>Semaine du ${dateFr(semaine)}</h1>
-<p class="chapo">Ce qui change pour vos clients, qui appeler en premier, et quelle mission leur proposer.</p>
-<div class="cta"><form class="cherche" id="fCherche" role="search"><input id="qCherche" type="search" placeholder="Un client, un secteur, un sujet…" aria-label="Rechercher un client, un secteur ou un sujet"><button aria-label="Rechercher"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
-<button class="btn j" data-r="associe">Clients à appeler</button><button class="btn b" id="ouvrirMat2">Matrices</button></div></div></header>
+<div class="liens"><button id="navMat">Matrices</button><button id="navEnt">Par entreprise</button><button id="navMeth">Méthode</button></div><button class="pill petit" data-r="associe"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Clients à appeler</button></div></nav>
+<header class="hero"><div class="w"><p class="sur">Semaine du ${dateFr(semaine)} · ${clients.length} dossiers</p>
+<h1>Ce qui change pour vos clients, et qui appeler en premier.</h1>
+<p class="chapo">Prométhée lit l’actualité chaque jour, repère les clients concernés et prépare la mission à leur proposer.</p>
+<div class="cta"><button class="pill" data-r="associe"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Clients à appeler</button><button class="pill clair" id="ouvrirMat2"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i>Matrices</button></div>
+<form class="cherche" id="fCherche" role="search"><input id="qCherche" type="search" placeholder="Un client, un secteur, un sujet…" aria-label="Rechercher un client, un secteur ou un sujet"><button aria-label="Rechercher"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+<button class="orbe" id="orbeBtn" aria-label="Ouvrir la matrice : qui appeler en premier"><svg id="orbe" viewBox="0 0 640 330" role="img" aria-hidden="true"></svg><span>Vos ${clients.length} clients, placés selon leur rentabilité et l’actualité qui les touche</span></button></div></header>
 <div class="w corps">
 <div class="agenda"><div><h2 class="grp" style="margin-top:0">À ne pas manquer</h2><div id="echeances"></div></div>
 <div><h2 class="grp" style="margin-top:0">Suivi des propositions</h2><div id="suivi"></div></div></div>
@@ -168,8 +188,12 @@ h2{font-size:24px;margin:34px 0 4px}h2 span{color:var(--doux);font-weight:400;fo
 .hm{border-collapse:separate;border-spacing:4px;font-size:14px}.hm th{font-weight:500;color:var(--doux);font-size:13px;padding:4px 6px}.hm thead th{vertical-align:bottom;text-align:center;min-width:76px}.hm tbody th{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--carte)}.hm tbody th b{color:var(--encre);margin-right:6px}
 .hm td{width:76px;height:34px;border-radius:8px;text-align:center;cursor:pointer;font-weight:600}.hm td.z{background:var(--zebra);color:transparent;cursor:default}
 .mm td{min-width:120px;height:56px;line-height:1.25}.mm td small{display:block;font-size:12px;font-weight:500;color:inherit;opacity:.85}.mm tbody th{white-space:normal;min-width:220px;max-width:280px;font-size:14px}</style>
+<style>.bloc{margin-top:22px;border:1px solid var(--ligne);border-radius:var(--r);padding:14px 16px}.etiq{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.etiq.prev{background:var(--marine);color:#fff}.etiq.simu{background:var(--jaune);color:#1e2266}.risque{font-weight:700}.risque.eleve,.risque.decouvert{color:var(--acc)}.risque.surveiller{color:#8a7a00}.risque.faible{color:#2f86c0}
+.tg svg{width:100%;height:auto;display:block}.tg text{font:12px Inter,sans-serif;fill:var(--doux)}.curseurs{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}.curseurs label{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 10px;align-items:center;font-size:14px}.curseurs input{grid-column:1/-1;width:100%;accent-color:#1e2266}.curseurs output{text-align:right;font-weight:700}
+.presets{display:flex;flex-wrap:wrap;gap:6px}.presets button{border:1px solid var(--ligne);background:var(--carte);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px}.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}.res div{background:var(--zebra);border-radius:10px;padding:8px 10px}.res b{display:block;font-size:18px}.res small{font-size:12px}.avert{font-size:13px;color:var(--doux);margin:8px 0 0}</style>
 <section id="mats" class="vue2"><div class="barre"><div class="w" style="max-width:1100px"><b>Matrices</b><button class="lien retour">Accueil</button></div></div>
-<div class="w" style="max-width:1100px"><div class="onglets" role="tablist"><button data-tab="quad" class="on">Qui appeler en premier ?</button><button data-tab="themes">Qui est touché par quoi ?</button><button data-tab="missions">Où sont les missions ?</button><button data-tab="secteurs">Actualités × secteurs</button></div>
+<div class="w" style="max-width:1100px"><div class="onglets" role="tablist"><button data-tab="quad" class="on">Qui appeler en premier ?</button><button data-tab="themes">Qui est touché par quoi ?</button><button data-tab="missions">Où sont les missions ?</button><button data-tab="treso">Trésorerie à 3 mois</button><button data-tab="secteurs">Actualités × secteurs</button></div>
 <div id="mBody"></div></div></section>
 
 <section id="ent"><div class="barre"><div class="w"><b>Par entreprise</b><button class="lien" id="changer2">Accueil</button></div></div>
@@ -286,10 +310,11 @@ function comparaison(cl){if(!cl.bm)return '';
  '</tbody></table></div><small>Source : '+e(cl.bm.src)+' — '+e(cl.bm.ech)+(cl.bm.url?' — <a href="'+e(cl.bm.url)+'" target="_blank" rel="noopener">consulter</a>':'')+'</small>';}
 function mail(p){return 'mailto:?subject='+encodeURIComponent('Proposition : '+p.m)+'&body='+encodeURIComponent('Bonjour,\\n\\n'+p.amorce+'\\n\\nPouvons-nous en parler lors d’un rendez-vous de 30 minutes dans les deux semaines ?\\n\\nBien cordialement,\\n');}
 const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
-function ficheClient(code){const cl=D.clients[code];const o=D.opps.find(x=>x.code===code);const sj=sujetsDe(code);const et=(suivi[code]||{}).e||'';
+let ficheCode=null;
+function ficheClient(code){ficheCode=code;const cl=D.clients[code];const o=D.opps.find(x=>x.code===code);const sj=sujetsDe(code);const et=(suivi[code]||{}).e||'';
   panneau('<small>'+e(cl.act)+' · '+e(cl.ccn)+' · comptes clos en '+e(cl.ex.slice(9,13))+'</small><h3>Client '+code+'</h3>'+
   '<div class="kpi"><div><small>Chiffre d’affaires</small><b>'+keur(cl.ca)+'</b><small>'+ev(cl.ev)+' sur un an</small></div><div><small>EBE</small><b>'+pc(cl.te)+'</b><small>du CA</small></div><div><small>Effectif estimé</small><b>'+cl.etp+' ETP</b></div></div>'+
-  comparaison(cl)+
+  comparaison(cl)+blocTreso(code)+
   '<p style="margin-top:22px"><b>Missions à lui proposer</b></p>'+
   (o?'<div class="actions" style="margin:0 0 6px"><label for="selSuivi">Suivi</label><select id="selSuivi" data-suivi="'+code+'">'+ETATS.map(t=>'<option value="'+t[0]+'"'+(t[0]===et?' selected':'')+'>'+e(t[1])+'</option>').join('')+'</select></div>'+
    o.pistes.map(p=>'<div class="piste"><b>'+(p.nature==='alerte'?'Vigilance : ':'')+e(p.m)+'</b> <small>· '+e(nomPole[p.pole])+'</small><br><small>'+e(p.signal)+'</small>'+(p.g>0?'<br><span class="gain">Écart avec la moyenne du secteur : '+eur(p.g)+' par an</span>':'')+
@@ -297,7 +322,7 @@ function ficheClient(code){const cl=D.clients[code];const o=D.opps.find(x=>x.cod
    :'<p class="aide">Pas de mission identifiée cette semaine.</p>')+
   '<p style="margin-top:22px"><b>Ce qui peut l’intéresser ('+sj.length+')</b></p><div style="overflow-x:auto"><table class="tab tint"><thead><tr><th>Sujet</th><th>Pourquoi lui</th><th>Échéance</th><th>Niveau</th></tr></thead><tbody>'+
   (sj.length?sj.map(x=>'<tr data-i="'+x.i.id+'"><td><b>'+e(x.i.sujet)+'</b></td><td>'+e(pourquoi(x.mo,cl))+'</td><td>'+(x.i.date?dc(x.i.date):'—')+'</td><td class="niv">'+(x.s>=60?'Fort':'Moyen')+'</td></tr>').join(''):'<tr><td colspan="4">Aucun sujet au-dessus du seuil cette semaine.</td></tr>')+'</tbody></table></div>',true);
-  $('panneau').querySelectorAll('tr[data-i]').forEach(tr=>{tr.style.cursor='pointer';tr.onclick=()=>detailItem(tr.dataset.i);});}
+  $('panneau').querySelectorAll('tr[data-i]').forEach(tr=>{tr.style.cursor='pointer';tr.onclick=()=>detailItem(tr.dataset.i);});if(cl.pv||cl.sim)simuler(code);}
 function accueil(){
  const ech=D.items.filter(i=>i.date&&i.j>=-7&&i.j<=75&&i.clients.length).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
  $('echeances').innerHTML=ech.map(i=>'<button class="ech" data-i="'+i.id+'"><b>'+dc(i.date)+'</b><span>'+e(i.titre.length>72?i.titre.slice(0,70)+'…':i.titre)+' <small>· '+i.clients.length+' client'+(i.clients.length>1?'s':'')+'</small></span></button>').join('')||'<div class="vide">Aucune échéance proche.</div>';
@@ -317,7 +342,7 @@ accueil();
 const ebeRef=cl=>{const l=cl.bm&&cl.bm.l.find(x=>x[0]==='EBE');return l?l[2]:0.084;};
 let ongletMat='quad';
 function ouvrirMats(t){ongletMat=t||ongletMat;document.querySelectorAll('.onglets button').forEach(b=>b.classList.toggle('on',b.dataset.tab===ongletMat));
- ({quad:matQuad,themes:matThemes,missions:matMissions,secteurs:matSecteurs})[ongletMat]();montrer('mats');}
+ ({quad:matQuad,themes:matThemes,missions:matMissions,treso:matTreso,secteurs:matSecteurs})[ongletMat]();montrer('mats');}
 function matQuad(){const pts=Object.entries(D.clients).map(([k,c])=>({k,c,x:Math.max(-20,Math.min(20,((c.te||0)-ebeRef(c))*100)),y:sujetsDe(k).length}));
  const ys=pts.map(p=>p.y).sort((a,b)=>a-b),ym=ys[Math.floor(ys.length/2)],ymax=Math.max(...ys)+1,cmax=Math.max(...pts.map(p=>p.c.ca||0));
  const W=760,H=460,L=56,R=20,T=20,B=48,X=x=>L+(x+20)/40*(W-L-R),Y=y=>T+(1-y/ymax)*(H-T-B),xm=X(0),yc=Y(ym);
@@ -355,6 +380,55 @@ function matSecteurs(){ouvrirMatrice();$('mBody').innerHTML='<p class="q">Quelle
 $('mBody').addEventListener('click',ev2=>{const c=ev2.target.closest('[data-c],[data-i],[data-mi]');if(!c)return;
  if(c.dataset.mi!=null){const r=window.MISSR[+c.dataset.mi],x=r.c[c.dataset.naf];panneau('<small>'+e(SECT[c.dataset.naf].act)+'</small><h3>'+e(r.m)+'</h3>'+(x.g>0?'<p class="gain">Écart avec la moyenne du secteur : '+eur(x.g)+' par an au total</p>':'')+'<b>Clients ('+x.codes.length+')</b><div class="chips">'+x.codes.map(k=>'<button class="chip" data-c="'+k+'">'+k+'</button>').join('')+'</div>');return;}
  if(c.dataset.c&&c.tagName!=='BUTTON')ficheClient(c.dataset.c);else if(c.dataset.i)detailItem(c.dataset.i);});
+
+
+// ---------- Prévision de trésorerie (données) et simulation (hypothèses)
+const RISQ={eleve:'Tension prévue',surveiller:'À surveiller',faible:'Pas de tension prévue',decouvert:'Déjà négative : à vérifier'};
+const nm=m=>new Date(m.slice(0,4)+'-'+m.slice(4,6)+'-15').toLocaleDateString('fr-FR',{month:'short'});
+function tresoSVG(pv,delta){const W=640,Hh=220,L=56,R=12,T=14,B=30;const h=pv.histo,pr=pv.prev.map(p=>({...p,central:p.central+delta*(pv.prev.indexOf(p)+1)/12,bas:p.bas+delta*(pv.prev.indexOf(p)+1)/12,haut:p.haut+delta*(pv.prev.indexOf(p)+1)/12}));
+ const vals=h.map(p=>p.solde).concat(pr.flatMap(p=>[p.bas,p.haut]),[0,pv.seuil]);const mn=Math.min(...vals),mx=Math.max(...vals),n=h.length+pr.length;
+ const X=i=>L+i/(n-1)*(W-L-R),Y=v=>T+(1-(v-mn)/((mx-mn)||1))*(Hh-T-B);
+ let g='<svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Trésorerie des 12 derniers mois et prévision à 3 mois">';
+ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="currentColor" opacity=".35"/><text x="'+(L-6)+'" y="'+(Y(0)+4)+'" text-anchor="end">0</text>';
+ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(pv.seuil)+'" y2="'+Y(pv.seuil)+'" stroke="#d9661a" stroke-dasharray="4 4" opacity=".7"/><text x="'+(W-R)+'" y="'+(Y(pv.seuil)-5)+'" text-anchor="end" style="fill:#d9661a">seuil de sécurité</text>';
+ const i0=h.length-1;const band=[[X(i0),Y(h[i0].solde)]].concat(pr.map((p,k)=>[X(i0+k+1),Y(p.haut)])).concat(pr.slice().reverse().map((p,k)=>[X(i0+pr.length-k),Y(p.bas)])).concat([[X(i0),Y(h[i0].solde)]]);
+ g+='<polygon points="'+band.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')+'" fill="#89cff0" opacity=".35"/>';
+ g+='<polyline fill="none" stroke="#1e2266" stroke-width="2.5" points="'+h.map((p,i)=>X(i).toFixed(1)+','+Y(p.solde).toFixed(1)).join(' ')+'"/>';
+ g+='<polyline fill="none" stroke="#1e2266" stroke-width="2.5" stroke-dasharray="6 5" points="'+[[i0,h[i0].solde]].concat(pr.map((p,k)=>[i0+k+1,p.central])).map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')+'"/>';
+ pr.forEach((p,k)=>{g+='<circle cx="'+X(i0+k+1).toFixed(1)+'" cy="'+Y(p.central).toFixed(1)+'" r="4" fill="#fce205" stroke="#1e2266"/>';});
+ h.concat(pr).forEach((p,i)=>{if(i%3===0||i>=i0)g+='<text x="'+X(i).toFixed(1)+'" y="'+(Hh-8)+'" text-anchor="middle">'+nm(p.m)+'</text>';});
+ g+='<text x="'+(L-6)+'" y="'+(T+8)+'" text-anchor="end">'+keur(mx)+'</text><text x="'+(L-6)+'" y="'+(Hh-B)+'" text-anchor="end">'+keur(mn)+'</text></svg>';return g;}
+function blocTreso(code){const cl=D.clients[code],pv=cl.pv;if(!pv)return '<div class="bloc"><span class="etiq prev">Prévision</span><p class="aide">Historique insuffisant (moins de 12 mois) pour prévoir la trésorerie.</p></div>';
+ const fin=pv.prev[pv.prev.length-1];
+ return '<div class="bloc"><span class="etiq prev">Prévision · données</span><p style="margin:2px 0 6px"><b>Trésorerie à 3 mois</b> · <span class="risque '+pv.risque+'">'+RISQ[pv.risque]+'</span></p>'+
+ '<div class="tg" id="tg">'+tresoSVG(pv,0)+'</div>'+
+ '<p class="avert">Dernier mois connu : '+e(pv.dernierMoisLib)+' ('+eur(pv.soldeActuel)+'). Prévu fin '+nm(fin.m)+' : '+eur(fin.central)+', fourchette à 80 % de '+eur(fin.bas)+' à '+eur(fin.haut)+'. '+
+ 'Méthode : mêmes mois de l’année précédente, ajustés de l’évolution du CA ('+ev(pv.evolCA)+'). Erreur moyenne passée à 3 mois : '+(pv.erreurMoyenne3m!=null?eur(pv.erreurMoyenne3m)+' (fiabilité '+pv.fiabilite+', '+pv.nbTests+' tests)':'non mesurable')+'. Aide à la décision, à valider avec les relevés et les échéances connues.</p></div>'+
+ '<div class="bloc"><span class="etiq simu">Simulation · hypothèses</span><p style="margin:2px 0 6px"><b>Et si… ?</b> Choisissez un scénario : l’effet est calculé sur les comptes du dernier exercice.</p>'+
+ '<div class="presets"><button data-sc="2,0,0,0">SMIC et grille HCR (+2 % salaires)</button><button data-sc="0,5,0,0">Matières +5 %</button><button data-sc="0,0,-5,0">Fréquentation −5 %</button><button data-sc="0,0,0,2">Prix de vente +2 %</button><button data-sc="0,0,0,0">Remettre à zéro</button></div>'+
+ '<div class="curseurs"><label>Salaires et charges<output id="o0">0 %</output><input type="range" min="-5" max="10" step="0.5" value="0" data-k="0"></label><label>Prix des matières<output id="o1">0 %</output><input type="range" min="-10" max="20" step="0.5" value="0" data-k="1"></label>'+
+ '<label>Fréquentation (CA en volume)<output id="o2">0 %</output><input type="range" min="-20" max="20" step="0.5" value="0" data-k="2"></label><label>Prix de vente<output id="o3">0 %</output><input type="range" min="-5" max="10" step="0.5" value="0" data-k="3"></label></div>'+
+ '<div class="res" id="simRes"></div><p class="avert">Simulation : elle ne prévoit pas ce qui va arriver, elle chiffre l’effet des hypothèses choisies (les achats suivent le volume, les autres charges sont supposées fixes). À discuter avec le client.</p></div>';}
+function simuler(code){const cl=D.clients[code],b=cl.sim,v=[...document.querySelectorAll('.curseurs input')].map(i=>+i.value/100);
+ v.forEach((x,k)=>{$('o'+k).textContent=(x>0?'+':'')+(x*100).toLocaleString('fr-FR')+' %';});
+ const d=-b.mas*v[0]-b.ach*(1+v[2])*v[1]+(b.ca-b.ach)*v[2]+b.ca*(1+v[2])*v[3];const ebe=b.ebe+d,ca=b.ca*(1+v[2])*(1+v[3]);
+ $('simRes').innerHTML='<div><small>Effet sur l’EBE annuel</small><b style="color:'+(d<0?'var(--acc)':'#2f86c0')+'">'+(d>=0?'+':'')+eur(d)+'</b></div><div><small>EBE simulé</small><b>'+eur(ebe)+'</b><small>'+pc(ca?ebe/ca:0)+' du CA</small></div>'+
+ (cl.pv?'<div><small>Effet sur la trésorerie en 3 mois</small><b>'+(d>=0?'+':'')+eur(d/4)+'</b><small>fin '+nm(cl.pv.prev[2].m)+' : '+eur(cl.pv.prev[2].central+d/4)+'</small></div>':'');
+ if(cl.pv)$('tg').innerHTML=tresoSVG(cl.pv,d);}
+function matTreso(){const L2=Object.entries(D.clients).filter(([,c])=>c.pv).map(([k,c])=>({k,c,pv:c.pv})).sort((a,b)=>({decouvert:0,eleve:1,surveiller:2,faible:3}[a.pv.risque]-{decouvert:0,eleve:1,surveiller:2,faible:3}[b.pv.risque])||a.pv.minCentral-b.pv.minCentral);
+ $('mBody').innerHTML='<p class="q">Qui risque une tension de trésorerie ?</p><p class="aide"><span class="etiq prev">Prévision</span> Solde prévu sur 3 mois après le dernier mois comptabilisé, d’après l’historique des FEC. Aide à la décision, à confirmer avec le client. Cliquez sur un client pour le graphique et la simulation.</p>'+
+ '<div class="cartegraph" style="overflow-x:auto"><table class="tab"><thead><tr><th>Client</th><th>Dernier mois</th><th class="num">Solde</th><th class="num">Plus bas prévu</th><th class="num">Seuil</th><th>Lecture</th><th>Fiabilité</th></tr></thead><tbody>'+
+ L2.map(x=>'<tr data-c="'+x.k+'"><td><b>'+x.k+'</b> <small>'+e(x.c.act.replace('Restauration ','Rest. '))+'</small></td><td>'+e(x.pv.dernierMoisLib)+'</td><td class="num">'+keur(x.pv.soldeActuel)+'</td><td class="num">'+keur(x.pv.minCentral)+'</td><td class="num">'+keur(x.pv.seuil)+'</td><td class="risque '+x.pv.risque+'">'+RISQ[x.pv.risque]+'</td><td>'+e(x.pv.fiabilite)+'</td></tr>').join('')+'</tbody></table></div>';}
+document.addEventListener('input',ev2=>{if(ev2.target.closest('.curseurs'))simuler(ficheCode);});
+document.addEventListener('click',ev2=>{const b=ev2.target.closest('[data-sc]');if(!b)return;const v=b.dataset.sc.split(',');document.querySelectorAll('.curseurs input').forEach((i,k)=>{i.value=v[k];});simuler(ficheCode);});
+function orbe(){const pts=Object.entries(D.clients).map(([k,c])=>({k,c,x:Math.max(-20,Math.min(20,((c.te||0)-ebeRef(c))*100)),y:sujetsDe(k).length}));
+ const ys=pts.map(p=>p.y).sort((a,b)=>a-b),ym=ys[Math.floor(ys.length/2)],ymax=Math.max(...ys)+1,cmax=Math.max(...pts.map(p=>p.c.ca||0));
+ const COUL=p=>p.x>=0?(p.y>=ym?'#fce205':'#4aa8dc'):(p.y>=ym?'#d9661a':'#a4abc9');
+ let g='<path class="disque" d="M10,320 A310,310 0 0 1 630,320 Z"/><line x1="320" y1="40" x2="320" y2="320" stroke="currentColor" opacity=".15"/><line x1="60" y1="'+(320-ym/ymax*270)+'" x2="580" y2="'+(320-ym/ymax*270)+'" stroke="currentColor" opacity=".15"/>';
+ pts.forEach(p=>{let x=320+p.x/20*250,y=320-p.y/ymax*270-8+((parseInt(p.k.slice(-2),10)%5)-2)*3;const d=Math.hypot(x-320,y-320);if(d>290){x=320+(x-320)*290/d;y=320+(y-320)*290/d;}
+  g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(5+Math.sqrt((p.c.ca||0)/cmax)*11).toFixed(1)+'" fill="'+COUL(p)+'" stroke="#1e2266" stroke-opacity=".3"/>';});
+ $('orbe').innerHTML=g;}
+orbe();
 // Recherche
 $('fCherche').addEventListener('submit',ev2=>{ev2.preventDefault();const q=$('qCherche').value.trim();if(!q)return;const ql=q.toLowerCase();
  if(D.clients[q])return ficheClient(q);
@@ -364,7 +438,7 @@ $('fCherche').addEventListener('submit',ev2=>{ev2.preventDefault();const q=$('qC
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.r)ouvrirRole(b.dataset.r);else if(b.dataset.i)detailItem(b.dataset.i);else if(b.dataset.c)ficheClient(b.dataset.c);
   else if(b.id==='fermer')fermer();else if(b.id==='changer'){$('vue').classList.remove('on');$('accueil').style.display='';}
-  else if(b.dataset.s)ouvrirSecteur(b.dataset.s);else if(b.id==='ouvrirMat'||b.id==='ouvrirMat2'||b.id==='navMat')ouvrirMats('quad');else if(b.dataset.tab)ouvrirMats(b.dataset.tab);else if(b.id==='maison')montrer('accueil');else if(b.id==='navMeth')panneau($('tplMethode').innerHTML);else if(b.id==='navEnt'){montrer('ent');listeEnt();}else if(b.classList.contains('retour'))montrer('accueil');
+  else if(b.dataset.s)ouvrirSecteur(b.dataset.s);else if(b.id==='ouvrirMat'||b.id==='ouvrirMat2'||b.id==='navMat')ouvrirMats('quad');else if(b.dataset.tab)ouvrirMats(b.dataset.tab);else if(b.id==='maison')montrer('accueil');else if(b.id==='orbeBtn')ouvrirMats('quad');else if(b.id==='navMeth')panneau($('tplMethode').innerHTML);else if(b.id==='navEnt'){montrer('ent');listeEnt();}else if(b.classList.contains('retour'))montrer('accueil');
   else if(b.id==='ouvrirEnt'){$('accueil').style.display='none';$('ent').classList.add('on');listeEnt();window.scrollTo(0,0);}else if(b.id==='changer2'){$('ent').classList.remove('on');$('accueil').style.display='';}
   else if(b.id==='methode')panneau($('tplMethode').innerHTML);else if(b.id==='export')exporter();});
 document.addEventListener('change',ev=>{const c=ev.target;if(c.dataset.suivi){suivi[c.dataset.suivi]={e:c.value,d:new Date().toISOString().slice(0,10)};ecrire(cleSuivi,suivi);accueil();if($('ent').classList.contains('on'))listeEnt();return;}if(c.dataset.f){faites[c.dataset.f]=c.checked;ecrire(cleFait,faites);c.closest('.ligne').classList.toggle('faite',c.checked);}});

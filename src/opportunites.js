@@ -79,6 +79,13 @@ const REGLES = [
     amorce: (p) => `Les défaillances progressent dans la restauration et la plupart aboutissent directement à une liquidation. Vos derniers comptes montrent des signaux d'alerte. Nous vous proposons un point de trésorerie à 13 semaines et un plan d'action chiffré, avant que la situation ne se tende.`,
   },
   {
+    id: 'tension-tresorerie', nature: 'favorable', force: (p) => p.declencheurs.tension_tresorerie || 0, item: 'defaillances-chr', pole: 'comptabilite', type: 'nouvelle',
+    mission: 'Plan de trésorerie à 13 semaines : échéancier, négociation des délais, ligne de financement',
+    test: (p) => p.prevision && ['eleve', 'surveiller'].includes(p.prevision.risque),
+    signal: (p) => `Trésorerie prévue au plus bas à ${eur(p.prevision.minCentral)} d'ici 3 mois (${eur(p.prevision.soldeActuel)} fin ${p.prevision.dernierMoisLib}), seuil de sécurité ${eur(p.prevision.seuil)}`,
+    amorce: (p) => `D'après l'historique de vos comptes, votre trésorerie pourrait descendre autour de ${eur(p.prevision.minCentral)} dans les trois prochains mois, sous le niveau de sécurité d'un demi-mois de charges. C'est une prévision à confirmer avec vos relevés et vos échéances. Nous vous proposons de bâtir ensemble un plan de trésorerie semaine par semaine et d'anticiper les solutions (délais, financement).`,
+  },
+  {
     id: 'livraison', nature: 'favorable', force: (p) => p.declencheurs.livraison, item: 'livreurs-travail-dissimule', pole: 'droit_social', type: 'nouvelle',
     mission: 'Analyse du canal livraison : rentabilité après commissions et sécurisation du recours aux livreurs',
     test: (p) => p.commissionsLivraison > 0,

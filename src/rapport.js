@@ -99,6 +99,10 @@ function generer({ racine, semaine, items, profils, m, routage, poles, opps, jou
   <li><b>Scoring</b> : score client = 100 × secteur (NAF / convention collective) × urgence (délai avant application) × importance × exposition. L'exposition est calculée sur les FEC du client : poids de la masse salariale, part des titres-restaurant, clients professionnels, évolution du CA, EBE, loyers, commissions de livraison.</li>
   <li><b>Comparaison au secteur</b> : achats, personnel, EBE, résultat et emprunts de chaque client sont comparés aux moyennes de l'Observatoire des experts-comptables 2025 (56.10A, 56.10C), ou à la médiane Banque de France du secteur 56 pour les autres activités. Un écart de plus de 3 points déclenche une piste chiffrée (gain = écart × CA). Une valeur hors de toute plausibilité est marquée « à vérifier » et n'est pas utilisée.</li>
   <li><b>Routage</b> : une information est envoyée à un pôle si son poids pour ce pôle atteint 0,5. Un client est cité à partir d'un score de 40.</li></ol>
+  <h3>Prévision et simulation</h3><ul>
+  <li><b>Prévision (données)</b> : solde de trésorerie des 3 mois suivant le dernier mois comptabilisé. Flux du même mois de l'année précédente, ajusté de l'évolution du CA ; fourchette à 80 % tirée des erreurs passées (test rétrospectif sur l'historique). Alerte si le solde prévu passe sous un demi-mois de charges.</li>
+  <li><b>Simulation (hypothèses)</b> : effet sur l'EBE et la trésorerie d'une hausse des salaires, des matières, d'une baisse de fréquentation ou d'une hausse des prix. Elle ne prévoit rien : elle chiffre les hypothèses choisies.</li>
+  <li>Les deux sont des aides à la décision, à valider par un professionnel avec le client.</li></ul>
   <h3>Fréquence</h3><p>Synthèse hebdomadaire le lundi ; alerte immédiate si une mesure d'importance 3 s'applique dans les 30 jours. Les revues de référence sont hebdomadaires ou bimensuelles : un rythme quotidien produirait du bruit, un rythme mensuel ferait manquer des échéances (acompte d'IS du 15 décembre, prime transport avant la paie de décembre, aide à l'apprentissage avant le 1er janvier).</p>
   <h3>Limites</h3><ul>
   <li>Les signaux FEC portent sur le dernier exercice disponible (2025), pas sur l'année en cours.</li>
@@ -162,6 +166,7 @@ function generer({ racine, semaine, items, profils, m, routage, poles, opps, jou
   const ctl = [['client', 'naf', 'point', 'valeur', 'reference_secteur', 'action']];
   for (const p of profils) {
     for (const a of p.anomalies || []) ctl.push([p.code, p.naf, 'FEC', a, '', 'Demander un nouvel export FEC']);
+    if (p.prevision && p.prevision.risque === 'decouvert') ctl.push([p.code, p.naf, 'Trésorerie', `${p.prevision.soldeActuel} € fin ${p.prevision.dernierMoisLib}`, '', 'Solde négatif : vérifier les relevés bancaires et les comptes 512 / 519 (découvert ou erreur d\'imputation)']);
     for (const l of (p.bench && p.bench.lignes) || []) if (l.verdict === 'à vérifier') ctl.push([p.code, p.naf, l.lib, `${(l.client * 100).toFixed(1).replace('.', ',')} % du CA`, `${(l.secteur * 100).toFixed(1).replace('.', ',')} %`, l.client < l.secteur ? 'Vérifier : exploitant sans salarié, ou charges mal imputées (comptes 60 / 64)' : 'Vérifier l\'imputation des comptes 60 / 64 et la durée de l\'exercice']);
   }
   fs.writeFileSync(path.join(out, 'controle_donnees.csv'), '﻿' + csv(ctl));

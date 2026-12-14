@@ -26,6 +26,10 @@ C'est tout. La page s'ouvre dans le navigateur.
 3. **Cliquer sur « Par entreprise »**, puis sur un client : ses chiffres comparés au secteur et les missions à lui proposer.
 4. **Dans la fiche**, cliquer « Préparer l'e-mail », puis noter le suivi (appelé, proposition envoyée, signée).
 
+## Prévision et simulation
+
+Dans chaque fiche client : la trésorerie prévue à 3 mois et un simulateur « Et si… ? ». Détails : [docs/prediction.md](docs/prediction.md).
+
 ## En automatique
 
 Chaque jour à 6 h, GitHub collecte les actualités et met la note à jour. Si une information est urgente, il ouvre une alerte (onglet **Issues**) et vous prévient par e-mail.
