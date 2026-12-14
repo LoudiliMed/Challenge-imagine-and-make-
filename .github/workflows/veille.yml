@@ -10,6 +10,8 @@ on:
   schedule:
     - cron: '0 5 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]   # chaque push met aussi la page à jour
 
 permissions:
   contents: read
