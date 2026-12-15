@@ -1,0 +1,2 @@
+/* Fond de toute la page (au-delà de l'application et dans les rebonds de défilement) : papier chaud le jour, vert nuit le soir */
+html, body { background-color: light-dark(#f6f5f1, #07120e); }

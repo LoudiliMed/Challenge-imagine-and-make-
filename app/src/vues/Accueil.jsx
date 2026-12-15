@@ -94,7 +94,8 @@ export function Accueil({ D, aller, ouvrir, suivi }) {
   return (
     <>
       <Hero D={D} S={S} aller={aller} ouvrir={ouvrir} versClients={() => defiler(clients)} />
-      <VStack gap={10} paddingInline={6} paddingBlock={10} xstyle={s.page}>
+      <VStack gap={10} paddingInline={6} paddingTop={6} paddingBottom={10} xstyle={s.page}>
+        <VStack gap={6}>
         <Revele label="Actualités de la semaine"><Defile items={actus} onItem={ouvrir.item} /></Revele>
 
         <div ref={clients} {...stylex.props(s.ancre)}>
@@ -116,6 +117,7 @@ export function Accueil({ D, aller, ouvrir, suivi }) {
             </section>
           )}</Revele>
         </div>
+        </VStack>
 
         <Revele>
           <VStack gap={5}>

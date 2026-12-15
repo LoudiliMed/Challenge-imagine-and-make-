@@ -1,24 +1,26 @@
-// Haut de l'accueil, comme une page de cabinet de conseil : une photo pleine largeur (rue à l'heure bleue,
-// là où vivent les restaurants clients), le titre, deux actions, trois faits vérifiables et les chiffres de la semaine.
-// Mouvement : entrée échelonnée au chargement, photo qui se pose, braises, chiffres qui défilent.
+// Haut de l'accueil : une photo pleine largeur du monde des clients (une salle de restaurant dressée, qui domine
+// la ville : « voir avant », le sens du nom Prométhée), le titre, deux actions, trois faits et les chiffres de la semaine.
+// Mouvement : entrée échelonnée au chargement, photo qui se pose, braises, chiffres qui défilent,
+// et une sortie liée au défilement (la photo recule et s'assombrit, le texte s'efface).
+import { useEffect, useRef } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { HStack } from '@astryxdesign/core/Layout';
 import { CheckIcon } from '@heroicons/react/16/solid';
 import { Braises } from '../composants/Braises.jsx';
 import { Pilule } from '../composants/Pilule.jsx';
-import { useTween } from '../composants/anim.js';
+import { useTween, reduit } from '../composants/anim.js';
 import { commun } from '../composants/commun.stylex.js';
 import { dc, keur } from '../donnees.js';
 
 export const PHOTO = {
-  base: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Esztergom_by_night_01_-_Simor_J%C3%A1nos_utca.jpg/',
-  fichier: 'Esztergom_by_night_01_-_Simor_J%C3%A1nos_utca.jpg',
-  page: 'https://commons.wikimedia.org/wiki/File:Esztergom_by_night_01_-_Simor_J%C3%A1nos_utca.jpg',
-  auteur: 'Pudelek', licence: 'CC BY-SA 4.0',
+  base: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Restaurant_N%C3%A4sinneula.jpg/',
+  fichier: 'Restaurant_N%C3%A4sinneula.jpg',
+  page: 'https://commons.wikimedia.org/wiki/File:Restaurant_N%C3%A4sinneula.jpg',
+  auteur: 'kallerna', licence: 'CC BY-SA 4.0',
 };
 const src = (w) => PHOTO.base + w + 'px-' + PHOTO.fichier;
-// Copie locale (app/public/photos/rue.jpg) : la page marche aussi sans Internet. Sans elle, la photo vient de Wikimedia.
-const LOCALE = './photos/rue.jpg';
+// Copie locale (app/public/photos/salle.jpg) : la page marche aussi sans Internet. Sans elle, la photo vient de Wikimedia.
+const LOCALE = './photos/salle.jpg';
 
 const entree = stylex.keyframes({ from: { opacity: 0, transform: 'translateY(14px)' }, to: { opacity: 1, transform: 'none' } });
 const pose = stylex.keyframes({ from: { transform: 'scale(1.08)' }, to: { transform: 'scale(1)' } });
@@ -28,19 +30,24 @@ const TITRE = '"Inter Tight", "Inter Variable", -apple-system, BlinkMacSystemFon
 const s = stylex.create({
   hero: {
     position: 'relative', isolation: 'isolate', overflow: 'hidden', colorScheme: 'dark', color: '#f4f7f5',
-    marginInline: 12, marginTop: 12, borderRadius: 28, minHeight: 'min(900px, calc(100svh - 24px))',
+    marginInline: 12, marginTop: 12, minHeight: 'min(900px, calc(100svh - 24px))',
+    borderRadius: 'calc(28px + var(--sortie, 0) * 16px)',
+    transform: 'scale(calc(1 - var(--sortie, 0) * 0.05))', transformOrigin: '50% 0',
     display: 'flex', flexDirection: 'column', backgroundColor: '#0a1c26',
     '@media (max-width: 640px)': { marginInline: 8, marginTop: 8, borderRadius: 20 },
   },
   photo: {
-    position: 'absolute', inset: 0, zIndex: -2, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 58%',
+    position: 'absolute', inset: 0, zIndex: -2, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 42%',
+    scale: 'calc(1 + var(--sortie, 0) * 0.08)',
     animationName: pose, animationDuration: '2400ms', animationTimingFunction: 'var(--ease-entrance)',
     '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
   },
   voile: {
     position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none',
-    backgroundImage: 'radial-gradient(ellipse 60% 42% at 50% 46%, rgba(4,16,13,.42), rgba(4,16,13,0) 70%), linear-gradient(180deg, rgba(4,16,13,.72) 0%, rgba(4,16,13,.30) 30%, rgba(4,16,13,.38) 58%, rgba(4,16,13,.88) 100%)',
+    backgroundImage: 'radial-gradient(ellipse 62% 44% at 50% 46%, rgba(4,16,13,.5), rgba(4,16,13,0) 72%), linear-gradient(180deg, rgba(4,16,13,.74) 0%, rgba(4,16,13,.46) 30%, rgba(4,16,13,.52) 58%, rgba(4,16,13,.9) 100%)',
   },
+  nuitTombe: { position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none', backgroundColor: '#04100d', opacity: 'calc(var(--sortie, 0) * 0.7)' },
+  efface: { opacity: 'calc(1 - var(--sortie, 0) * 1.4)', transform: 'translateY(calc(var(--sortie, 0) * -56px))' },
   nav: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, paddingBlock: 20, paddingInline: 'clamp(20px, 5vw, 64px)', flexWrap: 'wrap' },
   marque: { display: 'flex', alignItems: 'center', gap: 12, background: 'none', borderWidth: 0, padding: 0, color: 'inherit', cursor: 'pointer', borderRadius: 8 },
   logo: { width: 36, height: 36, borderRadius: 8 },
@@ -91,12 +98,25 @@ function Chiffre({ cible, format, lib, onClick }) {
 }
 
 export function Hero({ D, S, aller, ouvrir, versClients }) {
+  const ref = useRef(null);
+  // --sortie va de 0 (haut de page) à 1 (photo presque sortie de l'écran)
+  useEffect(() => {
+    if (reduit()) return undefined;
+    const el = ref.current;
+    let id = 0;
+    const maj = () => { id = 0; const p = Math.min(1, Math.max(0, window.scrollY / ((el.offsetHeight || 1) * 0.85))); el.style.setProperty('--sortie', p.toFixed(3)); };
+    const f = () => { if (!id) id = requestAnimationFrame(maj); };
+    maj();
+    window.addEventListener('scroll', f, { passive: true });
+    return () => { window.removeEventListener('scroll', f); cancelAnimationFrame(id); };
+  }, []);
   return (
-    <section {...stylex.props(s.hero)} aria-label="Prométhée, la semaine">
-      <img src={LOCALE} width="3387" height="2294" alt="" fetchPriority="high" decoding="async"
+    <section ref={ref} {...stylex.props(s.hero)} aria-label="Prométhée, la semaine">
+      <img src={LOCALE} width="3700" height="2730" alt="" fetchPriority="high" decoding="async"
         onError={(e) => { const i = e.currentTarget; if (i.dataset.repli) return; i.dataset.repli = '1'; i.srcset = `${src(960)} 960w, ${src(1280)} 1280w, ${src(1920)} 1920w`; i.sizes = '100vw'; i.src = src(1280); }}
         {...stylex.props(s.photo)} />
       <div aria-hidden="true" {...stylex.props(s.voile)} />
+      <div aria-hidden="true" {...stylex.props(s.nuitTombe)} />
       <Braises />
 
       <nav {...stylex.props(s.nav)} aria-label="Navigation principale">
@@ -111,7 +131,7 @@ export function Hero({ D, S, aller, ouvrir, versClients }) {
         <span {...stylex.props(s.navAction)}><Pilule label="Clients à appeler" petit onClick={() => aller('profil', 'associe')} /></span>
       </nav>
 
-      <div {...stylex.props(s.centre)}>
+      <div {...stylex.props(s.centre, s.efface)}>
         <span {...stylex.props(s.pastille, s.apparait(100))}><span {...stylex.props(s.point)} />Veille de la semaine du {D.semaineLib}</span>
         <h1 {...stylex.props(s.titre, s.apparait(200))}>Qui appeler cette semaine, et pourquoi</h1>
         <p {...stylex.props(s.sous, s.apparait(320))}>Prométhée lit l’actualité, repère les clients touchés et prépare la mission</p>
@@ -126,12 +146,12 @@ export function Hero({ D, S, aller, ouvrir, versClients }) {
         </ul>
       </div>
 
-      <div {...stylex.props(s.chiffres, s.apparait(700))}>
+      <div {...stylex.props(s.efface)}><div {...stylex.props(s.chiffres, s.apparait(700))}>
         <Chiffre cible={S.cetteSemaine} format={(v) => Math.round(v)} lib="clients à appeler cette semaine" onClick={() => aller('profil', 'associe')} />
         <Chiffre cible={S.gain} format={(v) => keur(v)} lib="d’écart chiffré avec le secteur, par an" onClick={() => aller('matrices', 'missions')} />
         <Chiffre cible={S.ech} format={(v) => Math.round(v)} lib={'échéances d’ici le ' + (S.echFin ? dc(S.echFin) : '—')} onClick={() => aller('matrices', 'secteurs')} />
         <Chiffre cible={S.tension} format={(v) => Math.round(v)} lib="trésoreries à surveiller" onClick={() => aller('matrices', 'treso')} />
-      </div>
+      </div></div>
     </section>
   );
 }
