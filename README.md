@@ -17,6 +17,14 @@ npx serve out      # puis ouvrir http://localhost:3000
 
 Version simple, sans installation : `node run.js`, puis ouvrir `out/synthese.html`.
 
+Photo d'accueil hors ligne (facultatif) :
+
+```bash
+curl -L -o app/public/photos/rue.jpg "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Esztergom_by_night_01_-_Simor_J%C3%A1nos_utca.jpg/1920px-Esztergom_by_night_01_-_Simor_J%C3%A1nos_utca.jpg"
+```
+
+Photo : Pudelek, CC BY-SA 4.0, Wikimedia Commons.
+
 > Il faut Node.js. Vérifier avec `node -v`. Sinon : `brew install node`. Détails de l'interface : [app/README.md](app/README.md).
 
 ## Utiliser la page

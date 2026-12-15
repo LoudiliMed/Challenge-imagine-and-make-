@@ -28,6 +28,9 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: app/package-lock.json
+      - name: Photo d'accueil (Wikimedia Commons, Pudelek, CC BY-SA 4.0)
+        continue-on-error: true   # sans elle, la page charge la photo depuis Wikimedia
+        run: mkdir -p app/public/photos && curl -sSfL -A "Promethee/1.0" -o app/public/photos/rue.jpg "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Esztergom_by_night_01_-_Simor_J%C3%A1nos_utca.jpg/1920px-Esztergom_by_night_01_-_Simor_J%C3%A1nos_utca.jpg"
       - name: Générer la note
         run: mkdir -p out && npm run build
         env:

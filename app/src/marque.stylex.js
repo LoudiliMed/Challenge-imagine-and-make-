@@ -1,19 +1,20 @@
-// Couleurs de la marque Prométhée, en variables StyleX (claire / sombre).
+// Couleurs de la marque Prométhée. light-dark() suit le mode du thème Astryx et le color-scheme local :
+// un bloc en « color-scheme: dark » (photo d'accueil, panneau des clients) prend les valeurs sombres.
 import * as stylex from '@stylexjs/stylex';
 
-const SOMBRE = '@media (prefers-color-scheme: dark)';
 export const marque = stylex.defineVars({
-  emeraude: { default: '#064e3b', [SOMBRE]: '#34d399' },
-  mandarine: { default: '#ea580c', [SOMBRE]: '#fb923c' },
-  mandarineTexte: { default: '#c2410c', [SOMBRE]: '#fb923c' },
-  ambre: { default: '#b45309', [SOMBRE]: '#fbbf24' },
-  gris: { default: '#9ca3af', [SOMBRE]: '#6b7280' },
-  vert: { default: '#10b981', [SOMBRE]: '#34d399' },
-  orbe: { default: '#e1f3ea', [SOMBRE]: '#0f2e23' },
-  trait: { default: 'rgba(5,46,34,.18)', [SOMBRE]: 'rgba(230,244,238,.18)' },
-  chaleur0: { default: '#d1f2e3', [SOMBRE]: '#143c30' },
-  surFonce: { default: '#ffffff', [SOMBRE]: '#052e22' },
-  encre: { default: '#052e22', [SOMBRE]: '#e6f4ee' },
-  bande: { default: 'rgba(110,231,183,.4)', [SOMBRE]: 'rgba(52,211,153,.25)' },
-  chaleur1: { default: '#064e3b', [SOMBRE]: '#6ee7b7' },
+  emeraude: 'light-dark(#064e3b, #34d399)',
+  mandarine: 'light-dark(#ea580c, #fb923c)',
+  mandarineTexte: 'light-dark(#c2410c, #fdba74)',
+  ambre: 'light-dark(#b45309, #fbbf24)',
+  gris: 'light-dark(#9ca3af, #7c8a84)',
+  vert: 'light-dark(#10b981, #34d399)',
+  orbe: 'light-dark(#e1f3ea, #12352a)',
+  trait: 'light-dark(rgba(5,46,34,.18), rgba(230,244,238,.18))',
+  surFonce: 'light-dark(#ffffff, #052e22)',
+  encre: 'light-dark(#052e22, #e6f4ee)',
+  bande: 'light-dark(rgba(110,231,183,.4), rgba(52,211,153,.25))',
+  chaleur0: 'light-dark(#d1f2e3, #143c30)',
+  chaleur1: 'light-dark(#064e3b, #6ee7b7)',
+  nuit: '#0a2a21',
 });

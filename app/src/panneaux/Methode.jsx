@@ -7,12 +7,12 @@ import { Grid } from '@astryxdesign/core/Grid';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { marque } from '../marque.stylex.js';
 
-const s = stylex.create({
+export const s = stylex.create({
   figure: { width: '100%', aspectRatio: '1', '--hl-hi': marque.mandarine, '--hl-mid': marque.emeraude, '--hl-lo': marque.gris, '--hl-edge': marque.encre, '--hl-plate': marque.orbe },
   texte: { lineHeight: 1.6, fontSize: 15, ':is(*) h2': { fontSize: 18, marginTop: 24 }, ':is(*) h3': { fontSize: 16, marginTop: 18 }, ':is(*) table': { borderCollapse: 'collapse', width: '100%' }, ':is(*) td': { borderBottom: `1px solid ${marque.trait}`, padding: '6px 4px', verticalAlign: 'top' }, ':is(*) th': { borderBottom: `1px solid ${marque.trait}`, padding: '6px 4px', textAlign: 'start' } },
 });
 
-const ETAPES = [
+export const ETAPES = [
   [Dish, '1. Collecter', 'Flux officiels, presse spécialisée, data.gouv', 'Une antenne qui suit le pointeur'],
   [Sieve, '2. Trier', 'Score de pertinence par client, calculé sur ses FEC', 'Trois tamis : le pointeur en choisit un'],
   [Relay, '3. Router', 'Chaque sujet part au pôle concerné, avec la mission', 'Un réseau : le chemin vers la feuille survolée s’allume'],
