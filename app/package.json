@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "astryx": "node node_modules/@astryxdesign/cli/bin/astryx.mjs",
-    "doctor": "astryx doctor"
+    "doctor": "astryx doctor",
+    "prebuild": "node -e \"try{require('fs').rmSync('../out/app',{recursive:true,force:true})}catch(e){}\""
   },
   "keywords": [],
   "author": "",

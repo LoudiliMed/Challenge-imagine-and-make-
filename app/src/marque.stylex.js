@@ -5,6 +5,7 @@ const SOMBRE = '@media (prefers-color-scheme: dark)';
 export const marque = stylex.defineVars({
   emeraude: { default: '#064e3b', [SOMBRE]: '#34d399' },
   mandarine: { default: '#ea580c', [SOMBRE]: '#fb923c' },
+  mandarineTexte: { default: '#c2410c', [SOMBRE]: '#fb923c' },
   ambre: { default: '#b45309', [SOMBRE]: '#fbbf24' },
   gris: { default: '#9ca3af', [SOMBRE]: '#6b7280' },
   vert: { default: '#10b981', [SOMBRE]: '#34d399' },

@@ -30,7 +30,7 @@ export const keur = (n) => (n == null ? '—' : Math.round(n / 1000).toLocaleStr
 export const eur = (n) => (n == null ? '—' : Math.round(n).toLocaleString('fr-FR') + ' €');
 export const pc = (x) => (x == null ? '—' : Math.round(x * 100) + ' %');
 export const ev = (x) => (x == null ? '' : (x >= 0 ? '+' : '') + Math.round(x * 100) + ' %');
-export const dc = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+export const dc = (iso) => { const t = new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }); return t.replace(/^1 /, '1er '); };
 export const nm = (m) => new Date(m.slice(0, 4) + '-' + m.slice(4, 6) + '-15').toLocaleDateString('fr-FR', { month: 'short' });
 export const court = (t, n = 72) => (t.length > n ? t.slice(0, n - 2) + '…' : t);
 export const restau = (t) => t.replace('Restauration ', 'Rest. ');
@@ -77,3 +77,39 @@ export function points(D) {
   return { pts, ym, ymax: Math.max(...ys) + 1, cmax: Math.max(...pts.map((p) => p.c.ca || 0)) };
 }
 export const ZONES = { prio: 'À appeler en priorité', acc: 'À accompagner', surv: 'À surveiller', sain: 'Sains : entretien annuel' };
+
+// Montant court pour les graphiques : 950 €, 1,2 k€, 48 k€
+export const eurCourt = (n) => {
+  const a = Math.abs(n), sg = n < 0 ? '−' : '';
+  if (a >= 9950) return sg + Math.round(a / 1000).toLocaleString('fr-FR') + ' k€';
+  if (a >= 1000) return sg + (a / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' k€';
+  return sg + Math.round(a).toLocaleString('fr-FR') + ' €';
+};
+
+// Missions favorables regroupées : clients, écart chiffré, répartition par secteur
+export function missions(D) {
+  const M = {};
+  D.opps.filter((o) => o.cat === 'favorable').forEach((o) => o.pistes.filter((p) => p.nature === 'favorable').forEach((p) => {
+    const naf = D.clients[o.code].naf;
+    const m = (M[p.m] = M[p.m] || { id: p.m, m: p.m, pole: p.pole, codes: [], g: 0, parNaf: {} });
+    m.codes.push(o.code); m.g += p.g || 0;
+    const x = (m.parNaf[naf] = m.parNaf[naf] || { codes: [], g: 0 });
+    x.codes.push(o.code); x.g += p.g || 0;
+  }));
+  return Object.values(M).sort((a, b) => b.codes.length - a.codes.length || b.g - a.g);
+}
+
+// Chiffres de la semaine (accueil)
+export function semaine(D) {
+  const fav = D.opps.filter((o) => o.cat === 'favorable');
+  const gains = fav.flatMap((o) => o.pistes.filter((p) => p.nature === 'favorable' && p.g > 0));
+  const ech = D.items.filter((i) => i.date && i.j >= -7 && i.j <= 75 && i.clients.length).sort((a, b) => a.date.localeCompare(b.date));
+  const pv = Object.values(D.clients).filter((c) => c.pv);
+  const nb = (r) => pv.filter((c) => c.pv.risque === r).length;
+  return {
+    fav: fav.length, cetteSemaine: fav.filter((o) => o.prio === 1).length,
+    gain: gains.reduce((a, p) => a + p.g, 0), nbGains: gains.length,
+    ech: ech.length, echFin: ech.length ? ech[ech.length - 1].date : null, echClients: new Set(ech.flatMap((i) => i.clients.map((c) => c.code))).size,
+    tension: nb('decouvert') + nb('eleve') + nb('surveiller'), decouvert: nb('decouvert'), eleve: nb('eleve'),
+  };
+}

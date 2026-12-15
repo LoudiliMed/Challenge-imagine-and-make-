@@ -9,11 +9,12 @@ import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
 import { Divider } from '@astryxdesign/core/Divider';
 import { dc, useMemoire } from '../donnees.js';
 import { marque } from '../marque.stylex.js';
+import { commun } from '../composants/commun.stylex.js';
 
 const s = stylex.create({
-  date: { color: marque.mandarine, fontWeight: 600, minWidth: 72 },
+  date: { color: marque.mandarineTexte, fontWeight: 600, minWidth: 72 },
   fait: { opacity: 0.45, textDecoration: 'line-through' },
-  ligne: { width: '100%', textAlign: 'start', background: 'none', borderWidth: 0, padding: '12px 0', cursor: 'pointer', color: 'inherit', ':hover': { color: marque.emeraude } },
+  ligne: { width: '100%', textAlign: 'start', background: 'none', borderWidth: 0, paddingBlock: 12, paddingInline: 0, borderRadius: 6, cursor: 'pointer', color: { default: 'inherit', ':hover': marque.emeraude } },
 });
 
 function Liste({ titre, aide, n, children, max = 5 }) {
@@ -45,7 +46,7 @@ export function Profil({ D, role, ouvrir }) {
   return (
     <VStack gap={8} paddingInline={6} paddingBlock={8} maxWidth={880}>
       <Heading level={1}>{nom}</Heading>
-      <Liste titre="Vos tâches" aide="Cochez quand c’est fait." n={t.length}>
+      <Liste titre="Vos tâches" aide="Cochez quand c’est fait" n={t.length}>
         {t.map((i) => (
           <HStack key={i.id} gap={4} vAlign="start" paddingBlock={2}>
             <span {...stylex.props(s.date)}>{i.date ? dc(i.date) : 'Dès maintenant'}</span>
@@ -56,9 +57,9 @@ export function Profil({ D, role, ouvrir }) {
           </HStack>
         ))}
       </Liste>
-      <Liste titre="Vos clients à appeler" aide="Cliquez sur un client pour l’argumentaire." n={c.length}>
+      <Liste titre="Vos clients à appeler" aide="Cliquez sur un client pour l’argumentaire" n={c.length}>
         {c.map(({ o, p }) => (
-          <button key={o.code} type="button" onClick={() => ouvrir.client(o.code)} {...stylex.props(s.ligne)}>
+          <button key={o.code} type="button" onClick={() => ouvrir.client(o.code)} {...stylex.props(s.ligne, commun.focus, commun.presse)}>
             <HStack hAlign="between" gap={3} vAlign="start">
               <VStack gap={0}><Text weight="semibold">{o.code} <Text type="supporting">{D.clients[o.code].act}</Text></Text>
                 <Text weight="medium">{p.m}</Text><Text type="supporting">{p.signal}</Text></VStack>
@@ -68,15 +69,15 @@ export function Profil({ D, role, ouvrir }) {
         ))}
       </Liste>
       {(role === 'associe' || role === 'comptabilite') && (
-        <Liste titre="Dossiers à surveiller" aide="Comptes en difficulté : accompagner avant toute démarche commerciale." n={v.length}>
+        <Liste titre="Dossiers à surveiller" aide="Comptes en difficulté : accompagner avant toute démarche commerciale" n={v.length}>
           {v.map((o) => { const a = o.pistes.find((x) => x.nature === 'alerte'); return (
-            <button key={o.code} type="button" onClick={() => ouvrir.client(o.code)} {...stylex.props(s.ligne)}>
+            <button key={o.code} type="button" onClick={() => ouvrir.client(o.code)} {...stylex.props(s.ligne, commun.focus, commun.presse)}>
               <HStack hAlign="between" gap={3}><VStack gap={0}><Text weight="semibold">{o.code} <Text type="supporting">{D.clients[o.code].act}</Text></Text><Text type="supporting">{a.signal}</Text></VStack><Badge label="Vigilance" /></HStack>
             </button>); })}
         </Liste>
       )}
-      <Liste titre="À savoir" aide="Pour information, sans action immédiate." n={inf.length}>
-        {inf.map((i) => <button key={i.id} type="button" onClick={() => ouvrir.item(i.id)} {...stylex.props(s.ligne)}><Text>{i.titre}</Text></button>)}
+      <Liste titre="À savoir" aide="Pour information, sans action immédiate" n={inf.length}>
+        {inf.map((i) => <button key={i.id} type="button" onClick={() => ouvrir.item(i.id)} {...stylex.props(s.ligne, commun.focus, commun.presse)}><Text>{i.titre}</Text></button>)}
       </Liste>
     </VStack>
   );

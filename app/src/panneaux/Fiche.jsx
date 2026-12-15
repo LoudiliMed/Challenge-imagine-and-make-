@@ -13,6 +13,9 @@ import { Link } from '@astryxdesign/core/Link';
 import { Blockquote } from '@astryxdesign/core/Blockquote';
 import { Divider } from '@astryxdesign/core/Divider';
 import { keur, eur, pc, ev, dc, nm, pourquoi, ETATS, RISQUE } from '../donnees.js';
+import { Pont } from '../composants/Pont.jsx';
+import { Harvey, niveau, libNiveau } from '../composants/Harvey.jsx';
+import { useTween } from '../composants/anim.js';
 import { Treso } from '../composants/Treso.jsx';
 import { Chiffre } from '../vues/Secteur.jsx';
 import { RISQUE_BADGE } from '../vues/Matrices.jsx';
@@ -48,7 +51,9 @@ function PrevisionEtSimulation({ cl }) {
   const [v, setV] = useState([0, 0, 0, 0]);
   const pv = cl.pv, b = cl.sim;
   const x = v.map((a) => a / 100);
-  const d = b ? -b.mas * x[0] - b.ach * (1 + x[2]) * x[1] + (b.ca - b.ach) * x[2] + b.ca * (1 + x[2]) * x[3] : 0;
+  const cible = b ? [-b.mas * x[0], -b.ach * (1 + x[2]) * x[1], (b.ca - b.ach) * x[2], b.ca * (1 + x[2]) * x[3]] : [0, 0, 0, 0];
+  const effets = useTween(cible, { duree: 420 });
+  const d = effets.reduce((a, c) => a + c, 0);
   const ebe = b ? b.ebe + d : 0, ca = b ? b.ca * (1 + x[2]) * (1 + x[3]) : 0;
   const fin = pv && pv.prev[pv.prev.length - 1];
   return (
@@ -85,6 +90,7 @@ function PrevisionEtSimulation({ cl }) {
                   onChange={(n) => setV(v.map((a, j) => (j === k ? n : a)))} />
               ))}
             </Grid>
+            <Pont base={b.ebe} deltas={effets} />
             <Grid columns={{ minWidth: 150, repeat: 'fit' }} gap={3}>
               <Chiffre lib="Effet sur l’EBE annuel" val={signe(d)} />
               <Chiffre lib="EBE simulé" val={eur(ebe)} sous={pc(ca ? ebe / ca : 0) + ' du CA'} />
@@ -98,6 +104,27 @@ function PrevisionEtSimulation({ cl }) {
   );
 }
 
+// Message clé, comme en tête d'une note de conseil : la conclusion pour ce client, en une phrase
+function Message({ D, code }) {
+  const o = D.opp[code];
+  const fav = o && o.pistes.find((p) => p.nature === 'favorable');
+  const al = o && o.pistes.find((p) => p.nature === 'alerte');
+  let titre, detail;
+  if (fav) {
+    titre = (o.prio === 1 ? 'À appeler cette semaine : ' : o.prio === 2 ? 'À appeler ce mois-ci : ' : 'Au prochain rendez-vous : ') + fav.m;
+    detail = fav.g > 0 ? 'Écart avec la moyenne du secteur : ' + eur(fav.g) + ' par an. ' + fav.signal : fav.signal;
+  } else if (al) { titre = 'Vigilance : accompagner avant toute proposition'; detail = al.signal; }
+  else { titre = 'Pas de mission identifiée cette semaine'; detail = 'Le client reste suivi par la veille.'; }
+  return (
+    <Card padding={4}>
+      <VStack gap={1}>
+        <Text weight="semibold">{titre}</Text>
+        <Text type="supporting">{detail}</Text>
+      </VStack>
+    </Card>
+  );
+}
+
 export function Fiche({ D, code, ouvrir, suivi, setSuivi }) {
   const cl = D.clients[code], o = D.opp[code], sj = D.sujets[code];
   const et = (suivi[code] || {}).e || '';
@@ -107,6 +134,7 @@ export function Fiche({ D, code, ouvrir, suivi, setSuivi }) {
         <Text type="supporting">{cl.act} · {cl.ccn} · comptes clos en {cl.ex.slice(9, 13)}</Text>
         <Heading level={2}>Client {code}</Heading>
       </VStack>
+      <Message D={D} code={code} />
       <Grid columns={3} gap={3}>
         <Chiffre lib="Chiffre d’affaires" val={keur(cl.ca)} sous={ev(cl.ev) + ' sur un an'} />
         <Chiffre lib="EBE" val={pc(cl.te)} sous="du CA" />
@@ -149,7 +177,7 @@ export function Fiche({ D, code, ouvrir, suivi, setSuivi }) {
             { key: 'su', header: 'Sujet', renderCell: (r) => <Button label={r.i.sujet} variant="ghost" size="sm" onClick={() => ouvrir.item(r.id)} /> },
             { key: 'mo', header: 'Pourquoi lui', renderCell: (r) => pourquoi(r.mo, cl) },
             { key: 'd', header: 'Échéance', renderCell: (r) => (r.i.date ? dc(r.i.date) : '—') },
-            { key: 's', header: 'Niveau', renderCell: (r) => <Badge label={r.s >= 60 ? 'Fort' : 'Moyen'} variant={r.s >= 60 ? 'orange' : 'neutral'} /> },
+            { key: 's', header: 'Enjeu', renderCell: (r) => { const nv = niveau(r.s); return <HStack gap={2} vAlign="center"><Harvey v={nv} /><Text type="supporting">{libNiveau(nv).replace('Enjeu ', '')}</Text></HStack>; } },
           ]} />
         ) : <Text color="secondary">Aucun sujet au-dessus du seuil cette semaine.</Text>}
       </VStack>
