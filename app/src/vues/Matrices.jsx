@@ -8,7 +8,7 @@ import { TabList, Tab } from '@astryxdesign/core/TabList';
 import { Table } from '@astryxdesign/core/Table';
 import { Button } from '@astryxdesign/core/Button';
 import { Badge } from '@astryxdesign/core/Badge';
-import { Card } from '@astryxdesign/core/Card';
+import { Card } from '../composants/Carte.jsx';
 import { points, ZONES, keur, restau, court, RISQUE, missions } from '../donnees.js';
 import { marque } from '../marque.stylex.js';
 import { Tuile } from '../composants/Tuile.jsx';
@@ -97,10 +97,10 @@ function themesData(D) {
 function Themes({ D, ouvrir }) {
   const { T, rows } = themesData(D);
   return (
-    <Table data={rows} idKey="id" density="compact" columns={[
+    <Card padding={3}><Table data={rows} idKey="id" density="compact" columns={[
       { key: 'id', header: 'Client', renderCell: (r) => <Button label={r.id + ' · ' + restau(r.act)} variant="ghost" size="sm" onClick={() => ouvrir.client(r.id)} /> },
       ...T.map((t) => ({ key: t.id, header: t.nom, align: 'center', renderCell: (r) => <Tuile v={r[t.id].n && (r[t.id].max - 40) / 60} onClick={() => ouvrir.client(r.id)}>{r[t.id].n}</Tuile> })),
-    ]} />
+    ]} /></Card>
   );
 }
 
@@ -109,11 +109,11 @@ function Missions({ D, ouvrir }) {
   const S = D.secteurs.filter((sc) => rows.some((r) => r.parNaf[sc.naf]));
   const nmax = Math.max(1, ...rows.flatMap((r) => Object.values(r.parNaf).map((x) => x.codes.length)));
   return (
-    <Table data={rows} idKey="id" density="compact" columns={[
+    <Card padding={3}><Table data={rows} idKey="id" density="compact" columns={[
       { key: 'm', header: 'Mission', renderCell: (r) => <Text weight="medium">{r.m}</Text> },
       ...S.map((sc) => ({ key: sc.naf, header: restau(sc.act), align: 'center', renderCell: (r) => { const x = r.parNaf[sc.naf]; return <Tuile v={x && x.codes.length / nmax} sous={x && x.g > 0 ? keur(x.g) + ' / an' : null} onClick={() => ouvrir.mission(r.m, sc.naf, x)}>{x ? x.codes.length + ' client' + (x.codes.length > 1 ? 's' : '') : 0}</Tuile>; } })),
       { key: 'n', header: 'Total', align: 'end', renderCell: (r) => <Button label={String(r.codes.length)} variant="ghost" size="sm" onClick={() => ouvrir.mission(r.m, null, r)} /> },
-    ]} />
+    ]} /></Card>
   );
 }
 
@@ -124,7 +124,7 @@ function Treso({ D, ouvrir }) {
   return (
     <VStack gap={3}>
       <HStack gap={2} vAlign="center" wrap="wrap"><Badge label="Prévision" variant="teal" /><Text type="supporting">Solde prévu sur 3 mois après le dernier mois comptabilisé. Aide à la décision, à confirmer avec le client.</Text></HStack>
-      <Table data={rows} idKey="id" hasHover density="compact" columns={[
+      <Card padding={3}><Table data={rows} idKey="id" hasHover density="compact" columns={[
         { key: 'id', header: 'Client', renderCell: (r) => <Button label={r.id + ' · ' + restau(r.c.act)} variant="ghost" size="sm" onClick={() => ouvrir.client(r.id)} /> },
         { key: 'd', header: 'Dernier mois', renderCell: (r) => r.pv.dernierMoisLib },
         { key: 's', header: 'Solde', align: 'end', renderCell: (r) => keur(r.pv.soldeActuel) },
@@ -132,7 +132,7 @@ function Treso({ D, ouvrir }) {
         { key: 'u', header: 'Seuil', align: 'end', renderCell: (r) => keur(r.pv.seuil) },
         { key: 'r', header: 'Lecture', renderCell: (r) => <Badge label={RISQUE[r.pv.risque]} variant={RISQUE_BADGE[r.pv.risque]} /> },
         { key: 'f', header: 'Fiabilité', renderCell: (r) => r.pv.fiabilite },
-      ]} />
+      ]} /></Card>
     </VStack>
   );
 }
@@ -140,10 +140,10 @@ function Treso({ D, ouvrir }) {
 function Secteurs({ D, ouvrir }) {
   const its = D.items.filter((i) => i.clients.length > 0).sort((a, b) => b.clients.length - a.clients.length);
   return (
-    <Table data={its} idKey="id" density="compact" columns={[
+    <Card padding={3}><Table data={its} idKey="id" density="compact" columns={[
       { key: 't', header: 'Actualité', renderCell: (i) => <Button label={court(i.titre, 64)} variant="ghost" size="sm" onClick={() => ouvrir.item(i.id)} /> },
       ...D.secteurs.map((sc) => ({ key: sc.naf, header: restau(sc.act), align: 'center', renderCell: (i) => { const n = touche(i, sc), r = n / sc.codes.length; return <Tuile v={n && (r > 2 / 3 ? 0.85 : r >= 1 / 3 ? 0.45 : 0.15)} titre={n + ' client(s) sur ' + sc.codes.length} onClick={() => ouvrir.item(i.id)}>{n + '/' + sc.codes.length}</Tuile>; } })),
-    ]} />
+    ]} /></Card>
   );
 }
 

@@ -100,7 +100,7 @@ export function Nuage({ n, W, H, label, enfants, etiquette }) {
     place = se.place((q.x / W) * 100, (q.y / H) * 100, tx, dessous ? '22px' : 'calc(-100% - 22px)');
   }
   return (
-    <div {...n.surCadre} role="group" aria-label={label + '. Flèches pour parcourir les clients, Entrée pour ouvrir la fiche.'} {...stylex.props(se.cadre, commun.focus)}>
+    <div {...n.surCadre} data-graphe="" role="group" aria-label={label + '. Flèches pour parcourir les clients, Entrée pour ouvrir la fiche.'} {...stylex.props(se.cadre, commun.focus)}>
       <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" {...n.surSvg} {...stylex.props(se.svg, q && se.main)}>{enfants}</svg>
       {q && <div key={q.k} {...stylex.props(se.etiquette, place)}>{etiquette(q)}</div>}
       <VisuallyHidden><span aria-live="polite">{q ? 'Client ' + q.k + ', ' + q.c.act + ', ' + ZONES[q.zone] : ''}</span></VisuallyHidden>

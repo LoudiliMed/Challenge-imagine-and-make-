@@ -20,10 +20,10 @@ Version simple, sans installation : `node run.js`, puis ouvrir `out/synthese.htm
 Photo d'accueil hors ligne (facultatif) :
 
 ```bash
-curl -L -o app/public/photos/salle.jpg "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Restaurant_N%C3%A4sinneula.jpg/1920px-Restaurant_N%C3%A4sinneula.jpg"
+curl -L -o app/public/photos/cabinet.jpg "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/M%C3%BCnster%2C_LVM%2C_B%C3%BCrogeb%C3%A4ude_--_2013_--_5149-51.jpg/1920px-M%C3%BCnster%2C_LVM%2C_B%C3%BCrogeb%C3%A4ude_--_2013_--_5149-51.jpg"
 ```
 
-Photo : kallerna, CC BY-SA 4.0, Wikimedia Commons (salle du restaurant Näsinneula, Tampere).
+Photo : Dietmar Rabich / Wikimedia Commons / « Münster, LVM, Bürogebäude -- 2013 -- 5149-51 » / CC BY-SA 4.0.
 
 > Il faut Node.js. Vérifier avec `node -v`. Sinon : `brew install node`. Détails de l'interface : [app/README.md](app/README.md).
 

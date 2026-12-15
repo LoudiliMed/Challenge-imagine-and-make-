@@ -26,7 +26,7 @@ export function Treso({ pv, delta = 0 }) {
   const bande = [[X(i0), Y(h[i0].solde)], ...pr.map((p, k) => [X(i0 + k + 1), Y(p.haut)]), ...[...pr].reverse().map((p, k) => [X(i0 + pr.length - k), Y(p.bas)])];
   const f = (q) => q.map((v) => v.toFixed(1)).join(',');
   return (
-    <svg viewBox={`0 0 ${W} ${Hh}`} role="img" aria-label="Trésorerie des 12 derniers mois et prévision à 3 mois" {...stylex.props(s.svg)}>
+    <svg data-graphe="" viewBox={`0 0 ${W} ${Hh}`} role="img" aria-label="Trésorerie des 12 derniers mois et prévision à 3 mois" {...stylex.props(s.svg)}>
       <line x1={L} x2={W - R} y1={Y(0)} y2={Y(0)} {...stylex.props(s.zero)} /><text x={L - 6} y={Y(0) + 4} textAnchor="end">0</text>
       <line x1={L} x2={W - R} y1={Y(pv.seuil)} y2={Y(pv.seuil)} {...stylex.props(s.seuil)} />
       <text x={W - R} y={Y(pv.seuil) - 5} textAnchor="end" {...stylex.props(s.tSeuil)}>seuil de sécurité</text>

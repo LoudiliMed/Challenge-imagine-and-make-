@@ -4,6 +4,7 @@ import { VStack } from '@astryxdesign/core/Layout';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { Table } from '@astryxdesign/core/Table';
+import { Card } from '../composants/Carte.jsx';
 import { Button } from '@astryxdesign/core/Button';
 import { keur, ev, ETATS } from '../donnees.js';
 import { Statut, EtatSuivi } from '../composants/Etat.jsx';
@@ -43,7 +44,7 @@ export function Entreprises({ D, ouvrir, suivi }) {
       <Heading level={1}>Les {D.nbClients} clients</Heading>
       <Text color="secondary">Cliquez sur un code client pour sa fiche.</Text>
       <TextInput type="search" label="Rechercher un client" isLabelHidden placeholder="Code client ou activité" value={q} onChange={setQ} startIcon="search" width="min(420px, 100%)" />
-      <Table data={lignes} columns={colonnes} idKey="id" hasHover density="compact" />
+      <Card padding={3}><Table data={lignes} columns={colonnes} idKey="id" hasHover density="compact" /></Card>
     </VStack>
   );
 }

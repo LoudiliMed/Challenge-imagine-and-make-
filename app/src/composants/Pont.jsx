@@ -32,7 +32,7 @@ export function Pont({ base, deltas }) {
   const col = (W - 2 * P) / etapes.length, larg = 24;
   const X = (i) => P + col * i + col / 2;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={'Pont d’EBE : de ' + eurCourt(base) + ' à ' + eurCourt(fin)} {...stylex.props(s.svg)}>
+    <svg data-graphe="" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={'Pont d’EBE : de ' + eurCourt(base) + ' à ' + eurCourt(fin)} {...stylex.props(s.svg)}>
       <line x1={P} x2={W - P} y1={Y(0)} y2={Y(0)} {...stylex.props(s.zero)} />
       {etapes.map((e, i) => {
         const y = Math.min(Y(e.a), Y(e.b)), h = Math.max(1, Math.abs(Y(e.a) - Y(e.b)));

@@ -7,6 +7,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { Badge } from '@astryxdesign/core/Badge';
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
 import { Divider } from '@astryxdesign/core/Divider';
+import { Card } from '../composants/Carte.jsx';
 import { dc, useMemoire } from '../donnees.js';
 import { marque } from '../marque.stylex.js';
 import { commun } from '../composants/commun.stylex.js';
@@ -21,12 +22,14 @@ function Liste({ titre, aide, n, children, max = 5 }) {
   const [tout, setTout] = useState(false);
   const enf = children.filter(Boolean);
   return (
+    <Card padding={5}>
     <VStack gap={2}>
       <Heading level={2}>{titre} <Text color="secondary">({n})</Text></Heading>
       {aide && <Text type="supporting">{aide}</Text>}
       {enf.length ? (tout ? enf : enf.slice(0, max)).map((c, k) => <VStack key={k} gap={0}>{k > 0 && <Divider />}{c}</VStack>) : <Text color="secondary">Rien cette semaine.</Text>}
       {!tout && enf.length > max + 1 && <Button label={'Voir les ' + (enf.length - max) + ' autres'} variant="ghost" onClick={() => setTout(true)} />}
     </VStack>
+    </Card>
   );
 }
 
@@ -44,7 +47,7 @@ export function Profil({ D, role, ouvrir }) {
   const inf = D.items.filter((i) => pourMoi(i) && !ids.has(i.id)).sort((a, b) => b.imp - a.imp);
 
   return (
-    <VStack gap={8} paddingInline={6} paddingBlock={8} maxWidth={880}>
+    <VStack gap={5} paddingInline={6} paddingBlock={8} maxWidth={920}>
       <Heading level={1}>{nom}</Heading>
       <Liste titre="Vos tâches" aide="Cochez quand c’est fait" n={t.length}>
         {t.map((i) => (

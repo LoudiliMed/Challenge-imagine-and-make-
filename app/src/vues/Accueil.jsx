@@ -5,8 +5,8 @@ import * as stylex from '@stylexjs/stylex';
 import { VStack, HStack } from '@astryxdesign/core/Layout';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
-import { Card } from '@astryxdesign/core/Card';
-import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { Card } from '../composants/Carte.jsx';
+import { ClickableCard } from '../composants/Carte.jsx';
 import { Carousel } from '@astryxdesign/core/Carousel';
 import { Grid } from '@astryxdesign/core/Grid';
 import { TextInput } from '@astryxdesign/core/TextInput';
@@ -15,8 +15,11 @@ import { Link } from '@astryxdesign/core/Link';
 import { Orbe } from '../composants/Orbe.jsx';
 import { Fleche, porteFleche } from '../composants/Fleche.jsx';
 import { reduit } from '../composants/anim.js';
+import { useDefilement } from '../composants/defilement.js';
 import { Revele } from '../composants/Revele.jsx';
 import { Defile } from '../composants/Defile.jsx';
+import { Mots } from '../composants/Mots.jsx';
+import { cascade } from '../composants/Cascade.jsx';
 import { commun } from '../composants/commun.stylex.js';
 import { dc, court, keur, missions, semaine } from '../donnees.js';
 import { marque } from '../marque.stylex.js';
@@ -29,11 +32,14 @@ const TITRE = '"Inter Tight", "Inter Variable", -apple-system, BlinkMacSystemFon
 const s = stylex.create({
   page: { maxWidth: 1160, marginInline: 'auto', width: '100%', gap: 'clamp(72px, 10vw, 128px)' },
   grand: { fontFamily: TITRE, fontWeight: 500, fontSize: 'clamp(32px, 3.6vw, 48px)', lineHeight: 1.05, letterSpacing: '-0.025em', margin: 0, textWrap: 'balance' },
+  large: { marginInline: 'calc((100% - min(1400px, 100vw - 24px)) / 2)' },
   panneau: {
-    colorScheme: 'dark', backgroundColor: marque.nuit, color: '#eef5f1', borderRadius: 28,
+    colorScheme: 'dark', backgroundColor: marque.nuit, color: '#eef5f1',
+    borderRadius: 'calc(48px - var(--p, 1) * 20px)',
+    transform: 'scale(calc(.86 + var(--p, 1) * .14))', transformOrigin: '50% 0',
     '--color-border-control': '#8fa79c',
     paddingBlock: 'clamp(28px, 4vw, 56px)', paddingInline: 'clamp(20px, 4vw, 56px)',
-    display: 'grid', gridTemplateColumns: 'minmax(260px, 5fr) 7fr', alignItems: 'center', gap: 'clamp(24px, 4vw, 56px)',
+    display: 'grid', gridTemplateColumns: 'minmax(260px, 4fr) 8fr', alignItems: 'center', gap: 'clamp(24px, 4vw, 64px)',
     '@media (max-width: 900px)': { gridTemplateColumns: '1fr' },
   },
   place: { aspectRatio: '640 / 400', width: '100%' },
@@ -43,17 +49,17 @@ const s = stylex.create({
   ancre: { scrollMarginTop: 96 },
   equilibre: { textWrap: 'balance' },
   rail: { display: 'block', height: 6, borderRadius: 3, backgroundColor: 'var(--color-background-muted)', overflow: 'hidden' },
-  barre: { display: 'block', height: '100%', borderRadius: 3, backgroundColor: marque.gris, transformOrigin: 'left', transitionProperty: 'transform', transitionDuration: '420ms', transitionTimingFunction: 'var(--ease-entrance)' },
+  barre: { display: 'block', height: '100%', borderRadius: 3, backgroundColor: marque.gris, transformOrigin: 'left', transitionProperty: 'transform', transitionDuration: '1100ms', transitionDelay: '250ms', transitionTimingFunction: 'cubic-bezier(.16, 1, .3, 1)', '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0ms' } },
   barreFin: { backgroundColor: marque.emeraude },
   part: (r) => ({ transform: `scaleX(${Math.max(0.004, r)})` }),
 });
 
-function Entete({ sur, titre, texte, action }) {
+function Entete({ sur, titre, texte, action, vu = true }) {
   return (
     <HStack hAlign="between" vAlign="end" wrap="wrap" gap={3}>
       <VStack gap={2}>
         {sur && <Text color="secondary">{sur}</Text>}
-        <h2 {...stylex.props(s.grand)}>{titre}</h2>
+        <h2 aria-label={titre} {...stylex.props(s.grand)}><span aria-hidden="true"><Mots texte={titre} actif={vu} pas={45} /></span></h2>
         {texte && <Text color="secondary">{texte}</Text>}
       </VStack>
       {action}
@@ -64,6 +70,9 @@ function Entete({ sur, titre, texte, action }) {
 export function Accueil({ D, aller, ouvrir, suivi }) {
   const [q, setQ] = useState('');
   const clients = useRef(null);
+  const panneau = useRef(null);
+  // Le panneau des clients grandit en entrant dans l'écran : 86 % quand il apparaît en bas, 100 % aux deux tiers
+  useDefilement(panneau, (r, vh) => (vh - r.top) / (vh * 0.66));
   const agenda = useRef(null);
   const S = semaine(D);
   const M = missions(D);
@@ -98,13 +107,13 @@ export function Accueil({ D, aller, ouvrir, suivi }) {
         <VStack gap={6}>
         <Revele label="Actualités de la semaine"><Defile items={actus} onItem={ouvrir.item} /></Revele>
 
-        <div ref={clients} {...stylex.props(s.ancre)}>
+        <div ref={clients} {...stylex.props(s.ancre, s.large)}>
           <Revele as="div">{(vu) => (
-            <section aria-label="Vos clients" {...stylex.props(s.panneau)}>
+            <section ref={panneau} aria-label="Vos clients" {...stylex.props(s.panneau)}>
               <VStack gap={5}>
                 <VStack gap={3}>
                   <Text color="secondary">Vos clients</Text>
-                  <h2 {...stylex.props(s.grand)}>Les {D.nbClients} dossiers, d’un coup d’œil</h2>
+                  <h2 aria-label={'Les ' + D.nbClients + ' dossiers, d’un coup d’œil'} {...stylex.props(s.grand)}><span aria-hidden="true"><Mots texte={'Les ' + D.nbClients + ' dossiers, d’un coup d’œil'} actif={vu} pas={55} delai={120} /></span></h2>
                   <Text color="secondary">Chaque point est un client : à droite s’il est plus rentable que son secteur, en haut s’il est très concerné par l’actualité. Approchez la souris d’un point pour le voir, cliquez pour sa fiche.</Text>
                 </VStack>
                 <TextInput type="search" label="Rechercher" isLabelHidden placeholder="Code client, secteur ou sujet" value={q} onChange={setQ} onEnter={chercher} startIcon="search" width="100%" />
@@ -119,12 +128,12 @@ export function Accueil({ D, aller, ouvrir, suivi }) {
         </div>
         </VStack>
 
-        <Revele>
+        <Revele>{(vu) => (
           <VStack gap={5}>
-            <Entete sur="Missions" titre="Ce que vous pouvez proposer cette semaine" texte={'Les 8 premières sur ' + M.length + ', triées par nombre de clients'}
+            <Entete vu={vu} sur="Missions" titre="Ce que vous pouvez proposer cette semaine" texte={'Les 8 premières sur ' + M.length + ', triées par nombre de clients'}
               action={<Button label="Toutes les missions" variant="ghost" endContent={<Fleche />} onClick={() => aller('matrices', 'missions')} />} />
             <Carousel gap={3} hasButtons hasSnap label="Missions à proposer">
-              {M.slice(0, 8).map((m) => (
+              {cascade(vu, M.slice(0, 8).map((m) => (
                 <Card key={m.id} width={300} minHeight={236} padding={5}>
                   <VStack gap={3} height="100%" hAlign="start">
                     <Text type="supporting">Pôle {D.nomPole[m.pole]}</Text>
@@ -136,18 +145,18 @@ export function Accueil({ D, aller, ouvrir, suivi }) {
                     <Button label="Voir les clients" variant="secondary" endContent={<Fleche />} onClick={() => ouvrir.mission(m.m, null, m)} />
                   </VStack>
                 </Card>
-              ))}
+              )))}
             </Carousel>
           </VStack>
-        </Revele>
+        )}</Revele>
 
-        <Revele>
+        <Revele>{(vu) => (
           <Grid columns={{ minWidth: 320, max: 2, repeat: 'fit' }} gap={4}>
             <div ref={agenda} {...stylex.props(s.ancre)}>
               <Card padding={5}>
                 <VStack gap={2}>
                   <Heading level={2}>À ne pas manquer</Heading>
-                  {ech.map((i, k) => (
+                  {cascade(vu, ech.map((i, k) => (
                     <VStack key={i.id} gap={0}>
                       {k > 0 && <Divider />}
                       <button type="button" onClick={() => ouvrir.item(i.id)} {...stylex.props(s.ligne, commun.focus, commun.presse, commun.survol)}>
@@ -155,7 +164,7 @@ export function Accueil({ D, aller, ouvrir, suivi }) {
                           <VStack gap={0}><Text>{court(i.titre)}</Text><Text type="supporting">{i.clients.length} client{i.clients.length > 1 ? 's' : ''}</Text></VStack></HStack>
                       </button>
                     </VStack>
-                  ))}
+                  )), { debut: 200, pas: 80 })}
                 </VStack>
               </Card>
             </div>
@@ -166,7 +175,7 @@ export function Accueil({ D, aller, ouvrir, suivi }) {
                   {etapes.map(([lib, v, fin]) => (
                     <VStack key={lib} gap={1}>
                       <HStack hAlign="between" vAlign="end"><Text>{lib}</Text><span {...stylex.props(s.chiffre)}>{v}</span></HStack>
-                      <span {...stylex.props(s.rail)}><span {...stylex.props(s.barre, fin && s.barreFin, s.part(fav.length ? v / fav.length : 0))} /></span>
+                      <span {...stylex.props(s.rail)}><span {...stylex.props(s.barre, fin && s.barreFin, s.part(vu && fav.length ? v / fav.length : 0))} /></span>
                     </VStack>
                   ))}
                 </VStack>
@@ -174,31 +183,31 @@ export function Accueil({ D, aller, ouvrir, suivi }) {
               </VStack>
             </Card>
           </Grid>
-        </Revele>
+        )}</Revele>
 
-        <Revele>
+        <Revele>{(vu) => (
           <VStack gap={5}>
-            <Entete sur="Méthode" titre="Comment Prométhée travaille" texte="Survolez les figures : elles répondent au pointeur"
+            <Entete vu={vu} sur="Méthode" titre="Comment Prométhée travaille" texte="Survolez les figures : elles répondent au pointeur"
               action={<Button label="Lire la méthode complète" variant="ghost" endContent={<Fleche />} onClick={ouvrir.methode} />} />
             <Grid columns={{ minWidth: 240, repeat: 'fit' }} gap={4}>
-              {ETAPES.map(([Fig, titre, ligne, label]) => (
+              {cascade(vu, ETAPES.map(([Fig, titre, ligne, label]) => (
                 <Card key={titre} padding={5}>
                   <VStack gap={2}>
-                    <div {...stylex.props(sm.figure)}><Fig play intensity={0.6} label={label} /></div>
+                    <div data-graphe="" {...stylex.props(sm.figure)}><Fig play intensity={0.6} label={label} /></div>
                     <Text weight="semibold">{titre}</Text>
                     <Text type="supporting">{ligne}</Text>
                   </VStack>
                 </Card>
-              ))}
+              )), { pas: 110 })}
             </Grid>
           </VStack>
-        </Revele>
+        )}</Revele>
 
-        <Revele>
+        <Revele>{(vu) => (
           <VStack gap={5}>
-            <Entete sur="Secteurs" titre="Par secteur d’activité" />
+            <Entete vu={vu} sur="Secteurs" titre="Par secteur d’activité" />
             <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={3}>
-              {D.secteurs.map((sc) => (
+              {cascade(vu, D.secteurs.map((sc) => (
                 <ClickableCard key={sc.naf} label={sc.act} onClick={() => aller('secteur', sc.naf)} padding={4} xstyle={porteFleche}>
                   <VStack gap={2}>
                     <Heading level={3} xstyle={s.equilibre}>{sc.act}</Heading>
@@ -206,10 +215,10 @@ export function Accueil({ D, aller, ouvrir, suivi }) {
                     <HStack hAlign="between" vAlign="center"><Text weight="medium">{aAppeler(sc)} à appeler</Text><Fleche /></HStack>
                   </VStack>
                 </ClickableCard>
-              ))}
+              )), { pas: 60 })}
             </Grid>
           </VStack>
-        </Revele>
+        )}</Revele>
 
         <Revele>
           <VStack gap={4}>
@@ -223,7 +232,7 @@ export function Accueil({ D, aller, ouvrir, suivi }) {
         <VStack gap={1}>
           <Divider />
           <Text type="supporting">Portefeuille fictif de démonstration</Text>
-          <Text type="supporting">Photographie : <Link href={PHOTO.page} isExternalLink>{PHOTO.auteur}</Link>, {PHOTO.licence}, Wikimedia Commons. Figures animées : Hairline (MIT)</Text>
+          <Text type="supporting">Photographie : {PHOTO.auteur} / Wikimedia Commons / <Link href={PHOTO.page} isExternalLink>{PHOTO.titre}</Link> / {PHOTO.licence}. Figures animées : Hairline (MIT)</Text>
         </VStack>
       </VStack>
     </>

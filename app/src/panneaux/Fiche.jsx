@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { VStack, HStack } from '@astryxdesign/core/Layout';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { Grid } from '@astryxdesign/core/Grid';
-import { Card } from '@astryxdesign/core/Card';
+import { Card } from '../composants/Carte.jsx';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Button } from '@astryxdesign/core/Button';
 import { Table } from '@astryxdesign/core/Table';
@@ -136,9 +136,9 @@ export function Fiche({ D, code, ouvrir, suivi, setSuivi }) {
       </VStack>
       <Message D={D} code={code} />
       <Grid columns={3} gap={3}>
-        <Chiffre lib="Chiffre d’affaires" val={keur(cl.ca)} sous={ev(cl.ev) + ' sur un an'} />
-        <Chiffre lib="EBE" val={pc(cl.te)} sous="du CA" />
-        <Chiffre lib="Effectif estimé" val={cl.etp + ' ETP'} />
+        <Chiffre roule lib="Chiffre d’affaires" val={keur(cl.ca)} sous={ev(cl.ev) + ' sur un an'} />
+        <Chiffre roule lib="EBE" val={pc(cl.te)} sous="du CA" />
+        <Chiffre roule lib="Effectif estimé" val={cl.etp + ' ETP'} />
       </Grid>
       <Comparaison cl={cl} />
       <PrevisionEtSimulation cl={cl} />

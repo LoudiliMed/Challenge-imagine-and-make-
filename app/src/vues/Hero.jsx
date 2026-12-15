@@ -1,5 +1,5 @@
-// Haut de l'accueil : une photo pleine largeur du monde des clients (une salle de restaurant dressée, qui domine
-// la ville : « voir avant », le sens du nom Prométhée), le titre, deux actions, trois faits et les chiffres de la semaine.
+// Haut de l'accueil : une photo pleine largeur du cabinet (un immeuble de bureaux à l'heure bleue, les étages éclairés),
+// le titre, deux actions, trois faits et les chiffres de la semaine.
 // Mouvement : entrée échelonnée au chargement, photo qui se pose, braises, chiffres qui défilent,
 // et une sortie liée au défilement (la photo recule et s'assombrit, le texte s'efface).
 import { useEffect, useRef } from 'react';
@@ -8,19 +8,22 @@ import { HStack } from '@astryxdesign/core/Layout';
 import { CheckIcon } from '@heroicons/react/16/solid';
 import { Braises } from '../composants/Braises.jsx';
 import { Pilule } from '../composants/Pilule.jsx';
-import { useTween, reduit } from '../composants/anim.js';
+import { reduit } from '../composants/anim.js';
+import { Mots } from '../composants/Mots.jsx';
+import { ChiffreRoulant } from '../composants/ChiffreRoulant.jsx';
+import { NavSurlignee } from '../composants/NavSurlignee.jsx';
 import { commun } from '../composants/commun.stylex.js';
 import { dc, keur } from '../donnees.js';
 
 export const PHOTO = {
-  base: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Restaurant_N%C3%A4sinneula.jpg/',
-  fichier: 'Restaurant_N%C3%A4sinneula.jpg',
-  page: 'https://commons.wikimedia.org/wiki/File:Restaurant_N%C3%A4sinneula.jpg',
-  auteur: 'kallerna', licence: 'CC BY-SA 4.0',
+  base: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/M%C3%BCnster%2C_LVM%2C_B%C3%BCrogeb%C3%A4ude_--_2013_--_5149-51.jpg/',
+  fichier: 'M%C3%BCnster%2C_LVM%2C_B%C3%BCrogeb%C3%A4ude_--_2013_--_5149-51.jpg',
+  page: 'https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_LVM,_B%C3%BCrogeb%C3%A4ude_--_2013_--_5149-51.jpg',
+  auteur: 'Dietmar Rabich', titre: 'Münster, LVM, Bürogebäude -- 2013 -- 5149-51', licence: 'CC BY-SA 4.0',
 };
 const src = (w) => PHOTO.base + w + 'px-' + PHOTO.fichier;
-// Copie locale (app/public/photos/salle.jpg) : la page marche aussi sans Internet. Sans elle, la photo vient de Wikimedia.
-const LOCALE = './photos/salle.jpg';
+// Copie locale (app/public/photos/cabinet.jpg) : la page marche aussi sans Internet. Sans elle, la photo vient de Wikimedia.
+const LOCALE = './photos/cabinet.jpg';
 
 const entree = stylex.keyframes({ from: { opacity: 0, transform: 'translateY(14px)' }, to: { opacity: 1, transform: 'none' } });
 const pose = stylex.keyframes({ from: { transform: 'scale(1.08)' }, to: { transform: 'scale(1)' } });
@@ -30,14 +33,13 @@ const TITRE = '"Inter Tight", "Inter Variable", -apple-system, BlinkMacSystemFon
 const s = stylex.create({
   hero: {
     position: 'relative', isolation: 'isolate', overflow: 'hidden', colorScheme: 'dark', color: '#f4f7f5',
-    marginInline: 12, marginTop: 12, minHeight: 'min(900px, calc(100svh - 24px))',
-    borderRadius: 'calc(28px + var(--sortie, 0) * 16px)',
-    transform: 'scale(calc(1 - var(--sortie, 0) * 0.05))', transformOrigin: '50% 0',
+    minHeight: '100svh',
+    borderRadius: 'calc(var(--sortie, 0) * 40px)',
+    transform: 'scale(calc(1 - var(--sortie, 0) * 0.06))', transformOrigin: '50% 0',
     display: 'flex', flexDirection: 'column', backgroundColor: '#0a1c26',
-    '@media (max-width: 640px)': { marginInline: 8, marginTop: 8, borderRadius: 20 },
   },
   photo: {
-    position: 'absolute', inset: 0, zIndex: -2, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 42%',
+    position: 'absolute', inset: 0, zIndex: -2, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 55%',
     scale: 'calc(1 + var(--sortie, 0) * 0.08)',
     animationName: pose, animationDuration: '2400ms', animationTimingFunction: 'var(--ease-entrance)',
     '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
@@ -54,10 +56,6 @@ const s = stylex.create({
   nom: { fontFamily: TITRE, fontSize: 21, fontWeight: 600, whiteSpace: 'nowrap' },
   liens: { display: 'flex', alignItems: 'center', gap: 4, '@media (max-width: 760px)': { display: 'none' } },
   navAction: { '@media (max-width: 640px)': { display: 'none' } },
-  lien: {
-    background: 'none', borderWidth: 0, color: { default: 'rgba(244,247,245,.86)', ':hover': '#ffffff' }, font: 'inherit', fontSize: 15,
-    paddingBlock: 8, paddingInline: 12, borderRadius: 8, cursor: 'pointer', transitionProperty: 'color', transitionDuration: '160ms',
-  },
   centre: { flexGrow: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 22, paddingInline: 20, paddingBlock: 24 },
   apparait: (ms) => ({
     animationName: entree, animationDuration: '800ms', animationTimingFunction: 'var(--ease-entrance)', animationFillMode: 'backwards', animationDelay: ms + 'ms',
@@ -87,11 +85,10 @@ const s = stylex.create({
   lib: { fontSize: 15, color: 'rgba(244,247,245,.82)', textAlign: 'center' },
 });
 
-function Chiffre({ cible, format, lib, onClick }) {
-  const v = useTween(cible, { duree: 1100, depuisZero: true });
+function Chiffre({ valeur, lib, onClick, delai }) {
   return (
     <button type="button" onClick={onClick} {...stylex.props(s.chiffre, commun.focus)}>
-      <span {...stylex.props(s.valeur)}>{format(v)}</span>
+      <span {...stylex.props(s.valeur)}><ChiffreRoulant valeur={valeur} delai={delai} /></span>
       <span {...stylex.props(s.lib)}>{lib}</span>
     </button>
   );
@@ -112,7 +109,7 @@ export function Hero({ D, S, aller, ouvrir, versClients }) {
   }, []);
   return (
     <section ref={ref} {...stylex.props(s.hero)} aria-label="Prométhée, la semaine">
-      <img src={LOCALE} width="3700" height="2730" alt="" fetchPriority="high" decoding="async"
+      <img src={LOCALE} width="4111" height="2741" alt="" fetchPriority="high" decoding="async"
         onError={(e) => { const i = e.currentTarget; if (i.dataset.repli) return; i.dataset.repli = '1'; i.srcset = `${src(960)} 960w, ${src(1280)} 1280w, ${src(1920)} 1920w`; i.sizes = '100vw'; i.src = src(1280); }}
         {...stylex.props(s.photo)} />
       <div aria-hidden="true" {...stylex.props(s.voile)} />
@@ -124,16 +121,18 @@ export function Hero({ D, S, aller, ouvrir, versClients }) {
           <img src="./logo.svg" alt="" {...stylex.props(s.logo)} /><span {...stylex.props(s.nom)}>Prométhée</span>
         </button>
         <div {...stylex.props(s.liens)}>
-          <button type="button" onClick={() => aller('matrices', 'quad')} {...stylex.props(s.lien, commun.focus)}>Matrices</button>
-          <button type="button" onClick={() => aller('entreprises')} {...stylex.props(s.lien, commun.focus)}>Par entreprise</button>
-          <button type="button" onClick={ouvrir.methode} {...stylex.props(s.lien, commun.focus)}>Méthode</button>
+          <NavSurlignee sombre liens={[
+            { label: 'Matrices', onClick: () => aller('matrices', 'quad') },
+            { label: 'Par entreprise', onClick: () => aller('entreprises') },
+            { label: 'Méthode', onClick: ouvrir.methode },
+          ]} />
         </div>
         <span {...stylex.props(s.navAction)}><Pilule label="Clients à appeler" petit onClick={() => aller('profil', 'associe')} /></span>
       </nav>
 
       <div {...stylex.props(s.centre, s.efface)}>
         <span {...stylex.props(s.pastille, s.apparait(100))}><span {...stylex.props(s.point)} />Veille de la semaine du {D.semaineLib}</span>
-        <h1 {...stylex.props(s.titre, s.apparait(200))}>Qui appeler cette semaine, et pourquoi</h1>
+        <h1 aria-label="Qui appeler cette semaine, et pourquoi" {...stylex.props(s.titre)}><span aria-hidden="true"><Mots texte="Qui appeler cette semaine, et pourquoi" delai={180} pas={70} /></span></h1>
         <p {...stylex.props(s.sous, s.apparait(320))}>Prométhée lit l’actualité, repère les clients touchés et prépare la mission</p>
         <HStack gap={3} hAlign="center" wrap="wrap" xstyle={s.apparait(440)}>
           <Pilule label="Clients à appeler" onClick={() => aller('profil', 'associe')} />
@@ -147,10 +146,10 @@ export function Hero({ D, S, aller, ouvrir, versClients }) {
       </div>
 
       <div {...stylex.props(s.efface)}><div {...stylex.props(s.chiffres, s.apparait(700))}>
-        <Chiffre cible={S.cetteSemaine} format={(v) => Math.round(v)} lib="clients à appeler cette semaine" onClick={() => aller('profil', 'associe')} />
-        <Chiffre cible={S.gain} format={(v) => keur(v)} lib="d’écart chiffré avec le secteur, par an" onClick={() => aller('matrices', 'missions')} />
-        <Chiffre cible={S.ech} format={(v) => Math.round(v)} lib={'échéances d’ici le ' + (S.echFin ? dc(S.echFin) : '—')} onClick={() => aller('matrices', 'secteurs')} />
-        <Chiffre cible={S.tension} format={(v) => Math.round(v)} lib="trésoreries à surveiller" onClick={() => aller('matrices', 'treso')} />
+        <Chiffre valeur={String(S.cetteSemaine)} delai={750} lib="clients à appeler cette semaine" onClick={() => aller('profil', 'associe')} />
+        <Chiffre valeur={keur(S.gain)} delai={850} lib="d’écart chiffré avec le secteur, par an" onClick={() => aller('matrices', 'missions')} />
+        <Chiffre valeur={String(S.ech)} delai={950} lib={'échéances d’ici le ' + (S.echFin ? dc(S.echFin) : '—')} onClick={() => aller('matrices', 'secteurs')} />
+        <Chiffre valeur={String(S.tension)} delai={1050} lib="trésoreries à surveiller" onClick={() => aller('matrices', 'treso')} />
       </div></div>
     </section>
   );

@@ -25,7 +25,7 @@ export function Methode({ D }) {
       <Grid columns={3} gap={3}>
         {ETAPES.map(([Fig, titre, ligne, label]) => (
           <VStack key={titre} gap={1}>
-            <div {...stylex.props(s.figure)}><Fig intensity={0.6} label={label} /></div>
+            <div data-graphe="" {...stylex.props(s.figure)}><Fig intensity={0.6} label={label} /></div>
             <Text weight="semibold">{titre}</Text>
             <Text type="supporting">{ligne}</Text>
           </VStack>
