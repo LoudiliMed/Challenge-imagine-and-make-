@@ -1,0 +1,75 @@
+// Prométhée : navigation entre les vues et panneau latéral de détail.
+import { useState } from 'react';
+import * as stylex from '@stylexjs/stylex';
+import { VStack, HStack } from '@astryxdesign/core/Layout';
+import { Text } from '@astryxdesign/core/Text';
+import { Button } from '@astryxdesign/core/Button';
+import { Drawer } from '@astryxdesign/core/Drawer';
+import { Center } from '@astryxdesign/core/Center';
+import { useDonnees, useMemoire } from './donnees.js';
+import { marque } from './marque.stylex.js';
+import { Accueil } from './vues/Accueil.jsx';
+import { Profil } from './vues/Profil.jsx';
+import { Secteur } from './vues/Secteur.jsx';
+import { Entreprises } from './vues/Entreprises.jsx';
+import { Matrices } from './vues/Matrices.jsx';
+import { Fiche } from './panneaux/Fiche.jsx';
+import { Actualite, Mission } from './panneaux/Actualite.jsx';
+import { Methode } from './panneaux/Methode.jsx';
+
+const s = stylex.create({
+  barre: { borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: marque.trait, position: 'sticky', top: 0, zIndex: 5, backgroundColor: 'var(--color-background-page)' },
+  marque: { display: 'flex', alignItems: 'center', gap: 12, background: 'none', borderWidth: 0, padding: 0, cursor: 'pointer', color: 'inherit', textAlign: 'start' },
+  logo: { width: 36, height: 36, borderRadius: 8, flexShrink: 0 },
+  nom: { fontFamily: '"Inter Tight", Inter, sans-serif', fontSize: 20, fontWeight: 600, lineHeight: 1.1 },
+  page: { maxWidth: 1160, marginInline: 'auto', width: '100%' },
+  entree: { animationName: stylex.keyframes({ from: { opacity: 0, transform: 'translateY(8px)' }, to: { opacity: 1, transform: 'none' } }), animationDuration: '300ms', animationTimingFunction: 'var(--ease-standard)', '@media (prefers-reduced-motion: reduce)': { animationName: 'none' } },
+});
+
+export default function App() {
+  const { d: D, erreur } = useDonnees();
+  const [vue, setVue] = useState({ nom: 'accueil' });
+  const [panneau, setPanneau] = useState(null);
+  const [suivi, setSuivi] = useMemoire('veille-suivi', {});
+
+  if (erreur) return <Center height="100vh"><Text>Données introuvables ({erreur}). Lancez « node run.js » puis rechargez.</Text></Center>;
+  if (!D) return <Center height="100vh"><Text color="secondary">Chargement…</Text></Center>;
+
+  const aller = (nom, param) => { setVue({ nom, param }); window.scrollTo(0, 0); };
+  const ouvrir = { client: (code) => setPanneau({ type: 'client', id: code }), item: (id) => setPanneau({ type: 'item', id }), methode: () => setPanneau({ type: 'methode' }), mission: (m, naf, x) => x && setPanneau({ type: 'mission', m, naf, x }) };
+  const ctx = { D, aller, ouvrir, suivi, setSuivi };
+
+  return (
+    <VStack>
+      <header {...stylex.props(s.barre)}>
+        <HStack hAlign="between" vAlign="center" paddingInline={6} paddingBlock={3} xstyle={s.page} wrap="wrap" gap={3}>
+          <button type="button" onClick={() => aller('accueil')} {...stylex.props(s.marque)}>
+            <img src="./logo.svg" alt="" {...stylex.props(s.logo)} />
+            <VStack gap={0}><span {...stylex.props(s.nom)}>Prométhée</span><Text type="supporting">Voir avant, agir à temps</Text></VStack>
+          </button>
+          <HStack gap={1} wrap="wrap" vAlign="center">
+            <Button label="Matrices" variant="ghost" onClick={() => aller('matrices', 'quad')} />
+            <Button label="Par entreprise" variant="ghost" onClick={() => aller('entreprises')} />
+            <Button label="Méthode" variant="ghost" onClick={ouvrir.methode} />
+            <Button label="Clients à appeler" variant="primary" onClick={() => aller('profil', 'associe')} />
+          </HStack>
+        </HStack>
+      </header>
+
+      <main key={vue.nom + (vue.param || '')} {...stylex.props(s.page, s.entree)}>
+        {vue.nom === 'accueil' && <Accueil {...ctx} />}
+        {vue.nom === 'profil' && <Profil {...ctx} role={vue.param} />}
+        {vue.nom === 'secteur' && <Secteur {...ctx} naf={vue.param} />}
+        {vue.nom === 'entreprises' && <Entreprises {...ctx} />}
+        {vue.nom === 'matrices' && <Matrices {...ctx} onglet={vue.param || 'quad'} />}
+      </main>
+
+      <Drawer isOpen={!!panneau} onOpenChange={(o) => !o && setPanneau(null)} label="Détail" width={600} padding={6}>
+        {panneau?.type === 'client' && <Fiche {...ctx} code={panneau.id} />}
+        {panneau?.type === 'item' && <Actualite {...ctx} id={panneau.id} />}
+        {panneau?.type === 'methode' && <Methode {...ctx} />}
+        {panneau?.type === 'mission' && <Mission {...ctx} m={panneau.m} naf={panneau.naf} x={panneau.x} />}
+      </Drawer>
+    </VStack>
+  );
+}

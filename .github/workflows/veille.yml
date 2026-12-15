@@ -1,5 +1,5 @@
 # Veille automatique, chaque jour à 6 h (heure de Paris), à chaque push et à la demande :
-#   1. construire : collecte (RSS + data.gouv), scoring, prévision, page HTML, alertes immédiates (issues GitHub) ;
+#   1. construire : collecte (RSS + data.gouv), scoring, prévision, données (out/data.json), interface React (app/), alertes immédiates (issues GitHub) ;
 #   2. publier : mise en ligne de la page sur GitHub Pages.
 # Deux tâches séparées : si la publication échoue, « Re-run failed jobs » ne relance qu'elle, sans doublon.
 name: Veille quotidienne
@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
       - name: Générer la note
         run: mkdir -p out && npm run build
         env:

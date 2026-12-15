@@ -130,7 +130,8 @@ function generer({ racine, semaine, items, profils, m, routage, poles, opps, jou
     { id: 'methode', nom: 'Méthode et limites', html: methode },
   ];
 
-  const html = require('./page').page({ semaine, items, profils, m, poles, opps, dateRef, methodeHtml: methode });
+  const html = require('./page').page({ semaine, items, profils, m, poles, opps, dateRef, methodeHtml: methode,
+    onData: (d) => fs.writeFileSync(path.join(out, 'data.json'), JSON.stringify(d)) });
   const fSynthese = path.join(out, `synthese_${semaine}.html`);
   fs.writeFileSync(fSynthese, html);
 

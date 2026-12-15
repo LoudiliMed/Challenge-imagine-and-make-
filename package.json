@@ -6,7 +6,8 @@
   "scripts": {
     "veille": "node run.js",
     "collecte": "node run.js --collecte",
-    "build": "node run.js --collecte --datagouv --semaine auto",
+    "build": "node run.js --collecte --datagouv --semaine auto && npm run app",
+    "app": "cd app && npm ci && npm run build",
     "alertes": "node scripts/alertes-github.js"
   },
   "engines": { "node": ">=18" },

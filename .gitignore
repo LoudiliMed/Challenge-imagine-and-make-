@@ -1,7 +1,10 @@
 node_modules/
+app/node_modules/
+app/public/data.json
 out/
 .env
 data/collecte_auto.json
 data/fec/
 FEC*/
 .DS_Store
+_to_delete/

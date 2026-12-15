@@ -82,8 +82,9 @@ const arg = (nom) => { const i = process.argv.indexOf(nom); return i > 0 ? proce
   // 4. Livrables
   fs.writeFileSync(path.join(R, 'out/profils_clients.json'), JSON.stringify(profils, null, 1));
   const { fSynthese } = generer({ racine: R, semaine, items, profils, m, routage, poles, opps, journalCollecte: journal, dateRef });
-  fs.copyFileSync(fSynthese, path.join(R, 'out/index.html')); // page d'accueil pour l'hébergement (GitHub Pages, Vercel)
-  console.log(`Synthèse : ${path.relative(R, fSynthese)} (copie : out/index.html)`);
+  fs.copyFileSync(fSynthese, path.join(R, 'out/synthese.html')); // version simple, sans application ; out/index.html vient de app/ (npm run build)
+  if (!fs.existsSync(path.join(R, 'out/app'))) fs.copyFileSync(fSynthese, path.join(R, 'out/index.html'));
+  console.log(`Synthèse : ${path.relative(R, fSynthese)} (copie : out/synthese.html)`);
   // Alertes immédiates : texte en vigueur (pas un projet), importance 3, échéance dans les 30 jours (ou fraude sans date), clients concernés.
   const jours = (d) => (new Date(d) - new Date(new Date().toISOString().slice(0, 10))) / 864e5;
   const alertes = items.filter((i) => i.importance === 3 && i.statut !== 'projet' && (i.dateApplication ? jours(i.dateApplication) >= 0 && jours(i.dateApplication) <= 30 : i.auto))

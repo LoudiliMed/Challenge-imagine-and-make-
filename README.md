@@ -8,16 +8,16 @@ Chaque semaine : les actualités qui touchent les clients restaurants du cabinet
 
 ![Aperçu](docs/apercu.png)
 
-## Lancer en 2 commandes
+## Lancer
 
 ```bash
-node run.js
-open out/synthese_2026-12-14.html
+npm run build      # données + interface (React, StyleX, Astryx) dans out/
+npx serve out      # puis ouvrir http://localhost:3000
 ```
 
-C'est tout. La page s'ouvre dans le navigateur.
+Version simple, sans installation : `node run.js`, puis ouvrir `out/synthese.html`.
 
-> Il faut Node.js. Vérifier avec `node -v`. Sinon : `brew install node`.
+> Il faut Node.js. Vérifier avec `node -v`. Sinon : `brew install node`. Détails de l'interface : [app/README.md](app/README.md).
 
 ## Utiliser la page
 
