@@ -32,7 +32,9 @@ const W = 760, H = 460, L = 56, R = 20, T = 20, B = 48;
 function useQuad(D) {
   return useMemo(() => {
     const { pts: P, ym, ymax, cmax } = points(D);
-    const X = (x) => L + ((x + 20) / 40) * (W - L - R), Y = (y) => T + (1 - y / ymax) * (H - T - B);
+    // BANDE : marge sous les titres de zone, pour qu'aucun point ne les recouvre
+    const BANDE = 36;
+    const X = (x) => L + ((x + 20) / 40) * (W - L - R), Y = (y) => T + BANDE + (1 - y / ymax) * (H - T - B - BANDE);
     const pts = P.map((p) => ({ ...p, ex: p.x, ey: p.y, x: X(p.x), y: Y(p.y) + ((parseInt(p.k.slice(-2), 10) % 7) - 3), r: 6 + Math.sqrt((p.c.ca || 0) / cmax) * 12 }))
       .sort((a, b) => b.r - a.r);
     return { pts, X, Y, ym };

@@ -12,6 +12,7 @@ import { Selector } from '@astryxdesign/core/Selector';
 import { Link } from '@astryxdesign/core/Link';
 import { Blockquote } from '@astryxdesign/core/Blockquote';
 import { Divider } from '@astryxdesign/core/Divider';
+import { Banner } from '@astryxdesign/core/Banner';
 import { keur, eur, pc, ev, dc, nm, pourquoi, ETATS, RISQUE } from '../donnees.js';
 import { Pont } from '../composants/Pont.jsx';
 import { Harvey, niveau, libNiveau } from '../composants/Harvey.jsx';
@@ -125,7 +126,7 @@ function Message({ D, code }) {
   );
 }
 
-export function Fiche({ D, code, ouvrir, suivi, setSuivi }) {
+export function Fiche({ D, code, ouvrir, suivi, setSuivi, ajout }) {
   const cl = D.clients[code], o = D.opp[code], sj = D.sujets[code];
   const et = (suivi[code] || {}).e || '';
   return (
@@ -134,6 +135,11 @@ export function Fiche({ D, code, ouvrir, suivi, setSuivi }) {
         <Text type="supporting">{cl.act} · {cl.ccn} · comptes clos en {cl.ex.slice(9, 13)}</Text>
         <Heading level={2}>Client {code}</Heading>
       </VStack>
+      {cl.local && (
+        <Banner status="info" title={'Ajoutée sur ce poste' + (cl.ajoute ? ' le ' + new Date(cl.ajoute).toLocaleDateString('fr-FR') : '')}
+          description="Calculée dans ce navigateur à partir de ses FEC, avec les règles de la chaîne. Elle est recalculée à chaque nouvelle édition de la veille."
+          endContent={<Button label="Retirer" variant="secondary" size="sm" onClick={() => ajout.retirer(code)} />} />
+      )}
       <Message D={D} code={code} />
       <Grid columns={3} gap={3}>
         <Chiffre roule lib="Chiffre d’affaires" val={keur(cl.ca)} sous={ev(cl.ev) + ' sur un an'} />

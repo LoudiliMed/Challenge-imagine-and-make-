@@ -31,6 +31,14 @@ jobs:
       - name: Photo d'accueil (Wikimedia Commons, Dietmar Rabich, CC BY-SA 4.0)
         continue-on-error: true   # sans elle, la page charge la photo depuis Wikimedia
         run: mkdir -p app/public/photos && curl -sSfL -A "Promethee/1.0" -o app/public/photos/cabinet.jpg "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/M%C3%BCnster%2C_LVM%2C_B%C3%BCrogeb%C3%A4ude_--_2013_--_5149-51.jpg/1920px-M%C3%BCnster%2C_LVM%2C_B%C3%BCrogeb%C3%A4ude_--_2013_--_5149-51.jpg"
+      - name: Importer l'entreprise Pennylane (si le secret PENNYLANE_API_KEY existe)
+        run: node scripts/pennylane.js
+        env:
+          PENNYLANE_API_KEY: ${{ secrets.PENNYLANE_API_KEY }}
+          PENNYLANE_CODE: ${{ vars.PENNYLANE_CODE }}
+          PENNYLANE_NAF: ${{ vars.PENNYLANE_NAF }}
+          PENNYLANE_EXERCICES: ${{ vars.PENNYLANE_EXERCICES }}
+          PENNYLANE_COMPANY_ID: ${{ vars.PENNYLANE_COMPANY_ID }}
       - name: Générer la note
         run: mkdir -p out && npm run build
         env:

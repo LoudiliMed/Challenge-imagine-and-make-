@@ -68,7 +68,7 @@ export function Fenetre({ cle, label, origine, onFermer, children }) {
   useEffect(() => () => { document.documentElement.style.overflow = ''; }, []);
 
   return (
-    <dialog ref={d} aria-label={label} onCancel={(e) => { e.preventDefault(); fermer(); }} {...stylex.props(s.dialog)}>
+    <dialog ref={d} aria-label={label} onCancel={(e) => { if (e.target !== e.currentTarget) return; /* « cancel » d'un champ fichier : il remonte jusqu'ici */ e.preventDefault(); fermer(); }} {...stylex.props(s.dialog)}>
       {ouvert && (
         <>
           <div ref={fond} onClick={fermer} {...stylex.props(s.fond)} />

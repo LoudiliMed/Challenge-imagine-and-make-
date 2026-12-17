@@ -8,3 +8,4 @@ data/fec/
 FEC*/
 .DS_Store
 _to_delete/
+app/src/moteur/

@@ -21,6 +21,7 @@ import { Matrices } from './vues/Matrices.jsx';
 import { Fiche } from './panneaux/Fiche.jsx';
 import { Actualite, Mission } from './panneaux/Actualite.jsx';
 import { Methode } from './panneaux/Methode.jsx';
+import { Ajout } from './panneaux/Ajout.jsx';
 
 const s = stylex.create({
   barre: { borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: marque.trait, position: 'sticky', top: 0, zIndex: 5, backgroundColor: 'var(--color-background-page)' },
@@ -43,7 +44,7 @@ const s = stylex.create({
 const VT = typeof document !== 'undefined' && 'startViewTransition' in document;
 
 export default function App() {
-  const { d: D, erreur } = useDonnees();
+  const { d: D, erreur, ajouts, setAjouts } = useDonnees();
   const [vue, setVue] = useState({ nom: 'accueil' });
   const [panneau, setPanneau] = useState(null);
   const [origine, setOrigine] = useState(null);
@@ -86,7 +87,12 @@ export default function App() {
   };
   const ouvrir = { client: (code) => ouvrirPanneau({ type: 'client', id: code }), item: (id) => ouvrirPanneau({ type: 'item', id }), methode: () => ouvrirPanneau({ type: 'methode' }), mission: (m, naf, x) => x && ouvrirPanneau({ type: 'mission', m, naf, x }) };
   const courant = (nom) => (vue.nom === nom ? 'secondary' : 'ghost');
-  const ctx = { D, aller, ouvrir, suivi, setSuivi };
+  const ajout = {
+    ouvrir: () => ouvrirPanneau({ type: 'ajout' }),
+    ajouter: (e) => { setAjouts([...ajouts.filter((x) => x.code !== e.code), e]); setPanneau({ type: 'client', id: e.code }); },
+    retirer: (code) => { setAjouts(ajouts.filter((x) => x.code !== code)); setPanneau(null); },
+  };
+  const ctx = { D, aller, ouvrir, suivi, setSuivi, ajout };
 
   return (
     <VStack>
@@ -118,11 +124,12 @@ export default function App() {
       </main>
 
       <Fenetre cle={panneau && panneau.type + (panneau.id || panneau.m || '')} origine={origine} onFermer={() => setPanneau(null)}
-        label={!panneau ? 'Détail' : panneau.type === 'client' ? 'Fiche du client ' + panneau.id : panneau.type === 'item' ? 'Actualité' : panneau.type === 'methode' ? 'Méthode' : 'Mission'}>
+        label={!panneau ? 'Détail' : panneau.type === 'client' ? 'Fiche du client ' + panneau.id : panneau.type === 'item' ? 'Actualité' : panneau.type === 'methode' ? 'Méthode' : panneau.type === 'ajout' ? 'Ajouter une entreprise' : 'Mission'}>
         {panneau?.type === 'client' && <Fiche {...ctx} code={panneau.id} />}
         {panneau?.type === 'item' && <Actualite {...ctx} id={panneau.id} />}
         {panneau?.type === 'methode' && <Methode {...ctx} />}
         {panneau?.type === 'mission' && <Mission {...ctx} m={panneau.m} naf={panneau.naf} x={panneau.x} />}
+        {panneau?.type === 'ajout' && <Ajout {...ctx} />}
       </Fenetre>
     </VStack>
   );

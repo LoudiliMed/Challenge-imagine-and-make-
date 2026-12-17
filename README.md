@@ -33,6 +33,11 @@ Photo : Dietmar Rabich / Wikimedia Commons / « Münster, LVM, Bürogebäude -- 
 2. **Cliquer sur une actualité** pour voir le détail et la source.
 3. **Cliquer sur « Par entreprise »**, puis sur un client : ses chiffres comparés au secteur et les missions à lui proposer.
 4. **Dans la fiche**, cliquer « Préparer l'e-mail », puis noter le suivi (appelé, proposition envoyée, signée).
+5. **Ajouter une entreprise** (« Par entreprise » › « Ajouter une entreprise ») : code dossier, activité, puis ses FEC, un fichier par exercice. Le calcul se fait dans le navigateur, avec les mêmes règles que la chaîne ; rien n'est envoyé, et l'entreprise reste sur ce poste. Pour l'ajouter pour tout le cabinet, placer ses FEC dans le dossier des FEC et relancer `node run.js --fec <dossier>`.
+
+## Pennylane
+
+Une entreprise suivie dans Pennylane est importée à chaque génération : `scripts/pennylane.js` demande ses FEC à l'API Pennylane, les lit en mémoire et n'en garde que les totaux. Dans GitHub › Settings › Secrets and variables › Actions : le secret `PENNYLANE_API_KEY`, et en variables (facultatives) `PENNYLANE_CODE`, `PENNYLANE_NAF`, `PENNYLANE_EXERCICES`. Ne jamais écrire le jeton dans le dépôt.
 
 ## Prévision et simulation
 

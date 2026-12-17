@@ -82,6 +82,13 @@ const arg = (nom) => { const i = process.argv.indexOf(nom); return i > 0 ? proce
   // 4. Livrables
   fs.writeFileSync(path.join(R, 'out/profils_clients.json'), JSON.stringify(profils, null, 1));
   const { fSynthese } = generer({ racine: R, semaine, items, profils, m, routage, poles, opps, journalCollecte: journal, dateRef });
+  // Ce dont le navigateur a besoin pour calculer une entreprise ajoutée sur le site à partir de son FEC
+  // (secteurs, repères, et pour chaque actualité les seuls champs utilisés par le score)
+  const fData = path.join(R, 'out/data.json');
+  const donnees = JSON.parse(fs.readFileSync(fData, 'utf8'));
+  donnees.moteur = { semaine, secteurs, benchmarks,
+    items: items.map((i) => ({ id: i.id, dateApplication: i.dateApplication || null, statut: i.statut, ccn: i.ccn || null, secteurs: i.secteurs || [], declencheurs: i.declencheurs || [], importance: i.importance || 1 })) };
+  fs.writeFileSync(fData, JSON.stringify(donnees));
   fs.copyFileSync(fSynthese, path.join(R, 'out/synthese.html')); // version simple, sans application ; out/index.html vient de app/ (npm run build)
   if (!fs.existsSync(path.join(R, 'out/app'))) fs.copyFileSync(fSynthese, path.join(R, 'out/index.html'));
   console.log(`Synthèse : ${path.relative(R, fSynthese)} (copie : out/synthese.html)`);

@@ -1,13 +1,17 @@
 // Lecture de data.json (écrit par `node run.js`) et fonctions de calcul partagées par les vues.
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { fusionner, CLE_AJOUTS } from './ajout.js';
 
 export function useDonnees() {
-  const [d, setD] = useState(null);
+  const [brut, setBrut] = useState(null);
   const [erreur, setErreur] = useState(null);
+  // Entreprises ajoutées sur ce poste à partir de leurs FEC (agrégats seulement), recalculées à chaque édition
+  const [ajouts, setAjouts] = useMemoire(CLE_AJOUTS, []);
   useEffect(() => {
-    fetch('./data.json').then((r) => r.json()).then((x) => setD(preparer(x))).catch((e) => setErreur(e.message));
+    fetch('./data.json').then((r) => r.json()).then(setBrut).catch((e) => setErreur(e.message));
   }, []);
-  return { d, erreur };
+  const d = useMemo(() => (brut ? preparer(fusionner(brut, ajouts)) : null), [brut, ajouts]);
+  return { d, erreur, ajouts, setAjouts };
 }
 
 function preparer(D) {

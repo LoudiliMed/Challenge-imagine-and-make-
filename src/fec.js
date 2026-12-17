@@ -23,12 +23,18 @@ const num = (s) => {
 };
 
 function lireFEC(fichier) {
-  const txt = decode(fs.readFileSync(fichier));
+  return lireTexteFEC(decode(fs.readFileSync(fichier)));
+}
+
+// Lecture d'un FEC déjà décodé en texte (utilisée aussi par le navigateur : ajout d'une entreprise sur le site)
+function lireTexteFEC(txt) {
   const lignes = txt.split(/\r?\n/).filter((l) => l.trim());
+  if (lignes.length < 2) throw new Error('fichier vide ou sans écriture');
   const entete = lignes[0].replace(/^﻿/, '');
   const sep = entete.includes('\t') ? '\t' : '|';
   const cols = entete.split(sep).map((c) => c.trim());
   const i = (nom) => cols.findIndex((c) => c.toLowerCase() === nom.toLowerCase());
+  if (i('CompteNum') < 0 || (i('Debit') < 0 && i('Montant') < 0)) throw new Error('colonnes CompteNum et Debit/Credit introuvables : ce n\'est pas un FEC');
   const idx = {
     journal: i('JournalCode'), date: i('EcritureDate'), compte: i('CompteNum'), lib: i('EcritureLib'),
     aux: i('CompAuxNum'), auxLib: i('CompAuxLib'), debit: i('Debit'), credit: i('Credit'),
@@ -115,6 +121,16 @@ function indicateurs(lignes) {
   };
 }
 
+// Exercices d'un client dans l'ordre chronologique, sans doublon (même fichier exporté deux fois sous deux noms)
+function trierExercices(exercices) {
+  const tries = [...exercices].sort((a, b) => (a.fin || '').localeCompare(b.fin || ''));
+  const vus = new Set();
+  return tries.filter((e) => {
+    const cle = `${e.debut}-${e.fin}-${e.ca}-${e.resultat}`;
+    if (vus.has(cle)) return false; vus.add(cle); return true;
+  });
+}
+
 function main() {
   const racine = process.argv[2];
   const sortie = process.argv[3];
@@ -128,17 +144,11 @@ function main() {
       try { exercices.push({ fichier: f, ...indicateurs(lireFEC(path.join(p, f))) }); }
       catch (e) { exercices.push({ fichier: f, erreur: e.message }); }
     }
-    exercices.sort((a, b) => (a.fin || '').localeCompare(b.fin || ''));
-    // Doublons (même fichier exporté deux fois sous deux noms) : on garde le premier
-    const vus = new Set();
-    res[dossier] = exercices.filter((e) => {
-      const cle = `${e.debut}-${e.fin}-${e.ca}-${e.resultat}`;
-      if (vus.has(cle)) return false; vus.add(cle); return true;
-    });
+    res[dossier] = trierExercices(exercices);
   }
   const json = JSON.stringify(res, null, 1);
   if (sortie) fs.writeFileSync(sortie, json); else process.stdout.write(json);
 }
 
 if (require.main === module) main();
-module.exports = { lireFEC, indicateurs };
+module.exports = { lireFEC, lireTexteFEC, indicateurs, trierExercices, decode };

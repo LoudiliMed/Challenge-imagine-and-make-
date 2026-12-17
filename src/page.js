@@ -43,6 +43,21 @@ function themeDe(it) {
   return (pole && THEME_POLE[pole[0]]) || 'marche';
 }
 
+// Une entreprise telle que l'application la lit (agrégats uniquement). Partagé avec l'ajout d'entreprise dans le navigateur.
+function entreeClient(c) {
+  return { act: c.libelleNaf, naf: c.naf, ca: c.ca, ev: c.croissance, ebe: c.ebe, te: c.tauxEbe, ms: c.tauxMasse, mat: c.tauxMatiere,
+    tr: c.partTitresRestaurant, loy: c.partLoyer, etp: c.etp, b2b: c.nbClientsB2B, liv: c.commissionsLivraison, anc: c.anciennete, ex: c.exercice, ccn: c.ccn,
+    pv: c.prevision || null, sim: { ca: c.ca, ach: Math.round((c.tauxMatiere || 0) * c.ca), mas: Math.round((c.tauxMasse || 0) * c.ca), ebe: c.ebe },
+    bm: c.bench ? { src: c.bench.source, ech: c.bench.echantillon, url: c.bench.url, l: c.bench.lignes.map((l) => [l.lib, l.client, l.secteur, l.verdict]) } : null };
+}
+
+// Une entreprise à signaux, telle que l'application la lit
+function entreeOpp(c) {
+  return {
+    code: c.code, prio: c.priorite, cat: c.categorie,
+    pistes: c.opportunites.map((o) => ({ m: MISSION_COURTE[o.regle] || o.mission, pole: o.pole, nature: o.nature, signal: o.signal, amorce: o.amorce, item: o.item, p: o.pertinence, g: o.gain || 0 })),
+  };
+}
 function page(ctx) {
   const { semaine, items, profils, m, poles, opps, dateRef, methodeHtml } = ctx;
   const clients = profils.filter((p) => p.exploitable);
@@ -59,14 +74,8 @@ function page(ctx) {
       angles: it.angles, source: it.source, th: themeDe(it),
       clients: clients.map((c) => ({ code: c.code, s: m[it.id][c.code].score, mo: m[it.id][c.code].motif || null })).filter((x) => x.s >= 40).sort((a, b) => b.s - a.s),
     })),
-    clients: Object.fromEntries(clients.map((c) => [c.code, { act: c.libelleNaf, naf: c.naf, ca: c.ca, ev: c.croissance, ebe: c.ebe, te: c.tauxEbe, ms: c.tauxMasse, mat: c.tauxMatiere,
-      tr: c.partTitresRestaurant, loy: c.partLoyer, etp: c.etp, b2b: c.nbClientsB2B, liv: c.commissionsLivraison, anc: c.anciennete, ex: c.exercice, ccn: c.ccn,
-      pv: c.prevision || null, sim: { ca: c.ca, ach: Math.round((c.tauxMatiere || 0) * c.ca), mas: Math.round((c.tauxMasse || 0) * c.ca), ebe: c.ebe },
-      bm: c.bench ? { src: c.bench.source, ech: c.bench.echantillon, url: c.bench.url, l: c.bench.lignes.map((l) => [l.lib, l.client, l.secteur, l.verdict]) } : null }])),
-    opps: opps.map((c) => ({
-      code: c.code, prio: c.priorite, cat: c.categorie,
-      pistes: c.opportunites.map((o) => ({ m: MISSION_COURTE[o.regle] || o.mission, pole: o.pole, nature: o.nature, signal: o.signal, amorce: o.amorce, item: o.item, p: o.pertinence, g: o.gain || 0 })),
-    })),
+    clients: Object.fromEntries(clients.map((c) => [c.code, entreeClient(c)])),
+    opps: opps.map(entreeOpp),
   };
   // Données de la note pour l'application React (app/) : même contenu que la page, sans HTML
   if (ctx.onData) ctx.onData({ semaine, semaineLib: dateFr(semaine), nbClients: clients.length, methodeHtml, ...data });
@@ -477,4 +486,4 @@ $('voile').addEventListener('click',fermer);document.addEventListener('keydown',
 </body></html>`).replace('/*HAIRLINE*/', () => hairline);
 }
 
-module.exports = { page };
+module.exports = { page, entreeClient, entreeOpp };

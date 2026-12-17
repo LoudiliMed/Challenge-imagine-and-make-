@@ -67,7 +67,7 @@ function Entete({ sur, titre, texte, action, vu = true }) {
   );
 }
 
-export function Accueil({ D, aller, ouvrir, suivi }) {
+export function Accueil({ D, aller, ouvrir, suivi, ajout }) {
   const [q, setQ] = useState('');
   const clients = useRef(null);
   const panneau = useRef(null);
@@ -120,6 +120,7 @@ export function Accueil({ D, aller, ouvrir, suivi }) {
                 <HStack gap={2} wrap="wrap">
                   <Button label="Ouvrir la matrice" variant="primary" endContent={<Fleche />} onClick={() => aller('matrices', 'quad')} />
                   <Button label="Tous les clients" variant="secondary" onClick={() => aller('entreprises')} />
+                  <Button label="Ajouter une entreprise" variant="ghost" startIcon="upload" onClick={ajout.ouvrir} />
                 </HStack>
               </VStack>
               {vu ? <Orbe D={D} onClient={ouvrir.client} /> : <div {...stylex.props(s.place)} />}
