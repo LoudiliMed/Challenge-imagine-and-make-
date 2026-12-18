@@ -6,6 +6,8 @@
 // Aucun nom de tiers : le code dossier seulement, comme sur le site.
 // Un identifiant stable par client et par semaine (UID) : en cas de nouvelle édition, le calendrier met à jour le créneau au lieu de le doubler.
 
+const { MISSION_COURTE } = require('./page');
+
 const VTIMEZONE = [
   'BEGIN:VTIMEZONE', 'TZID:Europe/Paris',
   'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
@@ -53,7 +55,7 @@ function agenda({ opps, semaine, url, maintenant = new Date() }) {
       const desc = [`Mission : ${p.mission}`, `Pourquoi maintenant : ${p.signal || ''}`, '', `Amorce : ${p.amorce || ''}`, '', `Fiche du client : ${url}`].join('\n');
       ev.push(['BEGIN:VEVENT', `UID:${o.code}-${semaine}-p${prio}@promethee`, `DTSTAMP:${stamp}`,
         `DTSTART;TZID=Europe/Paris:${date}T${heure(debut)}`, `DTEND;TZID=Europe/Paris:${date}T${heure(debut + 20)}`,
-        `SUMMARY:${esc(`Appeler ${o.code} · ${p.mission.split(' : ')[0].split(',')[0]}`)}`, `DESCRIPTION:${esc(desc)}`, `URL:${url}`,
+        `SUMMARY:${esc(`Appeler ${o.code} · ${MISSION_COURTE[p.regle] || p.mission.split(' : ')[0]}`)}`, `DESCRIPTION:${esc(desc)}`, `URL:${url}`,
         `CATEGORIES:${prio === 1 ? 'Cette semaine' : 'Ce mois-ci'}`, 'TRANSP:OPAQUE',
         'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT10M', `DESCRIPTION:${esc('Appel Prométhée : ' + o.code)}`, 'END:VALARM', 'END:VEVENT']);
     });

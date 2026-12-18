@@ -331,6 +331,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -667,6 +668,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -1007,6 +1009,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -1319,6 +1322,7 @@
     "sansNumero": 3838,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 3838,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -1649,6 +1653,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -1981,6 +1986,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -2305,6 +2311,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -2639,6 +2646,7 @@
     "sansNumero": 19750,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -2971,6 +2979,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -3307,6 +3316,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -3643,6 +3653,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -3953,6 +3964,7 @@
     "sansNumero": 8238,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 8238,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -4287,6 +4299,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -4344,9 +4357,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 0,
     "montantsAnormaux": 0,
-    "verdict": "conforme"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -4676,6 +4690,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -5012,6 +5027,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -5322,6 +5338,7 @@
     "sansNumero": 1169,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 1169,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -5516,6 +5533,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -5852,6 +5870,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -6188,6 +6207,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -6524,6 +6544,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -6862,6 +6883,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -7194,6 +7216,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -7526,6 +7549,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -7862,6 +7886,7 @@
     "sansNumero": 9066,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 9066,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -8178,6 +8203,7 @@
     "sansNumero": 8332,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 8332,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -8512,6 +8538,7 @@
     "sansNumero": 10494,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -8848,6 +8875,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -9180,6 +9208,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -9516,6 +9545,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -9826,6 +9856,7 @@
     "sansNumero": 5092,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 5092,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -10164,6 +10195,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -10500,6 +10532,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -10836,6 +10869,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -11172,6 +11206,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -11482,6 +11517,7 @@
     "sansNumero": 5341,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 5341,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -11820,6 +11856,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -12156,6 +12193,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -12492,6 +12530,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -12802,6 +12841,7 @@
     "sansNumero": 8290,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 8290,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -13136,6 +13176,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -13472,6 +13513,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -13808,6 +13850,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -14144,6 +14187,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -14480,6 +14524,7 @@
     "sansNumero": 3191,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 3191,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -14818,6 +14863,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -15154,6 +15200,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -15490,6 +15537,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -15828,6 +15876,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -16164,6 +16213,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -16500,6 +16550,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -16840,6 +16891,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -17176,6 +17228,7 @@
     "sansNumero": 3532,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 3532,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -17514,6 +17567,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -17850,6 +17904,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -18190,6 +18245,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -18526,6 +18582,7 @@
     "sansNumero": 7038,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 7038,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -18864,6 +18921,7 @@
     "sansNumero": 8971,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -19200,6 +19258,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -19536,6 +19595,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -19876,6 +19936,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -20212,6 +20273,7 @@
     "sansNumero": 8935,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 8935,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -20550,6 +20612,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -20886,6 +20949,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -21222,6 +21286,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -21532,6 +21597,7 @@
     "sansNumero": 4120,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 4120,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -21870,6 +21936,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 9310,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -22206,6 +22273,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 9593,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -22538,6 +22606,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 8633,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -22874,6 +22943,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 8389,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -23128,6 +23198,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -23460,6 +23531,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -23796,6 +23868,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -24132,6 +24205,7 @@
     "sansNumero": 7106,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 7106,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -24470,6 +24544,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -24780,6 +24855,7 @@
     "sansNumero": 2331,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 2331,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -25118,6 +25194,7 @@
     "sansNumero": 8409,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 8409,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -25418,6 +25495,7 @@
     "sansNumero": 5166,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -25754,6 +25832,7 @@
     "sansNumero": 7708,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -26090,6 +26169,7 @@
     "sansNumero": 7995,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 7995,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -26154,9 +26234,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 177,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -26251,6 +26332,7 @@
      "201709",
      "201711"
     ],
+    "dateUnique": false,
     "nonValidees": 141,
     "montantsAnormaux": 0,
     "verdict": "à vérifier"
@@ -26313,9 +26395,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 133,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -26649,6 +26732,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 4865,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -26985,6 +27069,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 6534,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -27321,6 +27406,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 7737,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -27653,6 +27739,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 8122,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -27989,6 +28076,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -28277,6 +28365,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 7444,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -28615,6 +28704,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 7247,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -28951,6 +29041,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 9089,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -29287,6 +29378,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 13299,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -29623,6 +29715,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 28278,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -29959,6 +30052,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 19792,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -30247,6 +30341,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 16613,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -30311,9 +30406,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 160,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -30373,9 +30469,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 163,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -30435,9 +30532,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 147,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -30497,9 +30595,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 159,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -30559,9 +30658,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 152,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -30621,9 +30721,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 165,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -30683,9 +30784,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 160,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -30745,9 +30847,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 159,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -30807,9 +30910,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 174,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -30869,9 +30973,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 165,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   }
  ],
@@ -31191,6 +31296,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 1715,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -31519,6 +31625,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 3869,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -31855,6 +31962,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 4696,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -32187,6 +32295,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 5027,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -32523,6 +32632,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 5919,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -32587,9 +32697,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 98,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -32649,9 +32760,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 90,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -32711,9 +32823,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 82,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -32773,9 +32886,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 72,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -32835,9 +32949,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 79,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -32897,9 +33012,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 73,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -32959,9 +33075,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 67,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -33021,9 +33138,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 60,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -33083,9 +33201,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 57,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   },
   {
@@ -33145,9 +33264,10 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": true,
     "nonValidees": 49,
     "montantsAnormaux": 0,
-    "verdict": "export incomplet"
+    "verdict": "à vérifier"
    }
   }
  ],
@@ -33611,6 +33731,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 10291,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -33947,6 +34068,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 12119,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -34283,6 +34405,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 15221,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -34537,6 +34660,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 9219,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -34875,6 +34999,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 9563,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -35211,6 +35336,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 6552,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -35547,6 +35673,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 9378,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -35883,6 +36010,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 14559,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -36219,6 +36347,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 17388,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -36555,6 +36684,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 20902,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -36871,6 +37001,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 19674,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -37207,6 +37338,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 37088,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -37543,6 +37675,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 44191,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -37879,6 +38012,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 47683,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -38173,6 +38307,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 49737,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -38413,6 +38548,7 @@
     "moisVides": [
      "202212"
     ],
+    "dateUnique": false,
     "nonValidees": 156,
     "montantsAnormaux": 0,
     "verdict": "à vérifier"
@@ -38737,6 +38873,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 15283,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -39073,6 +39210,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 26057,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"
@@ -39411,6 +39549,7 @@
     "sansNumero": 0,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 0,
     "montantsAnormaux": 0,
     "verdict": "conforme"
@@ -39721,6 +39860,7 @@
     "sansNumero": 7369,
     "datesInvalides": 0,
     "moisVides": [],
+    "dateUnique": false,
     "nonValidees": 7369,
     "montantsAnormaux": 0,
     "verdict": "export incomplet"

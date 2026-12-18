@@ -151,7 +151,7 @@ function controler(txt) {
   const ij = i('JournalCode'), inum = i('EcritureNum'), idt = i('EcritureDate'), ival = i('ValidDate'), id = i('Debit'), ic = i('Credit'), im = i('Montant'), is = i('Sens');
   const cents = (v) => Math.round(num(v) * 100);
   let D = 0, C = 0, datesInvalides = 0, nonValidees = 0, montantsAnormaux = 0, sansNumero = 0;
-  const ecr = new Map(), mois = new Set();
+  const ecr = new Map(), mois = new Set(), dates = new Set();
   for (let k = 1; k < lignes.length; k++) {
     const c = lignes[k].split(sep);
     let d, cr;
@@ -164,20 +164,22 @@ function controler(txt) {
     // Équilibre par écriture : contrôlable seulement si l'écriture a un numéro
     if (no) { const cle = j + '|' + no; ecr.set(cle, (ecr.get(cle) || 0) + d - cr); } else sansNumero++;
     if (!dateOk(dt)) datesInvalides++;
-    else if (!/^(AN|RAN|ANO|OUV)/i.test(j)) mois.add(dt.slice(0, 6));
+    else if (!/^(AN|RAN|ANO|OUV)/i.test(j)) { mois.add(dt.slice(0, 6)); dates.add(dt); }
     if (ival >= 0 && !(c[ival] || '').trim()) nonValidees++;
   }
   const desequilibrees = [...ecr.values()].filter((v) => v !== 0).length;
   const liste = [...mois].sort(), moisVides = [];
   for (let m = liste[0]; liste.length && m < liste[liste.length - 1]; m = moisSuivant(m)) if (!mois.has(m)) moisVides.push(m);
   const ecart = (D - C) / 100;
+  // Toutes les écritures à une seule date (souvent la clôture) : pas de suivi mois par mois possible
+  const dateUnique = dates.size === 1 && lignes.length > 11;
   const bloquant = manquantes.some((n) => ['JournalCode', 'EcritureNum', 'EcritureDate', 'CompteNum', 'Debit', 'Credit'].includes(n)) || Math.abs(ecart) >= 1 || desequilibrees > 0;
   // « à vérifier » : ce qui peut fausser nos indicateurs ; « export incomplet » : fichier exploitable, mais numéro ou date
   // de validation absents, ce que la norme exige (amende de 5 000 € en cas de contrôle, article 1729 D du CGI)
-  const aVerifier = manquantes.some((n) => !['EcritureNum', 'ValidDate'].includes(n)) || datesInvalides || moisVides.length || montantsAnormaux;
+  const aVerifier = manquantes.some((n) => !['EcritureNum', 'ValidDate'].includes(n)) || datesInvalides || moisVides.length || montantsAnormaux || dateUnique;
   const incomplet = manquantes.length || nonValidees || sansNumero;
   return { lignes: lignes.length - 1, ecritures: ecr.size, colonnesManquantes: manquantes, ecart: +ecart.toFixed(2), desequilibrees, sansNumero,
-    datesInvalides, moisVides, nonValidees, montantsAnormaux, verdict: bloquant ? 'non conforme' : aVerifier ? 'à vérifier' : incomplet ? 'export incomplet' : 'conforme' };
+    datesInvalides, moisVides, dateUnique, nonValidees, montantsAnormaux, verdict: bloquant ? 'non conforme' : aVerifier ? 'à vérifier' : incomplet ? 'export incomplet' : 'conforme' };
 }
 
 // Qualité des données d'un client : le pire verdict de ses exercices, et le détail par exercice

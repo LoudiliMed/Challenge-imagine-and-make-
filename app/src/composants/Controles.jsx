@@ -128,6 +128,7 @@ export function constats(e) {
   if (e.sn) c.push(`${e.sn.toLocaleString('fr-FR')} ligne(s) sans numéro d’écriture`);
   if (e.nv) c.push(`${e.nv.toLocaleString('fr-FR')} ligne(s) non validée(s)`);
   if (e.mv && e.mv.length) c.push(e.mv.length > 2 ? `${e.mv.length} mois sans écriture, de ${moisLib(e.mv[0])} à ${moisLib(e.mv[e.mv.length - 1])}` : `mois sans écriture : ${e.mv.map(moisLib).join(', ')}`);
+  if (e.du) c.push('toutes les écritures à la même date : pas de suivi mois par mois');
   if (e.di) c.push(`${e.di} date(s) illisible(s)`);
   if (e.ma) c.push(`${e.ma} ligne(s) avec un montant négatif ou au débit et au crédit`);
   return c;
@@ -166,7 +167,7 @@ export function QualiteDonnees({ D, ouvrir }) {
       <Grid columns={{ minWidth: 180, repeat: 'fit' }} gap={3}>
         <Chiffre lib="Conformes" val={nb('conforme')} />
         <Chiffre lib="Export incomplet" val={nb('export incomplet')} sous="numéro ou date de validation absents : amende possible de 5 000 € en contrôle" />
-        <Chiffre lib="À vérifier" val={nb('à vérifier')} sous="mois sans écriture ou date illisible" />
+        <Chiffre lib="À vérifier" val={nb('à vérifier')} sous="mois sans écriture, date unique ou illisible" />
         <Chiffre lib="Non conformes" val={nb('non conforme')} sous="débit ≠ crédit ou colonne essentielle absente" />
       </Grid>
       {revoir.length > 0 && (

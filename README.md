@@ -2,54 +2,60 @@
 
 # Prométhée
 
-*Voir avant, agir à temps.* Veille sectorielle pour un cabinet d'expertise comptable.
+*Voir avant, agir à temps.* Prométhée indique chaque matin au cabinet STC Audit et Conseil quels clients restaurants appeler, pourquoi, et quelle mission leur proposer.
 
-Chaque semaine : les actualités qui touchent les clients restaurants du cabinet, et les clients à appeler.
+**Site :** https://loudilimed.github.io/Challenge-imagine-and-make-/
 
 ![Aperçu](docs/apercu.png)
 
-## Lancer
+## Démarrer
+
+Il faut Node.js 18 ou plus (`node -v`).
 
 ```bash
-npm run build      # données + interface (React, StyleX, Astryx) dans out/
+npm run build      # collecte, calcul et site dans out/
 npx serve out      # puis ouvrir http://localhost:3000
 ```
 
-Version simple, sans installation : `node run.js`, puis ouvrir `out/synthese.html`.
+Avec les FEC du cabinet : `node run.js --fec "<dossier des FEC>"`. Un sous-dossier par client (code à six chiffres), un fichier par exercice.
 
-Photo d'accueil hors ligne (facultatif) :
+## Utiliser le site
 
-```bash
-curl -L -o app/public/photos/cabinet.jpg "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/M%C3%BCnster%2C_LVM%2C_B%C3%BCrogeb%C3%A4ude_--_2013_--_5149-51.jpg/1920px-M%C3%BCnster%2C_LVM%2C_B%C3%BCrogeb%C3%A4ude_--_2013_--_5149-51.jpg"
-```
+1. **Accueil** : les clients à appeler cette semaine et les chiffres de l'édition.
+2. **Par entreprise**, puis un client : ses chiffres face au secteur, sa trésorerie à 3 mois et les missions à lui proposer.
+3. **Dans la fiche** : « Préparer l'e-mail », puis noter le suivi (appelé, proposé, signé).
+4. **Ajouter une entreprise** : déposer ses FEC. Le calcul se fait dans le navigateur ; rien n'est envoyé.
+5. **Méthode** : fiabilité des prévisions, qualité des FEC, abonnement à l'agenda des appels.
 
-Photo : Dietmar Rabich / Wikimedia Commons / « Münster, LVM, Bürogebäude -- 2013 -- 5149-51 » / CC BY-SA 4.0.
+## Ce que fait la chaîne
 
-> Il faut Node.js. Vérifier avec `node -v`. Sinon : `brew install node`. Détails de l'interface : [app/README.md](app/README.md).
+| Étape | Fichier |
+| --- | --- |
+| Collecte de 16 sources | `src/collecte.js`, `src/datagouv.js` |
+| Lecture et contrôle des FEC | `src/fec.js` |
+| Score client × actualité, routage vers les 5 pôles | `src/scoring.js` |
+| 17 règles de mission, phrase d'accroche | `src/opportunites.js` |
+| Prévision de trésorerie et test rétrospectif | `src/prevision.js` |
+| Agenda des appels (`out/appels.ics`) | `src/agenda.js` |
+| Import Pennylane | `scripts/pennylane.js` |
 
-## Utiliser la page
+Le site (`app/`) exécute les mêmes modules de calcul que la chaîne. Détails de la prévision : [docs/prediction.md](docs/prediction.md).
 
-1. **Cliquer sur un secteur** pour voir les actualités qui le touchent.
-2. **Cliquer sur une actualité** pour voir le détail et la source.
-3. **Cliquer sur « Par entreprise »**, puis sur un client : ses chiffres comparés au secteur et les missions à lui proposer.
-4. **Dans la fiche**, cliquer « Préparer l'e-mail », puis noter le suivi (appelé, proposition envoyée, signée).
-5. **Ajouter une entreprise** (« Par entreprise » › « Ajouter une entreprise ») : code dossier, activité, puis ses FEC, un fichier par exercice. Le calcul se fait dans le navigateur, avec les mêmes règles que la chaîne ; rien n'est envoyé, et l'entreprise reste sur ce poste. Pour l'ajouter pour tout le cabinet, placer ses FEC dans le dossier des FEC et relancer `node run.js --fec <dossier>`.
+## Résultats mesurés
 
-## Pennylane
-
-Une entreprise suivie dans Pennylane est importée à chaque génération : `scripts/pennylane.js` demande ses FEC à l'API Pennylane, les lit en mémoire et n'en garde que les totaux. Dans GitHub › Settings › Secrets and variables › Actions : le secret `PENNYLANE_API_KEY`, et en variables (facultatives) `PENNYLANE_CODE`, `PENNYLANE_NAF`, `PENNYLANE_EXERCICES`. Ne jamais écrire le jeton dans le dépôt.
-
-## Prévision et simulation
-
-Dans chaque fiche client : la trésorerie prévue à 3 mois et un simulateur « Et si… ? ». Détails : [docs/prediction.md](docs/prediction.md).
-
-## Contrôles
-
-- **Fiabilité mesurée** (page Méthode) : chaque prévision est rejouée sur le passé, avec les seules données connues à la date. 993 tests sur 27 clients : erreur moyenne à 3 mois de 22,5 k€, contre 31,5 k€ pour la méthode d'origine et 22,6 k€ pour « solde inchangé ». La fourchette à 80 % contient la réalité 79 % du temps.
-- **Qualité des FEC** (fiche et page Méthode) : colonnes de la norme A47 A-1, débit égal au crédit au total et par écriture, dates, mois sans écriture. Code : `controler()` dans `src/fec.js`.
-- **Calendrier des appels** : `out/appels.ics`, publié avec le site. S'abonner une fois depuis la page Méthode (Outlook, Apple ou Google Agenda).
+- **Prévision** : rejouée 993 fois sur le passé (27 clients). Erreur moyenne à 3 mois de 22,5 k€, contre 31,5 k€ pour la méthode d'origine. La fourchette à 80 % contient le solde réel 79 % du temps.
+- **FEC** : 140 fichiers et 1,1 million de lignes contrôlés selon la norme A47 A-1. Débit égal au crédit pour les 30 clients.
 
 ## En automatique
 
-Chaque jour à 6 h, GitHub collecte les actualités et met la note à jour. Si une information est urgente, il ouvre une alerte (onglet **Issues**) et vous prévient par e-mail.
-Activer une fois : sur GitHub, **Settings → Pages → Source : GitHub Actions**.
+GitHub Actions relance la chaîne chaque jour à 6 h (heure de Paris) et republie le site. Une alerte part par e-mail quand une mesure urgente touche un client.
+
+Réglages, une seule fois, dans GitHub :
+- **Settings › Pages › Source** : GitHub Actions.
+- **Settings › Secrets and variables › Actions** : `PENNYLANE_API_KEY` pour l'import Pennylane, `ANTHROPIC_API_KEY` (facultatif) pour le classement par Claude.
+
+## Données
+
+Le dépôt ne contient aucun FEC brut ni aucune clé : seulement des totaux par client, désignés par leur code dossier. Pour une diffusion hors du cabinet : `node run.js --pseudonymiser`.
+
+Photo d'accueil : Dietmar Rabich, Wikimedia Commons, « Münster, LVM, Bürogebäude, 2013 », CC BY-SA 4.0.
