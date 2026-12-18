@@ -10,6 +10,9 @@ import { Button } from '@astryxdesign/core/Button';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Card } from '../composants/Carte.jsx';
 import { points, ZONES, keur, restau, court, RISQUE, missions } from '../donnees.js';
+
+// Libellés courts du tableau de trésorerie (le badge tient dans la colonne)
+const RISQUE_COURT = { decouvert: 'Négative', eleve: 'Tension prévue', surveiller: 'À surveiller', faible: 'Sans tension' };
 import { marque } from '../marque.stylex.js';
 import { Tuile } from '../composants/Tuile.jsx';
 import { useNuage, Nuage, CarteClient, sp } from '../composants/Nuage.jsx';
@@ -125,14 +128,14 @@ function Treso({ D, ouvrir }) {
     .sort((a, b) => ORD[a.pv.risque] - ORD[b.pv.risque] || a.pv.minCentral - b.pv.minCentral);
   return (
     <VStack gap={3}>
-      <HStack gap={2} vAlign="center" wrap="wrap"><Badge label="Prévision" variant="teal" /><Text type="supporting">Solde prévu sur 3 mois après le dernier mois comptabilisé. Aide à la décision, à confirmer avec le client.</Text></HStack>
+      <HStack gap={2} vAlign="center" wrap="wrap"><Badge label="Prévision" variant="teal" /><Text type="supporting">Solde prévu sur 3 mois après le dernier mois comptabilisé. « Négative » : le solde comptable est déjà sous zéro, à vérifier sur les relevés. Aide à la décision, à confirmer avec le client.</Text></HStack>
       <Card padding={3}><Table data={rows} idKey="id" hasHover density="compact" columns={[
         { key: 'id', header: 'Client', renderCell: (r) => <Button label={r.id + ' · ' + restau(r.c.act)} variant="ghost" size="sm" onClick={() => ouvrir.client(r.id)} /> },
         { key: 'd', header: 'Dernier mois', renderCell: (r) => r.pv.dernierMoisLib },
         { key: 's', header: 'Solde', align: 'end', renderCell: (r) => keur(r.pv.soldeActuel) },
         { key: 'b', header: 'Plus bas prévu', align: 'end', renderCell: (r) => keur(r.pv.minCentral) },
         { key: 'u', header: 'Seuil', align: 'end', renderCell: (r) => keur(r.pv.seuil) },
-        { key: 'r', header: 'Lecture', renderCell: (r) => <Badge label={RISQUE[r.pv.risque]} variant={RISQUE_BADGE[r.pv.risque]} /> },
+        { key: 'r', header: 'Lecture', renderCell: (r) => <Badge label={RISQUE_COURT[r.pv.risque]} variant={RISQUE_BADGE[r.pv.risque]} /> },
         { key: 'f', header: 'Fiabilité', renderCell: (r) => r.pv.fiabilite },
       ]} /></Card>
     </VStack>

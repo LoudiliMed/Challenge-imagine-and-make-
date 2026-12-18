@@ -13,6 +13,7 @@ import { Link } from '@astryxdesign/core/Link';
 import { Blockquote } from '@astryxdesign/core/Blockquote';
 import { Divider } from '@astryxdesign/core/Divider';
 import { Banner } from '@astryxdesign/core/Banner';
+import { Briques, resumeBriques } from '../composants/Briques.jsx';
 import { keur, eur, pc, ev, dc, nm, pourquoi, ETATS, RISQUE } from '../donnees.js';
 import { Pont } from '../composants/Pont.jsx';
 import { Harvey, niveau, libNiveau } from '../composants/Harvey.jsx';
@@ -37,12 +38,12 @@ function Comparaison({ cl }) {
   return (
     <VStack gap={2}>
       <Heading level={3}>Comparé au secteur</Heading>
-      <Table data={rows} idKey="id" density="compact" columns={[
+      <div style={{ overflowX: 'auto' }}><div style={{ minWidth: 520 }}><Table data={rows} idKey="id" density="compact" columns={[
         { key: 'lib', header: 'Poste (en % du CA)' },
         { key: 'c', header: 'Client', align: 'end', renderCell: (r) => <Text weight="semibold">{pc(r.c)}</Text> },
         { key: 'sct', header: 'Secteur', align: 'end', renderCell: (r) => pc(r.sct) },
         { key: 'v', header: 'Lecture', renderCell: (r) => { const k = VERD[r.v] || ['neutral', '']; return <Badge label={k[1]} variant={k[0]} />; } },
-      ]} />
+      ]} /></div></div>
       <Text type="supporting">Source : {cl.bm.src}, {cl.bm.ech}{cl.bm.url && <>, <Link href={cl.bm.url} isExternalLink>consulter</Link></>}</Text>
     </VStack>
   );
@@ -71,6 +72,13 @@ function PrevisionEtSimulation({ cl }) {
                 Méthode : mêmes mois de l’année précédente, ajustés de l’évolution du CA ({ev(pv.evolCA)}). Erreur moyenne passée à 3 mois : {pv.erreurMoyenne3m != null ? eur(pv.erreurMoyenne3m) + ' (fiabilité ' + pv.fiabilite + ', ' + pv.nbTests + ' tests)' : 'non mesurable'}.
                 Aide à la décision, à valider avec les relevés et les échéances connues.
               </Text>
+              {pv.hebdo && (
+                <VStack gap={2}>
+                  <Heading level={4}>Semaine par semaine</Heading>
+                  <Briques hebdo={pv.hebdo} seuil={pv.seuil} delta={d} />
+                  <Text type="supporting">{resumeBriques(pv.hebdo, pv.seuil, d)} Les tensions à l’intérieur d’un mois, invisibles sur la courbe mensuelle, apparaissent ici.</Text>
+                </VStack>
+              )}
             </>
           ) : <Text color="secondary">Historique insuffisant (moins de 12 mois) pour prévoir la trésorerie.</Text>}
         </VStack>
@@ -135,6 +143,10 @@ export function Fiche({ D, code, ouvrir, suivi, setSuivi, ajout }) {
         <Text type="supporting">{cl.act} · {cl.ccn} · comptes clos en {cl.ex.slice(9, 13)}</Text>
         <Heading level={2}>Client {code}</Heading>
       </VStack>
+      {cl.src === 'pennylane' && (
+        <Banner status="info" title="Importée depuis Pennylane"
+          description={'Ses FEC sont récupérés automatiquement auprès de Pennylane à chaque génération du site (édition du ' + D.semaineLib + '). Seuls les totaux sont gardés.'} />
+      )}
       {cl.local && (
         <Banner status="info" title={'Ajoutée sur ce poste' + (cl.ajoute ? ' le ' + new Date(cl.ajoute).toLocaleDateString('fr-FR') : '')}
           description="Calculée dans ce navigateur à partir de ses FEC, avec les règles de la chaîne. Elle est recalculée à chaque nouvelle édition de la veille."
@@ -144,7 +156,7 @@ export function Fiche({ D, code, ouvrir, suivi, setSuivi, ajout }) {
       <Grid columns={3} gap={3}>
         <Chiffre roule lib="Chiffre d’affaires" val={keur(cl.ca)} sous={ev(cl.ev) + ' sur un an'} />
         <Chiffre roule lib="EBE" val={pc(cl.te)} sous="du CA" />
-        <Chiffre roule lib="Effectif estimé" val={cl.etp + ' ETP'} />
+        <Chiffre roule lib="Effectif estimé" val={(cl.etp ?? 0).toLocaleString('fr-FR') + ' ETP'} />
       </Grid>
       <Comparaison cl={cl} />
       <PrevisionEtSimulation cl={cl} />

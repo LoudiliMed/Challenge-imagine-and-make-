@@ -55,6 +55,34 @@ function prevoirFlux(pts, t, h) {
   return { flux: res, evol };
 }
 
+// Trésorerie semaine par semaine (lundi = clé AAAAMMJJ) : 13 semaines connues, 13 semaines prévues.
+// Même méthode que la prévision mensuelle : flux de la même semaine un an plus tôt (52 semaines)
+// × (1 + évolution du CA), sinon flux moyen des 13 dernières semaines. Sert au graphique en briques.
+const jourPlus = (s, k) => { const d = new Date(Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8) + k)); return d.toISOString().slice(0, 10).replace(/-/g, ''); };
+function hebdo(exercices, evol) {
+  const pts = [];
+  for (const e of exercices.filter((x) => x.hebdo && x.hebdo.length)) {
+    let solde = e.tresorerieOuverture || 0;
+    for (const x of e.hebdo) {
+      solde += x.flux;
+      const i = pts.findIndex((p) => p.s === x.s);
+      if (i >= 0) pts[i] = { s: x.s, flux: pts[i].flux + x.flux, solde }; else pts.push({ s: x.s, flux: x.flux, solde });
+    }
+  }
+  pts.sort((a, b) => a.s.localeCompare(b.s));
+  if (pts.length < 26) return null;
+  const par = Object.fromEntries(pts.map((p) => [p.s, p]));
+  const d13 = pts.slice(-13), moy = d13.reduce((t, p) => t + p.flux, 0) / 13;
+  let solde = pts[pts.length - 1].solde;
+  const prev = [];
+  for (let k = 1; k <= 13; k++) {
+    const s = jourPlus(pts[pts.length - 1].s, 7 * k), an1 = par[jourPlus(s, -364)];
+    solde += an1 ? an1.flux * (1 + evol) : moy;
+    prev.push({ s, solde: Math.round(solde) });
+  }
+  return { histo: d13.map((p) => ({ s: p.s, solde: Math.round(p.solde) })), prev };
+}
+
 function prevoir(exercices) {
   const pts = serie(exercices);
   if (pts.length < 12) return null;
@@ -88,7 +116,8 @@ function prevoir(exercices) {
     histo: pts.slice(-12).map((p) => ({ m: p.m, solde: Math.round(p.solde) })),
     prev, seuil, risque, fiabilite, minCentral: minC, evolCA: +evol.toFixed(3), erreurMoyenne3m: mae3 === null ? null : Math.round(mae3), nbTests: err[3].length,
     chargesMois: Math.round(chargesMois),
+    hebdo: hebdo(exercices, evol),
   };
 }
 
-module.exports = { prevoir, serie, nomMois };
+module.exports = { prevoir, serie, hebdo, nomMois };

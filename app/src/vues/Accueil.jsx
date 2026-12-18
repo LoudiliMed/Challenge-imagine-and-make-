@@ -21,11 +21,10 @@ import { Defile } from '../composants/Defile.jsx';
 import { Mots } from '../composants/Mots.jsx';
 import { cascade } from '../composants/Cascade.jsx';
 import { commun } from '../composants/commun.stylex.js';
-import { dc, court, keur, missions, semaine } from '../donnees.js';
+import { dc, court, keur, missions, semaine, exporterSuivi } from '../donnees.js';
 import { marque } from '../marque.stylex.js';
-import { exporterSuivi } from './Entreprises.jsx';
 import { Hero, PHOTO } from './Hero.jsx';
-import { ETAPES, s as sm } from '../panneaux/Methode.jsx';
+import { ETAPES, FigureEtape } from '../composants/Etapes.jsx';
 
 const TITRE = '"Inter Tight", "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
@@ -191,10 +190,10 @@ export function Accueil({ D, aller, ouvrir, suivi, ajout }) {
             <Entete vu={vu} sur="Méthode" titre="Comment Prométhée travaille" texte="Survolez les figures : elles répondent au pointeur"
               action={<Button label="Lire la méthode complète" variant="ghost" endContent={<Fleche />} onClick={ouvrir.methode} />} />
             <Grid columns={{ minWidth: 240, repeat: 'fit' }} gap={4}>
-              {cascade(vu, ETAPES.map(([Fig, titre, ligne, label]) => (
+              {cascade(vu, ETAPES.map(([nom, titre, ligne, label]) => (
                 <Card key={titre} padding={5}>
                   <VStack gap={2}>
-                    <div data-graphe="" {...stylex.props(sm.figure)}><Fig play intensity={0.6} label={label} /></div>
+                    <FigureEtape nom={nom} play intensity={0.6} label={label} />
                     <Text weight="semibold">{titre}</Text>
                     <Text type="supporting">{ligne}</Text>
                   </VStack>

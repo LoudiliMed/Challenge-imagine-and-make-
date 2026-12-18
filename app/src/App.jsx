@@ -1,5 +1,5 @@
 // Prométhée : navigation entre les vues et fenêtre de détail (elle grandit depuis l'élément cliqué).
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { reduit } from './composants/anim.js';
 import * as stylex from '@stylexjs/stylex';
@@ -14,14 +14,24 @@ import { Fenetre } from './composants/Fenetre.jsx';
 import { NavSurlignee } from './composants/NavSurlignee.jsx';
 import { Fond } from './composants/Fond.jsx';
 import { Accueil } from './vues/Accueil.jsx';
-import { Profil } from './vues/Profil.jsx';
-import { Secteur } from './vues/Secteur.jsx';
-import { Entreprises } from './vues/Entreprises.jsx';
-import { Matrices } from './vues/Matrices.jsx';
-import { Fiche } from './panneaux/Fiche.jsx';
-import { Actualite, Mission } from './panneaux/Actualite.jsx';
-import { Methode } from './panneaux/Methode.jsx';
-import { Ajout } from './panneaux/Ajout.jsx';
+// Tout ce qui n'est pas l'accueil est chargé à part, à l'ouverture ou dès que le navigateur est libre :
+// le premier affichage ne télécharge et n'exécute que l'accueil.
+const charger = {
+  profil: () => import('./vues/Profil.jsx'), secteur: () => import('./vues/Secteur.jsx'),
+  entreprises: () => import('./vues/Entreprises.jsx'), matrices: () => import('./vues/Matrices.jsx'),
+  fiche: () => import('./panneaux/Fiche.jsx'), actualite: () => import('./panneaux/Actualite.jsx'),
+  methode: () => import('./panneaux/Methode.jsx'), ajout: () => import('./panneaux/Ajout.jsx'),
+};
+const differe = (f, nom) => lazy(() => f().then((m) => ({ default: m[nom] })));
+const Profil = differe(charger.profil, 'Profil');
+const Secteur = differe(charger.secteur, 'Secteur');
+const Entreprises = differe(charger.entreprises, 'Entreprises');
+const Matrices = differe(charger.matrices, 'Matrices');
+const Fiche = differe(charger.fiche, 'Fiche');
+const Actualite = differe(charger.actualite, 'Actualite');
+const Mission = differe(charger.actualite, 'Mission');
+const Methode = differe(charger.methode, 'Methode');
+const Ajout = differe(charger.ajout, 'Ajout');
 
 const s = stylex.create({
   barre: { borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: marque.trait, position: 'sticky', top: 0, zIndex: 5, backgroundColor: 'var(--color-background-page)' },
@@ -45,6 +55,13 @@ const VT = typeof document !== 'undefined' && 'startViewTransition' in document;
 
 export default function App() {
   const { d: D, erreur, ajouts, setAjouts } = useDonnees();
+  // Une fois l'accueil affiché, les autres pages se chargent pendant que le navigateur est libre
+  useEffect(() => {
+    if (!D) return;
+    const go = () => Object.values(charger).forEach((f) => f().catch(() => {}));
+    const id = window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 4000 }) : setTimeout(go, 1500);
+    return () => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : clearTimeout(id));
+  }, [!!D]);
   const [vue, setVue] = useState({ nom: 'accueil' });
   const [panneau, setPanneau] = useState(null);
   const [origine, setOrigine] = useState(null);
@@ -116,21 +133,30 @@ export default function App() {
       </header>
 
       <main key={vue.nom + (vue.param || '')} {...stylex.props(s.page, s.devant, !VT && s.entree, vue.nom === 'accueil' && s.large)}>
-        {vue.nom === 'accueil' && <Accueil {...ctx} />}
-        {vue.nom === 'profil' && <Profil {...ctx} role={vue.param} />}
-        {vue.nom === 'secteur' && <Secteur {...ctx} naf={vue.param} />}
-        {vue.nom === 'entreprises' && <Entreprises {...ctx} />}
-        {vue.nom === 'matrices' && <Matrices {...ctx} onglet={vue.param || 'quad'} />}
+        <Suspense fallback={<Attente />}>
+          {vue.nom === 'accueil' && <Accueil {...ctx} />}
+          {vue.nom === 'profil' && <Profil {...ctx} role={vue.param} />}
+          {vue.nom === 'secteur' && <Secteur {...ctx} naf={vue.param} />}
+          {vue.nom === 'entreprises' && <Entreprises {...ctx} />}
+          {vue.nom === 'matrices' && <Matrices {...ctx} onglet={vue.param || 'quad'} />}
+        </Suspense>
       </main>
 
       <Fenetre cle={panneau && panneau.type + (panneau.id || panneau.m || '')} origine={origine} onFermer={() => setPanneau(null)}
         label={!panneau ? 'Détail' : panneau.type === 'client' ? 'Fiche du client ' + panneau.id : panneau.type === 'item' ? 'Actualité' : panneau.type === 'methode' ? 'Méthode' : panneau.type === 'ajout' ? 'Ajouter une entreprise' : 'Mission'}>
-        {panneau?.type === 'client' && <Fiche {...ctx} code={panneau.id} />}
-        {panneau?.type === 'item' && <Actualite {...ctx} id={panneau.id} />}
-        {panneau?.type === 'methode' && <Methode {...ctx} />}
-        {panneau?.type === 'mission' && <Mission {...ctx} m={panneau.m} naf={panneau.naf} x={panneau.x} />}
-        {panneau?.type === 'ajout' && <Ajout {...ctx} />}
+        <Suspense fallback={<Attente />}>
+          {panneau?.type === 'client' && <Fiche {...ctx} code={panneau.id} />}
+          {panneau?.type === 'item' && <Actualite {...ctx} id={panneau.id} />}
+          {panneau?.type === 'methode' && <Methode {...ctx} />}
+          {panneau?.type === 'mission' && <Mission {...ctx} m={panneau.m} naf={panneau.naf} x={panneau.x} />}
+          {panneau?.type === 'ajout' && <Ajout {...ctx} />}
+        </Suspense>
       </Fenetre>
     </VStack>
   );
+}
+
+// Pendant le chargement d'une page ou d'une fiche (rare : elles sont préchargées)
+function Attente() {
+  return <Center style={{ minHeight: 240 }}><Text type="supporting">Chargement…</Text></Center>;
 }

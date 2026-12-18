@@ -45,7 +45,7 @@ function themeDe(it) {
 
 // Une entreprise telle que l'application la lit (agrégats uniquement). Partagé avec l'ajout d'entreprise dans le navigateur.
 function entreeClient(c) {
-  return { act: c.libelleNaf, naf: c.naf, ca: c.ca, ev: c.croissance, ebe: c.ebe, te: c.tauxEbe, ms: c.tauxMasse, mat: c.tauxMatiere,
+  return { ...(c.source ? { src: c.source } : {}), act: c.libelleNaf, naf: c.naf, ca: c.ca, ev: c.croissance, ebe: c.ebe, te: c.tauxEbe, ms: c.tauxMasse, mat: c.tauxMatiere,
     tr: c.partTitresRestaurant, loy: c.partLoyer, etp: c.etp, b2b: c.nbClientsB2B, liv: c.commissionsLivraison, anc: c.anciennete, ex: c.exercice, ccn: c.ccn,
     pv: c.prevision || null, sim: { ca: c.ca, ach: Math.round((c.tauxMatiere || 0) * c.ca), mas: Math.round((c.tauxMasse || 0) * c.ca), ebe: c.ebe },
     bm: c.bench ? { src: c.bench.source, ech: c.bench.echantillon, url: c.bench.url, l: c.bench.lignes.map((l) => [l.lib, l.client, l.secteur, l.verdict]) } : null };

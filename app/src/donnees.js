@@ -1,6 +1,7 @@
 // Lecture de data.json (écrit par `node run.js`) et fonctions de calcul partagées par les vues.
 import { useEffect, useMemo, useState } from 'react';
-import { fusionner, CLE_AJOUTS } from './ajout.js';
+// Clé du stockage local des entreprises ajoutées (même valeur que dans ajout.js)
+const CLE_AJOUTS = 'promethee-entreprises';
 
 export function useDonnees() {
   const [brut, setBrut] = useState(null);
@@ -10,7 +11,10 @@ export function useDonnees() {
   useEffect(() => {
     fetch('./data.json').then((r) => r.json()).then(setBrut).catch((e) => setErreur(e.message));
   }, []);
-  const d = useMemo(() => (brut ? preparer(fusionner(brut, ajouts)) : null), [brut, ajouts]);
+  // Le moteur de calcul (lecture des FEC) n'est téléchargé que si ce poste a ajouté des entreprises
+  const [moteur, setMoteur] = useState(null);
+  useEffect(() => { if (ajouts.length && !moteur) import('./ajout.js').then((m) => setMoteur(m)); }, [ajouts.length, moteur]);
+  const d = useMemo(() => (brut ? preparer(ajouts.length && moteur ? moteur.fusionner(brut, ajouts) : { ...brut, locales: [] }) : null), [brut, ajouts, moteur]);
   return { d, erreur, ajouts, setAjouts };
 }
 
@@ -116,4 +120,19 @@ export function semaine(D) {
     ech: ech.length, echFin: ech.length ? ech[ech.length - 1].date : null, echClients: new Set(ech.flatMap((i) => i.clients.map((c) => c.code))).size,
     tension: nb('decouvert') + nb('eleve') + nb('surveiller'), decouvert: nb('decouvert'), eleve: nb('eleve'),
   };
+}
+
+// Suivi des propositions au format CSV (Excel), pour le reporting du cabinet
+export function exporterSuivi(D, suivi) {
+  const l = [['client', 'activite', 'mission_principale', 'pole', 'ecart_secteur_euros_an', 'suivi', 'date_suivi']];
+  D.opps.filter((o) => o.cat === 'favorable').forEach((o) => {
+    const p = o.pistes.find((x) => x.nature === 'favorable');
+    const x = suivi[o.code] || {};
+    l.push([o.code, D.clients[o.code].act, p.m, D.nomPole[p.pole], p.g || '', (ETATS.find((t) => t[0] === (x.e || '')) || ['', ''])[1], x.d || '']);
+  });
+  const txt = '﻿' + l.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' }));
+  a.download = 'suivi_propositions_' + D.semaine + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
 }

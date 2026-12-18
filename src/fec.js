@@ -62,7 +62,17 @@ function indicateurs(lignes) {
   const r = { ca: 0, achatsConso: 0, chargesExt: 0, impotsTaxes: 0, salaires: 0, chargesSociales: 0, subventions: 0,
     produits: 0, charges: 0, treso: 0, emprunts: 0, capitauxPropres: 0, dettesFiscSoc: 0, investissements: 0,
     loyers: 0, energie: 0, interim: 0, encaissementsTR: 0, commissionsLivraison: 0, pge: false, apprentis: false,
-    pourboires: false, clientsB2B: new Set(), ventesB2B: 0, dateMin: '99999999', dateMax: '00000000', tresoOuv: 0, mois: {} };
+    pourboires: false, clientsB2B: new Set(), ventesB2B: 0, dateMin: '99999999', dateMax: '00000000', tresoOuv: 0, mois: {}, semaines: {} };
+  // Lundi de la semaine d'une date AAAAMMJJ (clé des flux hebdomadaires), avec un cache par date
+  const lundis = new Map();
+  const lundi = (d) => {
+    if (!lundis.has(d)) {
+      const t = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8)));
+      t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7));
+      lundis.set(d, t.toISOString().slice(0, 10).replace(/-/g, ''));
+    }
+    return lundis.get(d);
+  };
   for (const l of lignes) {
     const c = l.compte, solde = l.cr - l.d; // solde créditeur
     const an = /^(AN|RAN|ANO|OUV)/i.test(l.j);
@@ -71,7 +81,7 @@ function indicateurs(lignes) {
     if ((c.startsWith('51') || c.startsWith('53')) && an) r.tresoOuv += l.d - l.cr;
     if (!an && /^\d{8}$/.test(l.date)) {
       const mm = (r.mois[l.date.slice(0, 6)] = r.mois[l.date.slice(0, 6)] || { flux: 0, ca: 0, charges: 0 });
-      if (c.startsWith('51') || c.startsWith('53')) mm.flux += l.d - l.cr;
+      if (c.startsWith('51') || c.startsWith('53')) { mm.flux += l.d - l.cr; const k = lundi(l.date); r.semaines[k] = (r.semaines[k] || 0) + l.d - l.cr; }
       if (c.startsWith('70')) mm.ca += solde;
       if (/^6[0-4]/.test(c)) mm.charges -= solde;
     }
@@ -109,7 +119,8 @@ function indicateurs(lignes) {
     loyers: arr(r.loyers), energie: arr(r.energie), interim: arr(r.interim), salaires: arr(r.salaires),
     chargesSociales: arr(r.chargesSociales), masseSalariale: arr(masse), ebe: arr(vaEbe), resultat: arr(r.produits - r.charges),
     tresorerieFin: arr(r.treso), tresorerieOuverture: arr(r.tresoOuv),
-    mensuel: Object.keys(r.mois).sort().map((m) => ({ m, flux: arr(r.mois[m].flux), ca: arr(r.mois[m].ca), charges: arr(r.mois[m].charges) })), emprunts: arr(r.emprunts), capitauxPropres: arr(r.capitauxPropres),
+    mensuel: Object.keys(r.mois).sort().map((m) => ({ m, flux: arr(r.mois[m].flux), ca: arr(r.mois[m].ca), charges: arr(r.mois[m].charges) })),
+    hebdo: Object.keys(r.semaines).sort().map((s) => ({ s, flux: arr(r.semaines[s]) })), emprunts: arr(r.emprunts), capitauxPropres: arr(r.capitauxPropres),
     dettesFiscalesSociales: arr(r.dettesFiscSoc), investissements: arr(r.investissements),
     encaissementsTitresRestaurant: arr(r.encaissementsTR), commissionsLivraison: arr(r.commissionsLivraison),
     nbClientsB2B: r.clientsB2B.size, ventesB2B: arr(r.ventesB2B), pge: r.pge, apprentis: r.apprentis, pourboires: r.pourboires,

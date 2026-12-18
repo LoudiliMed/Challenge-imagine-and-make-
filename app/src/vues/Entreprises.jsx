@@ -11,20 +11,6 @@ import { HStack } from '@astryxdesign/core/Layout';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Statut, EtatSuivi } from '../composants/Etat.jsx';
 
-export function exporterSuivi(D, suivi) {
-  const l = [['client', 'activite', 'mission_principale', 'pole', 'ecart_secteur_euros_an', 'suivi', 'date_suivi']];
-  D.opps.filter((o) => o.cat === 'favorable').forEach((o) => {
-    const p = o.pistes.find((x) => x.nature === 'favorable');
-    const x = suivi[o.code] || {};
-    l.push([o.code, D.clients[o.code].act, p.m, D.nomPole[p.pole], p.g || '', (ETATS.find((t) => t[0] === (x.e || '')) || ['', ''])[1], x.d || '']);
-  });
-  const txt = '﻿' + l.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' }));
-  a.download = 'suivi_propositions_' + D.semaine + '.csv';
-  document.body.appendChild(a); a.click(); a.remove();
-}
-
 export function Entreprises({ D, ouvrir, suivi, ajout }) {
   const [q, setQ] = useState('');
   const ql = q.trim().toLowerCase();
@@ -38,7 +24,7 @@ export function Entreprises({ D, ouvrir, suivi, ajout }) {
     { key: 'ca', header: 'CA', align: 'end', renderCell: (r) => <Text hasTabularNumbers>{keur(r.ca)}</Text> },
     { key: 'ev', header: 'Évolution', align: 'end', renderCell: (r) => <Text hasTabularNumbers>{ev(r.ev)}</Text> },
     { key: 'n', header: 'Sujets', align: 'end' },
-    { key: 'st', header: 'Statut', renderCell: (r) => <HStack gap={1} wrap="wrap"><Statut D={D} code={r.id} />{r.local && <Badge label="Ajoutée ici" variant="teal" />}</HStack> },
+    { key: 'st', header: 'Statut', renderCell: (r) => <HStack gap={1} wrap="wrap"><Statut D={D} code={r.id} />{r.local && <Badge label="Ajoutée ici" variant="teal" />}{r.src === 'pennylane' && <Badge label="Pennylane" variant="purple" />}</HStack> },
     { key: 'su', header: 'Suivi', renderCell: (r) => <EtatSuivi suivi={suivi} code={r.id} /> },
   ];
   return (

@@ -34,7 +34,7 @@ const arg = (nom) => { const i = process.argv.indexOf(nom); return i > 0 ? proce
   }
   const fec = lire('data/indicateurs_fec.json');
   const clients = lire('data/clients.json');
-  let profils = clients.map((c) => construireProfil(c, fec[c.code] || [], secteurs, benchmarks));
+  let profils = clients.map((c) => ({ ...construireProfil(c, fec[c.code] || [], secteurs, benchmarks), ...(c.source ? { source: c.source } : {}) }));
   // Prévision de trésorerie à 3 mois (src/prevision.js) et déclencheur associé
   const { prevoir } = require('./src/prevision');
   for (const p of profils) {
