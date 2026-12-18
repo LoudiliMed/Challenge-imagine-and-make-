@@ -21,9 +21,10 @@ export async function lireFichiers(fichiers) {
   const lus = [], refus = [];
   for (const f of fichiers) {
     try {
-      const ind = fec.indicateurs(fec.lireTexteFEC(texte(await f.arrayBuffer())));
+      const t = texte(await f.arrayBuffer());
+      const ind = fec.indicateurs(fec.lireTexteFEC(t));
       if (ind.debut === '99999999') throw new Error('aucune écriture datée lisible');
-      lus.push({ fichier: f.name, ...ind });
+      lus.push({ fichier: f.name, ...ind, qualite: fec.controler(t) });
     } catch (e) {
       refus.push({ fichier: f.name, raison: e.message });
     }
@@ -37,6 +38,7 @@ export function calculer(e, M) {
   const p = profil.construireProfil({ code: e.code, naf: e.naf, libelleNaf: sect.libelle || e.naf }, e.exercices, M.secteurs, M.benchmarks);
   if (!p.exploitable) return { profil: p, client: null, scores: {}, opp: null };
   p.prevision = prevision.prevoir(e.exercices);
+  p.qualite = fec.qualiteClient(e.exercices);
   const r = p.prevision && p.prevision.risque;
   p.declencheurs = { ...p.declencheurs, tension_tresorerie: r === 'eleve' ? 1 : r === 'surveiller' ? 0.6 : 0 };
   const m = scoring.matrice(M.items, [p], new Date(M.semaine));

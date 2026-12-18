@@ -21,6 +21,7 @@ import { useTween } from '../composants/anim.js';
 import { Treso } from '../composants/Treso.jsx';
 import { Chiffre } from '../vues/Secteur.jsx';
 import { RISQUE_BADGE } from '../vues/Matrices.jsx';
+import { QualiteFEC, phraseFiabilite } from '../composants/Controles.jsx';
 
 const VERD = { mieux: ['green', 'Mieux que le secteur'], 'moins bien': ['orange', 'Moins bien que le secteur'], proche: ['neutral', 'Dans la moyenne'], 'à vérifier': ['yellow', 'Donnée à vérifier'] };
 const SCENARIOS = [['SMIC et grille HCR (+2 % salaires)', [2, 0, 0, 0]], ['Matières +5 %', [0, 5, 0, 0]], ['Fréquentation −5 %', [0, 0, -5, 0]], ['Prix de vente +2 %', [0, 0, 0, 2]]];
@@ -69,7 +70,7 @@ function PrevisionEtSimulation({ cl }) {
               <Treso pv={pv} delta={d} />
               <Text type="supporting">
                 Dernier mois connu : {pv.dernierMoisLib} ({eur(pv.soldeActuel)}). Prévu fin {nm(fin.m)} : {eur(fin.central + d / 4)}, fourchette à 80 % de {eur(fin.bas + d / 4)} à {eur(fin.haut + d / 4)}.
-                Méthode : mêmes mois de l’année précédente, ajustés de l’évolution du CA ({ev(pv.evolCA)}). Erreur moyenne passée à 3 mois : {pv.erreurMoyenne3m != null ? eur(pv.erreurMoyenne3m) + ' (fiabilité ' + pv.fiabilite + ', ' + pv.nbTests + ' tests)' : 'non mesurable'}.
+                Méthode : un quart du flux des mêmes mois de l’année précédente, ajusté de l’évolution du CA ({ev(pv.evolCA)}). {phraseFiabilite(pv)}{' '}
                 Aide à la décision, à valider avec les relevés et les échéances connues.
               </Text>
               {pv.hebdo && (
@@ -160,6 +161,7 @@ export function Fiche({ D, code, ouvrir, suivi, setSuivi, ajout }) {
       </Grid>
       <Comparaison cl={cl} />
       <PrevisionEtSimulation cl={cl} />
+      <QualiteFEC q={cl.q} />
 
       <VStack gap={3}>
         <Heading level={3}>Missions à lui proposer</Heading>

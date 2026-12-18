@@ -1,6 +1,6 @@
 // Les cinq matrices. Chaque onglet suit la règle des notes de conseil : la question, un titre qui donne
 // la conclusion chiffrée, le graphique, puis la source.
-import { useMemo } from 'react';
+import { useMemo, lazy, Suspense } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { VStack, HStack } from '@astryxdesign/core/Layout';
 import { Heading, Text } from '@astryxdesign/core/Text';
@@ -10,6 +10,9 @@ import { Button } from '@astryxdesign/core/Button';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Card } from '../composants/Carte.jsx';
 import { points, ZONES, keur, restau, court, RISQUE, missions } from '../donnees.js';
+
+// Fiabilité mesurée, chargée avec la vue (même découpage que le reste du site)
+const FiabiliteDiff = lazy(() => import('../composants/Controles.jsx').then((m) => ({ default: m.Fiabilite })));
 
 // Libellés courts du tableau de trésorerie (le badge tient dans la colonne)
 const RISQUE_COURT = { decouvert: 'Négative', eleve: 'Tension prévue', surveiller: 'À surveiller', faible: 'Sans tension' };
@@ -138,6 +141,7 @@ function Treso({ D, ouvrir }) {
         { key: 'r', header: 'Lecture', renderCell: (r) => <Badge label={RISQUE_COURT[r.pv.risque]} variant={RISQUE_BADGE[r.pv.risque]} /> },
         { key: 'f', header: 'Fiabilité', renderCell: (r) => r.pv.fiabilite },
       ]} /></Card>
+      <Suspense fallback={null}><FiabiliteDiff D={D} /></Suspense>
     </VStack>
   );
 }

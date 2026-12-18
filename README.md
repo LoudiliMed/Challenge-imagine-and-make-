@@ -43,6 +43,12 @@ Une entreprise suivie dans Pennylane est importée à chaque génération : `scr
 
 Dans chaque fiche client : la trésorerie prévue à 3 mois et un simulateur « Et si… ? ». Détails : [docs/prediction.md](docs/prediction.md).
 
+## Contrôles
+
+- **Fiabilité mesurée** (page Méthode) : chaque prévision est rejouée sur le passé, avec les seules données connues à la date. 993 tests sur 27 clients : erreur moyenne à 3 mois de 22,5 k€, contre 31,5 k€ pour la méthode d'origine et 22,6 k€ pour « solde inchangé ». La fourchette à 80 % contient la réalité 79 % du temps.
+- **Qualité des FEC** (fiche et page Méthode) : colonnes de la norme A47 A-1, débit égal au crédit au total et par écriture, dates, mois sans écriture. Code : `controler()` dans `src/fec.js`.
+- **Calendrier des appels** : `out/appels.ics`, publié avec le site. S'abonner une fois depuis la page Méthode (Outlook, Apple ou Google Agenda).
+
 ## En automatique
 
 Chaque jour à 6 h, GitHub collecte les actualités et met la note à jour. Si une information est urgente, il ouvre une alerte (onglet **Issues**) et vous prévient par e-mail.

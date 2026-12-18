@@ -9,12 +9,14 @@ import { HStack } from '@astryxdesign/core/Layout';
 import { marque } from '../marque.stylex.js';
 
 import { ETAPES, FigureEtape } from '../composants/Etapes.jsx';
+import { Fiabilite, QualiteDonnees } from '../composants/Controles.jsx';
+import { Calendrier } from '../composants/Calendrier.jsx';
 
 const s = stylex.create({
   texte: { lineHeight: 1.6, fontSize: 15, ':is(*) h2': { fontSize: 18, marginTop: 24 }, ':is(*) h3': { fontSize: 16, marginTop: 18 }, ':is(*) table': { borderCollapse: 'collapse', width: '100%' }, ':is(*) td': { borderBottom: `1px solid ${marque.trait}`, padding: '6px 4px', verticalAlign: 'top' }, ':is(*) th': { borderBottom: `1px solid ${marque.trait}`, padding: '6px 4px', textAlign: 'start' } },
 });
 
-export function Methode({ D }) {
+export function Methode({ D, ouvrir }) {
   return (
     <VStack gap={5}>
       <Heading level={2}>Méthode</Heading>
@@ -28,6 +30,9 @@ export function Methode({ D }) {
           </VStack>
         ))}
       </Grid>
+      <Fiabilite D={D} />
+      <QualiteDonnees D={D} ouvrir={ouvrir} />
+      <Calendrier />
       <div {...stylex.props(s.texte)} dangerouslySetInnerHTML={{ __html: D.methodeHtml }} />
     </VStack>
   );

@@ -25,6 +25,7 @@ import { dc, court, keur, missions, semaine, exporterSuivi } from '../donnees.js
 import { marque } from '../marque.stylex.js';
 import { Hero, PHOTO } from './Hero.jsx';
 import { ETAPES, FigureEtape } from '../composants/Etapes.jsx';
+import { adresseCalendrier } from '../composants/Calendrier.jsx';
 
 const TITRE = '"Inter Tight", "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
@@ -179,7 +180,10 @@ export function Accueil({ D, aller, ouvrir, suivi, ajout }) {
                     </VStack>
                   ))}
                 </VStack>
-                <Button label="Exporter le suivi (CSV)" variant="secondary" onClick={() => exporterSuivi(D, suivi)} />
+                <HStack gap={2} wrap="wrap">
+                  <Button label="Exporter le suivi (CSV)" variant="secondary" onClick={() => exporterSuivi(D, suivi)} />
+                  <Button label="Appels dans mon agenda" variant="ghost" href={adresseCalendrier().webcal} />
+                </HStack>
               </VStack>
             </Card>
           </Grid>

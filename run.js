@@ -37,8 +37,10 @@ const arg = (nom) => { const i = process.argv.indexOf(nom); return i > 0 ? proce
   let profils = clients.map((c) => ({ ...construireProfil(c, fec[c.code] || [], secteurs, benchmarks), ...(c.source ? { source: c.source } : {}) }));
   // Prévision de trésorerie à 3 mois (src/prevision.js) et déclencheur associé
   const { prevoir } = require('./src/prevision');
+  const { qualiteClient } = require('./src/fec');
   for (const p of profils) {
     p.prevision = prevoir(fec[p.code] || []);
+    p.qualite = qualiteClient(fec[p.code] || []); // contrôle des FEC (norme A47 A-1), fait à la lecture des fichiers
     const r = p.prevision && p.prevision.risque;
     p.declencheurs = { ...p.declencheurs, tension_tresorerie: r === 'eleve' ? 1 : r === 'surveiller' ? 0.6 : 0 };
   }
@@ -102,6 +104,12 @@ const arg = (nom) => { const i = process.argv.indexOf(nom); return i > 0 ? proce
     .filter((a) => a.clients.length);
   fs.writeFileSync(path.join(R, 'out/alertes.json'), JSON.stringify(alertes, null, 1));
   console.log(`Alertes immédiates : ${alertes.length}`);
+  // Calendrier des appels (abonnement Outlook / Google Agenda), publié à côté du site
+  const { agenda } = require('./src/agenda');
+  const site = process.env.SITE_URL || (process.env.GITHUB_REPOSITORY ? `https://${process.env.GITHUB_REPOSITORY.split('/')[0].toLowerCase()}.github.io/${process.env.GITHUB_REPOSITORY.split('/')[1]}/` : 'https://loudilimed.github.io/Challenge-imagine-and-make-/');
+  const cal = agenda({ opps, semaine, url: site });
+  fs.writeFileSync(path.join(R, 'out/appels.ics'), cal.ics);
+  console.log(`Calendrier des appels : out/appels.ics (${cal.nb} créneau(x))`);
   const fav = opps.filter((c) => c.categorie === 'favorable');
   console.log(`Clients à signaux favorables : ${fav.length} (priorité 1 : ${fav.filter((c) => c.priorite === 1).length}, priorité 2 : ${fav.filter((c) => c.priorite === 2).length}) ; en alerte seule : ${opps.length - fav.length}`);
   for (const p of poles) console.log(`  ${p.nom.padEnd(14)} ${routage[p.id].length} information(s)`);

@@ -13,7 +13,7 @@
 // Documentation : https://pennylane.readme.io/reference/exportfec
 const fs = require('fs');
 const path = require('path');
-const { lireTexteFEC, indicateurs, trierExercices, decode } = require('../src/fec');
+const { lireTexteFEC, indicateurs, trierExercices, decode, controler } = require('../src/fec');
 
 const R = path.join(__dirname, '..');
 const API = 'https://app.pennylane.com/api/external/v2';
@@ -54,7 +54,8 @@ async function exporterFEC(debut, fin) {
   const lus = [];
   for (const [debut, fin] of exercicesDemandes()) {
     try {
-      lus.push({ fichier: `Pennylane ${debut} ${fin}`, ...indicateurs(lireTexteFEC(await exporterFEC(debut, fin))) });
+      const txt = await exporterFEC(debut, fin);
+      lus.push({ fichier: `Pennylane ${debut} ${fin}`, ...indicateurs(lireTexteFEC(txt)), qualite: controler(txt) });
       console.log(`Pennylane : exercice ${debut} → ${fin} lu.`);
     } catch (e) { console.log(`Pennylane : ${e.message}`); }
   }

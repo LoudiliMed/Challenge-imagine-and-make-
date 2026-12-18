@@ -132,6 +132,63 @@ function indicateurs(lignes) {
   };
 }
 
+// Contrôle qualité d'un FEC, d'après l'article A47 A-1 du LPF et l'arrêté du 29 juillet 2013 :
+// les 18 colonnes obligatoires, débit = crédit au total et par écriture, dates lisibles, aucun mois sans écriture.
+// Ne garde que des comptes : aucun libellé ni nom de tiers.
+const COLONNES_A47 = ['JournalCode', 'JournalLib', 'EcritureNum', 'EcritureDate', 'CompteNum', 'CompteLib', 'CompAuxNum', 'CompAuxLib',
+  'PieceRef', 'PieceDate', 'EcritureLib', 'Debit', 'Credit', 'EcritureLet', 'DateLet', 'ValidDate', 'Montantdevise', 'Idevise'];
+const dateOk = (d) => { if (!/^\d{8}$/.test(d)) return false; const t = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8))); return t.getUTCDate() === +d.slice(6, 8) && t.getUTCMonth() === +d.slice(4, 6) - 1; };
+const moisSuivant = (m) => { const a = +m.slice(0, 4), n = +m.slice(4, 6); return n === 12 ? `${a + 1}01` : `${a}${String(n + 1).padStart(2, '0')}`; };
+function controler(txt) {
+  const lignes = txt.split(/\r?\n/).filter((l) => l.trim());
+  const entete = lignes[0].replace(/^\uFEFF/, '');
+  const sep = entete.includes('\t') ? '\t' : '|';
+  const cols = entete.split(sep).map((c) => c.trim().toLowerCase());
+  const i = (n) => cols.indexOf(n.toLowerCase());
+  // Variante admise par la norme : Montant + Sens à la place de Debit et Credit
+  const variante = i('Debit') < 0 && i('Montant') >= 0 && i('Sens') >= 0;
+  const manquantes = COLONNES_A47.filter((n) => i(n) < 0 && !(variante && (n === 'Debit' || n === 'Credit')));
+  const ij = i('JournalCode'), inum = i('EcritureNum'), idt = i('EcritureDate'), ival = i('ValidDate'), id = i('Debit'), ic = i('Credit'), im = i('Montant'), is = i('Sens');
+  const cents = (v) => Math.round(num(v) * 100);
+  let D = 0, C = 0, datesInvalides = 0, nonValidees = 0, montantsAnormaux = 0, sansNumero = 0;
+  const ecr = new Map(), mois = new Set();
+  for (let k = 1; k < lignes.length; k++) {
+    const c = lignes[k].split(sep);
+    let d, cr;
+    if (variante) { const m = cents(c[im]), sn = (c[is] || '').trim().toUpperCase(); d = sn === 'D' || sn === '+1' ? m : 0; cr = sn === 'C' || sn === '-1' ? m : 0; }
+    else { d = cents(c[id]); cr = cents(c[ic]); }
+    if (d < 0 || cr < 0 || (d && cr)) montantsAnormaux++;
+    D += d; C += cr;
+    const j = (c[ij] || '').trim(), dt = (c[idt] || '').trim();
+    const no = (c[inum] || '').trim();
+    // Équilibre par écriture : contrôlable seulement si l'écriture a un numéro
+    if (no) { const cle = j + '|' + no; ecr.set(cle, (ecr.get(cle) || 0) + d - cr); } else sansNumero++;
+    if (!dateOk(dt)) datesInvalides++;
+    else if (!/^(AN|RAN|ANO|OUV)/i.test(j)) mois.add(dt.slice(0, 6));
+    if (ival >= 0 && !(c[ival] || '').trim()) nonValidees++;
+  }
+  const desequilibrees = [...ecr.values()].filter((v) => v !== 0).length;
+  const liste = [...mois].sort(), moisVides = [];
+  for (let m = liste[0]; liste.length && m < liste[liste.length - 1]; m = moisSuivant(m)) if (!mois.has(m)) moisVides.push(m);
+  const ecart = (D - C) / 100;
+  const bloquant = manquantes.some((n) => ['JournalCode', 'EcritureNum', 'EcritureDate', 'CompteNum', 'Debit', 'Credit'].includes(n)) || Math.abs(ecart) >= 1 || desequilibrees > 0;
+  // « à vérifier » : ce qui peut fausser nos indicateurs ; « export incomplet » : fichier exploitable, mais numéro ou date
+  // de validation absents, ce que la norme exige (amende de 5 000 € en cas de contrôle, article 1729 D du CGI)
+  const aVerifier = manquantes.some((n) => !['EcritureNum', 'ValidDate'].includes(n)) || datesInvalides || moisVides.length || montantsAnormaux;
+  const incomplet = manquantes.length || nonValidees || sansNumero;
+  return { lignes: lignes.length - 1, ecritures: ecr.size, colonnesManquantes: manquantes, ecart: +ecart.toFixed(2), desequilibrees, sansNumero,
+    datesInvalides, moisVides, nonValidees, montantsAnormaux, verdict: bloquant ? 'non conforme' : aVerifier ? 'à vérifier' : incomplet ? 'export incomplet' : 'conforme' };
+}
+
+// Qualité des données d'un client : le pire verdict de ses exercices, et le détail par exercice
+const ORDRE_Q = { conforme: 0, 'export incomplet': 1, 'à vérifier': 2, 'non conforme': 3 };
+function qualiteClient(exercices) {
+  const ex = exercices.filter((e) => e.qualite);
+  if (!ex.length) return null;
+  const verdict = ex.map((e) => e.qualite.verdict).sort((a, b) => ORDRE_Q[b] - ORDRE_Q[a])[0];
+  return { verdict, ex: ex.map((e) => ({ fin: e.fin, ...e.qualite })) };
+}
+
 // Exercices d'un client dans l'ordre chronologique, sans doublon (même fichier exporté deux fois sous deux noms)
 function trierExercices(exercices) {
   const tries = [...exercices].sort((a, b) => (a.fin || '').localeCompare(b.fin || ''));
@@ -152,7 +209,7 @@ function main() {
     if (!/^\d{6}$/.test(dossier) || !fs.statSync(p).isDirectory()) continue;
     const exercices = [];
     for (const f of fs.readdirSync(p).filter((f) => /^FEC.*\.txt$/i.test(f))) {
-      try { exercices.push({ fichier: f, ...indicateurs(lireFEC(path.join(p, f))) }); }
+      try { const txt = decode(fs.readFileSync(path.join(p, f))); exercices.push({ fichier: f, ...indicateurs(lireTexteFEC(txt)), qualite: controler(txt) }); }
       catch (e) { exercices.push({ fichier: f, erreur: e.message }); }
     }
     res[dossier] = trierExercices(exercices);
@@ -162,4 +219,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { lireFEC, lireTexteFEC, indicateurs, trierExercices, decode };
+module.exports = { lireFEC, lireTexteFEC, indicateurs, trierExercices, decode, controler, qualiteClient };

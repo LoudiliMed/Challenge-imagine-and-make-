@@ -24,7 +24,7 @@ export function Entreprises({ D, ouvrir, suivi, ajout }) {
     { key: 'ca', header: 'CA', align: 'end', renderCell: (r) => <Text hasTabularNumbers>{keur(r.ca)}</Text> },
     { key: 'ev', header: 'Évolution', align: 'end', renderCell: (r) => <Text hasTabularNumbers>{ev(r.ev)}</Text> },
     { key: 'n', header: 'Sujets', align: 'end' },
-    { key: 'st', header: 'Statut', renderCell: (r) => <HStack gap={1} wrap="wrap"><Statut D={D} code={r.id} />{r.local && <Badge label="Ajoutée ici" variant="teal" />}{r.src === 'pennylane' && <Badge label="Pennylane" variant="purple" />}</HStack> },
+    { key: 'st', header: 'Statut', renderCell: (r) => <HStack gap={1} wrap="wrap"><Statut D={D} code={r.id} />{r.local && <Badge label="Ajoutée ici" variant="teal" />}{r.src === 'pennylane' && <Badge label="Pennylane" variant="purple" />}{r.q && (r.q.v === 'à vérifier' || r.q.v === 'non conforme') && <Badge label={'FEC ' + r.q.v} variant={r.q.v === 'non conforme' ? 'red' : 'yellow'} />}</HStack> },
     { key: 'su', header: 'Suivi', renderCell: (r) => <EtatSuivi suivi={suivi} code={r.id} /> },
   ];
   return (

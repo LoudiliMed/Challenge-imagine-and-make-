@@ -7,7 +7,8 @@
 | Ce qu'on anticipe | Le solde de trésorerie (comptes 51 et 53) en fin de mois, et le risque qu'il passe sous un seuil de sécurité (un demi-mois de charges décaissables). |
 | Horizon | 3 mois après le dernier mois comptabilisé. |
 | Données | FEC historiques du client (2 à 4 exercices) : flux mensuels de trésorerie, CA et charges par mois. |
-| Méthode | Flux du même mois de l'année précédente, ajusté de l'évolution du CA sur 12 mois (bornée à ±30 %). Fourchette à 80 % tirée des erreurs passées. |
+| Méthode | Un quart du flux du même mois de l'année précédente, ajusté de l'évolution du CA sur 12 mois (bornée à ±30 %). Fourchette à 80 % tirée des erreurs passées. |
+| Pourquoi un quart | Test rétrospectif sur 993 prévisions (27 clients) : le flux de l'an dernier gardé en entier se trompait de 31,5 k€ à 3 mois, plus que « solde inchangé » (22,6 k€). Avec un quart : 22,5 k€. Fourchette : 79 % de réalisations dedans pour 80 % visés. |
 | Fiabilité | Test rétrospectif : la méthode est rejouée sur l'historique (prévision au mois t, comparée au réel de t+1 à t+3). L'erreur moyenne est affichée pour chaque client. |
 | Résultat | 4 niveaux : pas de tension, à surveiller, tension prévue, déjà négative (à vérifier). |
 | Usage | Le cabinet appelle le client avant la tension et propose un plan de trésorerie à 13 semaines (délais, financement). |

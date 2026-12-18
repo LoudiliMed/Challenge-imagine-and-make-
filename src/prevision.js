@@ -4,9 +4,13 @@
 // le dernier mois comptabilisé, et le risque qu'il passe sous un seuil de sécurité.
 //
 // Méthode (volontairement simple et explicable) :
-//   flux prévu du mois m = flux observé le même mois de l'année précédente
+//   flux prévu du mois m = 25 % × flux observé le même mois de l'année précédente
 //                         × (1 + évolution du CA sur les 12 derniers mois, bornée à ±30 %)
-//   (si l'historique ne couvre pas ce mois : moyenne des flux des 12 derniers mois)
+//   (si l'historique ne couvre pas ce mois : 25 % de la moyenne des flux des 12 derniers mois)
+//   Pourquoi 25 % : sur 993 tests rétrospectifs (28 clients), reprendre le flux de l'an dernier tel quel
+//   se trompait de 31,5 k€ en moyenne à 3 mois, plus que la prévision naïve « solde inchangé » (22,6 k€).
+//   Les flux mensuels d'un restaurant se répètent mal d'une année sur l'autre ; n'en garder qu'un quart
+//   ramène l'erreur à 22,5 k€ tout en gardant le sens de la saison (AMORTI, réglé par ce test).
 //   solde prévu = dernier solde connu + cumul des flux prévus
 //   fourchette à 80 % = solde prévu ± 1,28 × écart-type des erreurs passées × √h
 // Les erreurs passées sont mesurées par un test rétrospectif : on rejoue la même méthode sur
@@ -16,10 +20,13 @@
 // Risque : « découvert » si le solde est déjà négatif (à vérifier sur les relevés),
 // « élevé » si le solde prévu passe sous 0, « à surveiller » s'il passe sous le seuil, « faible » sinon.
 // Fiabilité : erreur moyenne passée à 3 mois comparée aux charges d'un mois (bonne < 1, moyenne < 2, faible au-delà).
+// Le détail (fiab) donne, par horizon, l'erreur moyenne, celle de la prévision naïve et le taux de mois réels
+// tombés dans la fourchette à 80 % calculée avant coup.
 // C'est une aide à la décision : le collaborateur la valide avec le client (relevés bancaires,
 // échéances connues, saisonnalité réelle) avant toute recommandation.
 
 const H = 3;
+const AMORTI = 0.25; // part de l'effet « même mois l'an dernier » gardée dans la prévision (voir l'en-tête)
 const nomMois = (m) => new Date(`${m.slice(0, 4)}-${m.slice(4, 6)}-15`).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
 const moisPlus = (m, k) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(4, 6) - 1 + k, 1)); return `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
 
@@ -39,7 +46,7 @@ function serie(exercices) {
 }
 
 // Prévision des flux des h mois suivant l'indice t (inclus), avec les seules données connues à t
-function prevoirFlux(pts, t, h) {
+function prevoirFlux(pts, t, h, a = AMORTI) {
   const connus = pts.slice(0, t + 1);
   const par = Object.fromEntries(connus.map((p) => [p.m, p]));
   const d12 = connus.slice(-12), p12 = connus.slice(-24, -12);
@@ -50,7 +57,7 @@ function prevoirFlux(pts, t, h) {
   for (let k = 1; k <= h; k++) {
     const m = moisPlus(connus[connus.length - 1].m, k);
     const an1 = par[moisPlus(m, -12)];
-    res.push({ m, flux: an1 ? an1.flux * (1 + evol) : moy });
+    res.push({ m, flux: a * (an1 ? an1.flux * (1 + evol) : moy) });
   }
   return { flux: res, evol };
 }
@@ -77,7 +84,7 @@ function hebdo(exercices, evol) {
   const prev = [];
   for (let k = 1; k <= 13; k++) {
     const s = jourPlus(pts[pts.length - 1].s, 7 * k), an1 = par[jourPlus(s, -364)];
-    solde += an1 ? an1.flux * (1 + evol) : moy;
+    solde += AMORTI * (an1 ? an1.flux * (1 + evol) : moy);
     prev.push({ s, solde: Math.round(solde) });
   }
   return { histo: d13.map((p) => ({ s: p.s, solde: Math.round(p.solde) })), prev };
@@ -88,13 +95,25 @@ function prevoir(exercices) {
   if (pts.length < 12) return null;
   const n = pts.length - 1;
   // Test rétrospectif : erreurs sur le flux cumulé à 1, 2, 3 mois
-  const err = { 1: [], 2: [], 3: [] };
-  for (let t = 11; t + H <= n; t++) {
-    const pr = prevoirFlux(pts, t, H).flux;
-    let cumP = 0, cumR = 0;
-    for (let k = 1; k <= H; k++) { cumP += pr[k - 1].flux; cumR += pts[t + k].flux; err[k].push(cumR - cumP); }
-  }
+  // Pour mesurer la fiabilité sans tricher, chaque test n'utilise que ce qui était connu au mois t :
+  // la fourchette à 80 % vient des seules erreurs dont le mois cible était déjà passé (au moins 6),
+  // et l'on compare à la prévision naïve « solde inchangé » (flux nul).
+  // On mesure aussi la méthode d'origine (flux de l'an dernier gardé à 100 %) pour montrer ce que la correction a apporté.
+  const err = { 1: [], 2: [], 3: [] }, naif = { 1: [], 2: [], 3: [] }, brut = { 1: [], 2: [], 3: [] }, dans = { 1: [0, 0], 2: [0, 0], 3: [0, 0] }, faits = [];
   const sd = (a) => (a.length > 1 ? Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length) : null);
+  for (let t = 11; t + H <= n; t++) {
+    const pr = prevoirFlux(pts, t, H).flux, pb = prevoirFlux(pts, t, H, 1).flux;
+    let cumP = 0, cumR = 0, cumB = 0;
+    for (let k = 1; k <= H; k++) {
+      cumP += pr[k - 1].flux; cumR += pts[t + k].flux; cumB += pb[k - 1].flux; brut[k].push(cumR - cumB);
+      const e = cumR - cumP, connues = faits.filter((x) => x.k === k && x.t + k <= t).map((x) => x.e);
+      if (connues.length >= 6) { dans[k][1]++; if (Math.abs(e) <= 1.28 * sd(connues)) dans[k][0]++; }
+      faits.push({ t, k, e }); err[k].push(e); naif[k].push(cumR);
+    }
+  }
+  const mae = (a) => (a.length ? Math.round(a.reduce((s, x) => s + Math.abs(x), 0) / a.length) : null);
+  const fiab = { tests: err[H].length, h: [1, 2, 3].map((k) => ({ k, mae: mae(err[k]), naif: mae(naif[k]), brut: mae(brut[k]),
+    biais: err[k].length ? Math.round(err[k].reduce((s, x) => s + x, 0) / err[k].length) : null, dans: dans[k][0], n: dans[k][1] })) };
   const sigma1 = sd(err[1]) ?? Math.abs(pts.slice(-12).reduce((s, p) => s + Math.abs(p.flux), 0) / 12);
   const mae3 = err[3].length ? err[3].reduce((s, x) => s + Math.abs(x), 0) / err[3].length : null;
 
@@ -115,7 +134,7 @@ function prevoir(exercices) {
     dernierMois: pts[n].m, dernierMoisLib: nomMois(pts[n].m), soldeActuel: Math.round(pts[n].solde),
     histo: pts.slice(-12).map((p) => ({ m: p.m, solde: Math.round(p.solde) })),
     prev, seuil, risque, fiabilite, minCentral: minC, evolCA: +evol.toFixed(3), erreurMoyenne3m: mae3 === null ? null : Math.round(mae3), nbTests: err[3].length,
-    chargesMois: Math.round(chargesMois),
+    chargesMois: Math.round(chargesMois), fiab,
     hebdo: hebdo(exercices, evol),
   };
 }

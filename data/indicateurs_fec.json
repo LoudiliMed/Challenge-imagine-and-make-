@@ -321,7 +321,20 @@
    "tauxMatiere": 0.403,
    "tauxMasseSalariale": 0.427,
    "tauxEbe": -0.16,
-   "etpEstimes": 0.9
+   "etpEstimes": 0.9,
+   "qualite": {
+    "lignes": 7694,
+    "ecritures": 1322,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2022-2023.txt",
@@ -644,7 +657,20 @@
    "tauxMatiere": 0.474,
    "tauxMasseSalariale": 0.299,
    "tauxEbe": -0.047,
-   "etpEstimes": 0.7
+   "etpEstimes": 0.7,
+   "qualite": {
+    "lignes": 3683,
+    "ecritures": 1675,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023-2024.txt",
@@ -971,7 +997,20 @@
    "tauxMatiere": 0.338,
    "tauxMasseSalariale": 0.382,
    "tauxEbe": 0.014,
-   "etpEstimes": 0.8
+   "etpEstimes": 0.8,
+   "qualite": {
+    "lignes": 3866,
+    "ecritures": 1780,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024-2025.txt",
@@ -1270,7 +1309,20 @@
    "tauxMatiere": 0.488,
    "tauxMasseSalariale": 0.065,
    "tauxEbe": 0.114,
-   "etpEstimes": 0.1
+   "etpEstimes": 0.1,
+   "qualite": {
+    "lignes": 3838,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 3838,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 3838,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000011": [
@@ -1587,7 +1639,20 @@
    "tauxMatiere": 0.144,
    "tauxMasseSalariale": 0.506,
    "tauxEbe": -0.065,
-   "etpEstimes": 2.2
+   "etpEstimes": 2.2,
+   "qualite": {
+    "lignes": 1362,
+    "ecritures": 503,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023-2024.txt",
@@ -1906,7 +1971,20 @@
    "tauxMatiere": 0.142,
    "tauxMasseSalariale": 0.679,
    "tauxEbe": -0.082,
-   "etpEstimes": 2.2
+   "etpEstimes": 2.2,
+   "qualite": {
+    "lignes": 1866,
+    "ecritures": 685,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024-2025.txt",
@@ -2217,7 +2295,20 @@
    "tauxMatiere": 0.083,
    "tauxMasseSalariale": 0.75,
    "tauxEbe": -0.069,
-   "etpEstimes": 1.2
+   "etpEstimes": 1.2,
+   "qualite": {
+    "lignes": 1074,
+    "ecritures": 389,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   }
  ],
  "000019": [
@@ -2538,7 +2629,20 @@
    "tauxMatiere": 0.405,
    "tauxMasseSalariale": 0.276,
    "tauxEbe": 0.172,
-   "etpEstimes": 2.5
+   "etpEstimes": 2.5,
+   "qualite": {
+    "lignes": 19750,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 19750,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -2857,7 +2961,20 @@
    "tauxMatiere": 0.444,
    "tauxMasseSalariale": 0.286,
    "tauxEbe": 0.019,
-   "etpEstimes": 2.9
+   "etpEstimes": 2.9,
+   "qualite": {
+    "lignes": 11585,
+    "ecritures": 4901,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -3180,7 +3297,20 @@
    "tauxMatiere": 0.413,
    "tauxMasseSalariale": 0.282,
    "tauxEbe": 0.026,
-   "etpEstimes": 2.6
+   "etpEstimes": 2.6,
+   "qualite": {
+    "lignes": 10749,
+    "ecritures": 4562,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -3503,7 +3633,20 @@
    "tauxMatiere": 0.389,
    "tauxMasseSalariale": 0.289,
    "tauxEbe": 0.021,
-   "etpEstimes": 2.7
+   "etpEstimes": 2.7,
+   "qualite": {
+    "lignes": 10828,
+    "ecritures": 4601,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -3800,7 +3943,20 @@
    "tauxMatiere": 0.396,
    "tauxMasseSalariale": 0.17,
    "tauxEbe": 0.221,
-   "etpEstimes": 1.4
+   "etpEstimes": 1.4,
+   "qualite": {
+    "lignes": 8238,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 8238,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 8238,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000044": [
@@ -4121,7 +4277,20 @@
    "tauxMatiere": 0.453,
    "tauxMasseSalariale": 0.038,
    "tauxEbe": 0.402,
-   "etpEstimes": 0.1
+   "etpEstimes": 0.1,
+   "qualite": {
+    "lignes": 6045,
+    "ecritures": 273,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -4165,7 +4334,20 @@
    "tauxMatiere": null,
    "tauxMasseSalariale": null,
    "tauxEbe": null,
-   "etpEstimes": 0.3
+   "etpEstimes": 0.3,
+   "qualite": {
+    "lignes": 60,
+    "ecritures": 6,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -4484,7 +4666,20 @@
    "tauxMatiere": 0.542,
    "tauxMasseSalariale": 0.124,
    "tauxEbe": 0.043,
-   "etpEstimes": 0.5
+   "etpEstimes": 0.5,
+   "qualite": {
+    "lignes": 1664,
+    "ecritures": 629,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -4807,7 +5002,20 @@
    "tauxMatiere": 0.47,
    "tauxMasseSalariale": 0.107,
    "tauxEbe": 0.167,
-   "etpEstimes": 0.6
+   "etpEstimes": 0.6,
+   "qualite": {
+    "lignes": 2156,
+    "ecritures": 819,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -5104,7 +5312,20 @@
    "tauxMatiere": 2.218,
    "tauxMasseSalariale": 0.083,
    "tauxEbe": -1.685,
-   "etpEstimes": 0.2
+   "etpEstimes": 0.2,
+   "qualite": {
+    "lignes": 1169,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 1169,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 1169,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000062": [
@@ -5285,7 +5506,20 @@
    "tauxMatiere": 0.291,
    "tauxMasseSalariale": 0.377,
    "tauxEbe": 0.079,
-   "etpEstimes": 2.6
+   "etpEstimes": 2.6,
+   "qualite": {
+    "lignes": 3146,
+    "ecritures": 1182,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2022-2023.txt",
@@ -5608,7 +5842,20 @@
    "tauxMatiere": 0.304,
    "tauxMasseSalariale": 0.473,
    "tauxEbe": -0.038,
-   "etpEstimes": 3
+   "etpEstimes": 3,
+   "qualite": {
+    "lignes": 6440,
+    "ecritures": 2596,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023-2024.txt",
@@ -5931,7 +6178,20 @@
    "tauxMatiere": 0.279,
    "tauxMasseSalariale": 0.489,
    "tauxEbe": -0.014,
-   "etpEstimes": 2.8
+   "etpEstimes": 2.8,
+   "qualite": {
+    "lignes": 6099,
+    "ecritures": 2431,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024-2025.txt",
@@ -6254,7 +6514,20 @@
    "tauxMatiere": 0.28,
    "tauxMasseSalariale": 0.449,
    "tauxEbe": -0.036,
-   "etpEstimes": 2.4
+   "etpEstimes": 2.4,
+   "qualite": {
+    "lignes": 6906,
+    "ecritures": 2691,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   }
  ],
  "000064": [
@@ -6579,7 +6852,20 @@
    "tauxMatiere": 0.45,
    "tauxMasseSalariale": 0.632,
    "tauxEbe": 0.563,
-   "etpEstimes": 1.9
+   "etpEstimes": 1.9,
+   "qualite": {
+    "lignes": 21289,
+    "ecritures": 2856,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -6898,7 +7184,20 @@
    "tauxMatiere": 0.466,
    "tauxMasseSalariale": 0.418,
    "tauxEbe": 0.098,
-   "etpEstimes": 3.9
+   "etpEstimes": 3.9,
+   "qualite": {
+    "lignes": 6155,
+    "ecritures": 2584,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -7217,7 +7516,20 @@
    "tauxMatiere": 0.405,
    "tauxMasseSalariale": 0.42,
    "tauxEbe": 0.106,
-   "etpEstimes": 4.9
+   "etpEstimes": 4.9,
+   "qualite": {
+    "lignes": 36334,
+    "ecritures": 15480,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -7540,7 +7852,20 @@
    "tauxMatiere": 0.373,
    "tauxMasseSalariale": 0.474,
    "tauxEbe": 0.085,
-   "etpEstimes": 5.3
+   "etpEstimes": 5.3,
+   "qualite": {
+    "lignes": 9066,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 9066,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 9066,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -7843,7 +8168,20 @@
    "tauxMatiere": 0.296,
    "tauxMasseSalariale": 0.363,
    "tauxEbe": 0.276,
-   "etpEstimes": 3.6
+   "etpEstimes": 3.6,
+   "qualite": {
+    "lignes": 8332,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 8332,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 8332,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000068": [
@@ -8164,7 +8502,20 @@
    "tauxMatiere": 0.549,
    "tauxMasseSalariale": 0.468,
    "tauxEbe": 0.286,
-   "etpEstimes": 1.6
+   "etpEstimes": 1.6,
+   "qualite": {
+    "lignes": 10494,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 10494,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -8487,7 +8838,20 @@
    "tauxMatiere": 0.443,
    "tauxMasseSalariale": 0.346,
    "tauxEbe": 0.022,
-   "etpEstimes": 1.8
+   "etpEstimes": 1.8,
+   "qualite": {
+    "lignes": 4809,
+    "ecritures": 2039,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -8806,7 +9170,20 @@
    "tauxMatiere": 0.452,
    "tauxMasseSalariale": 0.232,
    "tauxEbe": 0.109,
-   "etpEstimes": 1.1
+   "etpEstimes": 1.1,
+   "qualite": {
+    "lignes": 5091,
+    "ecritures": 2146,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -9129,7 +9506,20 @@
    "tauxMatiere": 0.383,
    "tauxMasseSalariale": 0.28,
    "tauxEbe": 0.12,
-   "etpEstimes": 1.7
+   "etpEstimes": 1.7,
+   "qualite": {
+    "lignes": 5589,
+    "ecritures": 2370,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -9426,7 +9816,20 @@
    "tauxMatiere": 0.373,
    "tauxMasseSalariale": 0.254,
    "tauxEbe": 0.187,
-   "etpEstimes": 1.6
+   "etpEstimes": 1.6,
+   "qualite": {
+    "lignes": 5092,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 5092,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 5092,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000077": [
@@ -9751,7 +10154,20 @@
    "tauxMatiere": 0.401,
    "tauxMasseSalariale": 0.457,
    "tauxEbe": 0.497,
-   "etpEstimes": 1.9
+   "etpEstimes": 1.9,
+   "qualite": {
+    "lignes": 6691,
+    "ecritures": 357,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -10074,7 +10490,20 @@
    "tauxMatiere": 0.383,
    "tauxMasseSalariale": 0.517,
    "tauxEbe": 0.015,
-   "etpEstimes": 3.7
+   "etpEstimes": 3.7,
+   "qualite": {
+    "lignes": 8600,
+    "ecritures": 1978,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -10397,7 +10826,20 @@
    "tauxMatiere": 0.314,
    "tauxMasseSalariale": 0.47,
    "tauxEbe": 0.137,
-   "etpEstimes": 4.2
+   "etpEstimes": 4.2,
+   "qualite": {
+    "lignes": 8048,
+    "ecritures": 2964,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -10720,7 +11162,20 @@
    "tauxMatiere": 0.365,
    "tauxMasseSalariale": 0.479,
    "tauxEbe": 0.04,
-   "etpEstimes": 4.2
+   "etpEstimes": 4.2,
+   "qualite": {
+    "lignes": 7846,
+    "ecritures": 2717,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -11017,7 +11472,20 @@
    "tauxMatiere": 0.378,
    "tauxMasseSalariale": 0.411,
    "tauxEbe": 0.052,
-   "etpEstimes": 2.7
+   "etpEstimes": 2.7,
+   "qualite": {
+    "lignes": 5341,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 5341,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 5341,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000093": [
@@ -11342,7 +11810,20 @@
    "tauxMatiere": 0.332,
    "tauxMasseSalariale": 0.529,
    "tauxEbe": 0.005,
-   "etpEstimes": 11
+   "etpEstimes": 11,
+   "qualite": {
+    "lignes": 7346,
+    "ecritures": 2586,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -11665,7 +12146,20 @@
    "tauxMatiere": 0.318,
    "tauxMasseSalariale": 0.533,
    "tauxEbe": 0.025,
-   "etpEstimes": 13.8
+   "etpEstimes": 13.8,
+   "qualite": {
+    "lignes": 11377,
+    "ecritures": 3902,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -11988,7 +12482,20 @@
    "tauxMatiere": 0.297,
    "tauxMasseSalariale": 0.474,
    "tauxEbe": 0.105,
-   "etpEstimes": 13.5
+   "etpEstimes": 13.5,
+   "qualite": {
+    "lignes": 11097,
+    "ecritures": 4008,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -12285,7 +12792,20 @@
    "tauxMatiere": 0.111,
    "tauxMasseSalariale": 0.837,
    "tauxEbe": -0.067,
-   "etpEstimes": 15.6
+   "etpEstimes": 15.6,
+   "qualite": {
+    "lignes": 8290,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 8290,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 8290,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000111": [
@@ -12606,7 +13126,20 @@
    "tauxMatiere": 0.529,
    "tauxMasseSalariale": 0.284,
    "tauxEbe": 0.557,
-   "etpEstimes": 0.5
+   "etpEstimes": 0.5,
+   "qualite": {
+    "lignes": 5538,
+    "ecritures": 1231,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2021-2022.txt",
@@ -12929,7 +13462,20 @@
    "tauxMatiere": 0.585,
    "tauxMasseSalariale": 0.365,
    "tauxEbe": -0.094,
-   "etpEstimes": 1.1
+   "etpEstimes": 1.1,
+   "qualite": {
+    "lignes": 2974,
+    "ecritures": 1259,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2022-2023.txt",
@@ -13252,7 +13798,20 @@
    "tauxMatiere": 0.555,
    "tauxMasseSalariale": 0.235,
    "tauxEbe": -0.05,
-   "etpEstimes": 1.2
+   "etpEstimes": 1.2,
+   "qualite": {
+    "lignes": 3701,
+    "ecritures": 1545,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023-2024.txt",
@@ -13575,7 +14134,20 @@
    "tauxMatiere": 0.5,
    "tauxMasseSalariale": 0.213,
    "tauxEbe": 0.084,
-   "etpEstimes": 1.1
+   "etpEstimes": 1.1,
+   "qualite": {
+    "lignes": 3513,
+    "ecritures": 1484,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024-2025.txt",
@@ -13898,7 +14470,20 @@
    "tauxMatiere": 2.009,
    "tauxMasseSalariale": -0.079,
    "tauxEbe": -3.078,
-   "etpEstimes": -0.1
+   "etpEstimes": -0.1,
+   "qualite": {
+    "lignes": 3191,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 3191,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 3191,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000162": [
@@ -14223,7 +14808,20 @@
    "tauxMatiere": 0.253,
    "tauxMasseSalariale": 0.645,
    "tauxEbe": -0.245,
-   "etpEstimes": 1.9
+   "etpEstimes": 1.9,
+   "qualite": {
+    "lignes": 4739,
+    "ecritures": 1635,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -14546,7 +15144,20 @@
    "tauxMatiere": 0.276,
    "tauxMasseSalariale": 0.388,
    "tauxEbe": -0.015,
-   "etpEstimes": 1.4
+   "etpEstimes": 1.4,
+   "qualite": {
+    "lignes": 3329,
+    "ecritures": 1247,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -14869,7 +15480,20 @@
    "tauxMatiere": 0.258,
    "tauxMasseSalariale": 0.483,
    "tauxEbe": -0.005,
-   "etpEstimes": 2
+   "etpEstimes": 2,
+   "qualite": {
+    "lignes": 4272,
+    "ecritures": 1566,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   }
  ],
  "000170": [
@@ -15194,7 +15818,20 @@
    "tauxMatiere": 0.892,
    "tauxMasseSalariale": 0.258,
    "tauxEbe": 0.728,
-   "etpEstimes": 0.2
+   "etpEstimes": 0.2,
+   "qualite": {
+    "lignes": 4719,
+    "ecritures": 1489,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 21-22.txt",
@@ -15517,7 +16154,20 @@
    "tauxMatiere": 0.51,
    "tauxMasseSalariale": 0.287,
    "tauxEbe": -0.123,
-   "etpEstimes": 0.5
+   "etpEstimes": 0.5,
+   "qualite": {
+    "lignes": 8327,
+    "ecritures": 3186,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 22-23.txt",
@@ -15840,7 +16490,20 @@
    "tauxMatiere": 0.577,
    "tauxMasseSalariale": 0.111,
    "tauxEbe": -0.313,
-   "etpEstimes": 0.2
+   "etpEstimes": 0.2,
+   "qualite": {
+    "lignes": 2867,
+    "ecritures": 1133,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 23-24.txt",
@@ -16167,7 +16830,20 @@
    "tauxMatiere": 0.541,
    "tauxMasseSalariale": 0,
    "tauxEbe": 0.072,
-   "etpEstimes": 0
+   "etpEstimes": 0,
+   "qualite": {
+    "lignes": 4619,
+    "ecritures": 2010,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 24-25.txt",
@@ -16490,7 +17166,20 @@
    "tauxMatiere": null,
    "tauxMasseSalariale": null,
    "tauxEbe": null,
-   "etpEstimes": 0
+   "etpEstimes": 0,
+   "qualite": {
+    "lignes": 3532,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 3532,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 3532,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000188": [
@@ -16815,7 +17504,20 @@
    "tauxMatiere": 0.669,
    "tauxMasseSalariale": 0.271,
    "tauxEbe": 0.011,
-   "etpEstimes": 2.1
+   "etpEstimes": 2.1,
+   "qualite": {
+    "lignes": 17872,
+    "ecritures": 2256,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2022-2023.txt",
@@ -17138,7 +17840,20 @@
    "tauxMatiere": 0.58,
    "tauxMasseSalariale": 0.172,
    "tauxEbe": 0.164,
-   "etpEstimes": 1.4
+   "etpEstimes": 1.4,
+   "qualite": {
+    "lignes": 7241,
+    "ecritures": 3075,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023-2024.txt",
@@ -17465,7 +18180,20 @@
    "tauxMatiere": 0.61,
    "tauxMasseSalariale": 0.333,
    "tauxEbe": -0.07,
-   "etpEstimes": 1.8
+   "etpEstimes": 1.8,
+   "qualite": {
+    "lignes": 6205,
+    "ecritures": 2627,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024-2025.txt",
@@ -17788,7 +18516,20 @@
    "tauxMatiere": 0.8,
    "tauxMasseSalariale": 0.308,
    "tauxEbe": -0.257,
-   "etpEstimes": 1.4
+   "etpEstimes": 1.4,
+   "qualite": {
+    "lignes": 7038,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 7038,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 7038,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000191": [
@@ -18113,7 +18854,20 @@
    "tauxMatiere": 0.749,
    "tauxMasseSalariale": 0.339,
    "tauxEbe": 0.114,
-   "etpEstimes": 1
+   "etpEstimes": 1,
+   "qualite": {
+    "lignes": 8971,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 8971,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 21-22.txt",
@@ -18436,7 +19190,20 @@
    "tauxMatiere": 0.48,
    "tauxMasseSalariale": 0.433,
    "tauxEbe": -0.232,
-   "etpEstimes": 1.3
+   "etpEstimes": 1.3,
+   "qualite": {
+    "lignes": 4454,
+    "ecritures": 507,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 22-23.txt",
@@ -18759,7 +19526,20 @@
    "tauxMatiere": 0.644,
    "tauxMasseSalariale": 0.163,
    "tauxEbe": 0.003,
-   "etpEstimes": 1.4
+   "etpEstimes": 1.4,
+   "qualite": {
+    "lignes": 7556,
+    "ecritures": 2952,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 23-24.txt",
@@ -19086,7 +19866,20 @@
    "tauxMatiere": 0.468,
    "tauxMasseSalariale": 0.243,
    "tauxEbe": 0.006,
-   "etpEstimes": 4.7
+   "etpEstimes": 4.7,
+   "qualite": {
+    "lignes": 9629,
+    "ecritures": 3801,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 24-25.txt",
@@ -19409,7 +20202,20 @@
    "tauxMatiere": 0.525,
    "tauxMasseSalariale": 0.278,
    "tauxEbe": 0.016,
-   "etpEstimes": 7.3
+   "etpEstimes": 7.3,
+   "qualite": {
+    "lignes": 8935,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 8935,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 8935,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000200": [
@@ -19734,7 +20540,20 @@
    "tauxMatiere": 0.438,
    "tauxMasseSalariale": 0.492,
    "tauxEbe": -0.076,
-   "etpEstimes": 6.6
+   "etpEstimes": 6.6,
+   "qualite": {
+    "lignes": 6424,
+    "ecritures": 2556,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -20057,7 +20876,20 @@
    "tauxMatiere": 0.492,
    "tauxMasseSalariale": 0.376,
    "tauxEbe": 0.004,
-   "etpEstimes": 6.5
+   "etpEstimes": 6.5,
+   "qualite": {
+    "lignes": 13506,
+    "ecritures": 4884,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -20380,7 +21212,20 @@
    "tauxMatiere": 0.48,
    "tauxMasseSalariale": 0.393,
    "tauxEbe": -0.036,
-   "etpEstimes": 5.6
+   "etpEstimes": 5.6,
+   "qualite": {
+    "lignes": 9814,
+    "ecritures": 3502,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -20677,7 +21522,20 @@
    "tauxMatiere": 0.65,
    "tauxMasseSalariale": 0.243,
    "tauxEbe": -0.062,
-   "etpEstimes": 0.9
+   "etpEstimes": 0.9,
+   "qualite": {
+    "lignes": 4120,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 4120,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 4120,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000221": [
@@ -21002,7 +21860,20 @@
    "tauxMatiere": 0.59,
    "tauxMasseSalariale": 0.364,
    "tauxEbe": -0.096,
-   "etpEstimes": 3
+   "etpEstimes": 3,
+   "qualite": {
+    "lignes": 9310,
+    "ecritures": 2234,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 9310,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -21325,7 +22196,20 @@
    "tauxMatiere": 0.521,
    "tauxMasseSalariale": 0.197,
    "tauxEbe": 0.103,
-   "etpEstimes": 1.4
+   "etpEstimes": 1.4,
+   "qualite": {
+    "lignes": 9593,
+    "ecritures": 1539,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 9593,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -21644,7 +22528,20 @@
    "tauxMatiere": 0.59,
    "tauxMasseSalariale": 0.22,
    "tauxEbe": -0.032,
-   "etpEstimes": 1.5
+   "etpEstimes": 1.5,
+   "qualite": {
+    "lignes": 8633,
+    "ecritures": 2456,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 8633,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -21967,7 +22864,20 @@
    "tauxMatiere": 0.457,
    "tauxMasseSalariale": 0.3,
    "tauxEbe": 0.063,
-   "etpEstimes": 1.7
+   "etpEstimes": 1.7,
+   "qualite": {
+    "lignes": 8389,
+    "ecritures": 2311,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 8389,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000225": [
@@ -22208,7 +23118,20 @@
    "tauxMatiere": 0.448,
    "tauxMasseSalariale": 0.113,
    "tauxEbe": -0.026,
-   "etpEstimes": 0.2
+   "etpEstimes": 0.2,
+   "qualite": {
+    "lignes": 2046,
+    "ecritures": 807,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 22-23.txt",
@@ -22527,7 +23450,20 @@
    "tauxMatiere": 0.363,
    "tauxMasseSalariale": 0.279,
    "tauxEbe": 0.027,
-   "etpEstimes": 0.9
+   "etpEstimes": 0.9,
+   "qualite": {
+    "lignes": 6049,
+    "ecritures": 2350,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 23-24.txt",
@@ -22850,7 +23786,20 @@
    "tauxMatiere": 0.413,
    "tauxMasseSalariale": 0.342,
    "tauxEbe": 0.024,
-   "etpEstimes": 2.1
+   "etpEstimes": 2.1,
+   "qualite": {
+    "lignes": 6447,
+    "ecritures": 2563,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 24-25.txt",
@@ -23173,7 +24122,20 @@
    "tauxMatiere": 0.49,
    "tauxMasseSalariale": 0.351,
    "tauxEbe": 0.063,
-   "etpEstimes": 3.8
+   "etpEstimes": 3.8,
+   "qualite": {
+    "lignes": 7106,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 7106,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 7106,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000251": [
@@ -23498,7 +24460,20 @@
    "tauxMatiere": 0.268,
    "tauxMasseSalariale": 0.731,
    "tauxEbe": -0.532,
-   "etpEstimes": 1
+   "etpEstimes": 1,
+   "qualite": {
+    "lignes": 1793,
+    "ecritures": 679,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -23795,7 +24770,20 @@
    "tauxMatiere": 0.241,
    "tauxMasseSalariale": 0.176,
    "tauxEbe": 0.35,
-   "etpEstimes": 0.2
+   "etpEstimes": 0.2,
+   "qualite": {
+    "lignes": 2331,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 2331,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 2331,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000271": [
@@ -24120,7 +25108,20 @@
    "tauxMatiere": 0.482,
    "tauxMasseSalariale": 0.202,
    "tauxEbe": 0.083,
-   "etpEstimes": 1.6
+   "etpEstimes": 1.6,
+   "qualite": {
+    "lignes": 8409,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 8409,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 8409,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "000299": [
@@ -24407,7 +25408,20 @@
    "tauxMatiere": 0.6,
    "tauxMasseSalariale": 0.089,
    "tauxEbe": 0.066,
-   "etpEstimes": 0.4
+   "etpEstimes": 0.4,
+   "qualite": {
+    "lignes": 5166,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 5166,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2023-2024.txt",
@@ -24730,7 +25744,20 @@
    "tauxMatiere": 0.552,
    "tauxMasseSalariale": 0.216,
    "tauxEbe": 0.026,
-   "etpEstimes": 1.8
+   "etpEstimes": 1.8,
+   "qualite": {
+    "lignes": 7708,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 7708,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 24-25.txt",
@@ -25053,7 +26080,20 @@
    "tauxMatiere": 0.477,
    "tauxMasseSalariale": 0.238,
    "tauxEbe": 0.08,
-   "etpEstimes": 4.1
+   "etpEstimes": 4.1,
+   "qualite": {
+    "lignes": 7995,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 7995,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 7995,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "017313": [
@@ -25104,7 +26144,20 @@
    "tauxMatiere": 0.399,
    "tauxMasseSalariale": 0.433,
    "tauxEbe": -0.017,
-   "etpEstimes": 4.4
+   "etpEstimes": 4.4,
+   "qualite": {
+    "lignes": 177,
+    "ecritures": 28,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 177,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2017.txt",
@@ -25179,7 +26232,29 @@
    "tauxMatiere": 0.336,
    "tauxMasseSalariale": 0.413,
    "tauxEbe": 0.054,
-   "etpEstimes": 4.1
+   "etpEstimes": 4.1,
+   "qualite": {
+    "lignes": 141,
+    "ecritures": 14,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [
+     "201702",
+     "201703",
+     "201704",
+     "201706",
+     "201707",
+     "201708",
+     "201709",
+     "201711"
+    ],
+    "nonValidees": 141,
+    "montantsAnormaux": 0,
+    "verdict": "à vérifier"
+   }
   },
   {
    "fichier": "FEC 2019.txt",
@@ -25228,7 +26303,20 @@
    "tauxMatiere": 0.463,
    "tauxMasseSalariale": 0.346,
    "tauxEbe": 0.016,
-   "etpEstimes": 3.8
+   "etpEstimes": 3.8,
+   "qualite": {
+    "lignes": 133,
+    "ecritures": 6,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 133,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2020.txt",
@@ -25551,7 +26639,20 @@
    "tauxMatiere": 0.655,
    "tauxMasseSalariale": 0.553,
    "tauxEbe": -0.221,
-   "etpEstimes": 2.7
+   "etpEstimes": 2.7,
+   "qualite": {
+    "lignes": 4865,
+    "ecritures": 1776,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 4865,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2021.txt",
@@ -25874,7 +26975,20 @@
    "tauxMatiere": 0.436,
    "tauxMasseSalariale": 0.445,
    "tauxEbe": 0.121,
-   "etpEstimes": 3.7
+   "etpEstimes": 3.7,
+   "qualite": {
+    "lignes": 6534,
+    "ecritures": 2028,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 6534,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -26197,7 +27311,20 @@
    "tauxMatiere": 0.416,
    "tauxMasseSalariale": 0.384,
    "tauxEbe": 0.02,
-   "etpEstimes": 4.6
+   "etpEstimes": 4.6,
+   "qualite": {
+    "lignes": 7737,
+    "ecritures": 2204,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 7737,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -26516,7 +27643,20 @@
    "tauxMatiere": 0.452,
    "tauxMasseSalariale": 0.393,
    "tauxEbe": -0.043,
-   "etpEstimes": 4.7
+   "etpEstimes": 4.7,
+   "qualite": {
+    "lignes": 8122,
+    "ecritures": 2015,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 8122,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -26839,7 +27979,20 @@
    "tauxMatiere": 0.404,
    "tauxMasseSalariale": 0.464,
    "tauxEbe": -0.052,
-   "etpEstimes": 5.1
+   "etpEstimes": 5.1,
+   "qualite": {
+    "lignes": 8692,
+    "ecritures": 1861,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -27114,7 +28267,20 @@
    "tauxMatiere": 0.353,
    "tauxMasseSalariale": 0.292,
    "tauxEbe": 0.253,
-   "etpEstimes": 3
+   "etpEstimes": 3,
+   "qualite": {
+    "lignes": 7444,
+    "ecritures": 1366,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 7444,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "017463": [
@@ -27439,7 +28605,20 @@
    "tauxMatiere": 0.303,
    "tauxMasseSalariale": 0.257,
    "tauxEbe": 0.192,
-   "etpEstimes": 7.5
+   "etpEstimes": 7.5,
+   "qualite": {
+    "lignes": 7247,
+    "ecritures": 1382,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 7247,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2021.txt",
@@ -27762,7 +28941,20 @@
    "tauxMatiere": 0.317,
    "tauxMasseSalariale": 0.232,
    "tauxEbe": 0.307,
-   "etpEstimes": 7.4
+   "etpEstimes": 7.4,
+   "qualite": {
+    "lignes": 9089,
+    "ecritures": 1505,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 9089,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -28085,7 +29277,20 @@
    "tauxMatiere": 0.306,
    "tauxMasseSalariale": 0.26,
    "tauxEbe": 0.24,
-   "etpEstimes": 12.8
+   "etpEstimes": 12.8,
+   "qualite": {
+    "lignes": 13299,
+    "ecritures": 2043,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 13299,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -28408,7 +29613,20 @@
    "tauxMatiere": 0.302,
    "tauxMasseSalariale": 0.263,
    "tauxEbe": 0.266,
-   "etpEstimes": 14.7
+   "etpEstimes": 14.7,
+   "qualite": {
+    "lignes": 28278,
+    "ecritures": 2517,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 28278,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -28731,7 +29949,20 @@
    "tauxMatiere": 0.276,
    "tauxMasseSalariale": 0.277,
    "tauxEbe": 0.263,
-   "etpEstimes": 15.1
+   "etpEstimes": 15.1,
+   "qualite": {
+    "lignes": 19792,
+    "ecritures": 4616,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 19792,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -29006,7 +30237,20 @@
    "tauxMatiere": 0.286,
    "tauxMasseSalariale": 0.26,
    "tauxEbe": 0.246,
-   "etpEstimes": 9.7
+   "etpEstimes": 9.7,
+   "qualite": {
+    "lignes": 16613,
+    "ecritures": 3600,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 16613,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "018292": [
@@ -29057,7 +30301,20 @@
    "tauxMatiere": 0.463,
    "tauxMasseSalariale": 0.227,
    "tauxEbe": 0.235,
-   "etpEstimes": 49.1
+   "etpEstimes": 49.1,
+   "qualite": {
+    "lignes": 160,
+    "ecritures": 3,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 160,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2017.txt",
@@ -29106,7 +30363,20 @@
    "tauxMatiere": 0.498,
    "tauxMasseSalariale": 0.225,
    "tauxEbe": 0.185,
-   "etpEstimes": 47.5
+   "etpEstimes": 47.5,
+   "qualite": {
+    "lignes": 163,
+    "ecritures": 3,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 163,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2018.txt",
@@ -29155,7 +30425,20 @@
    "tauxMatiere": 0.505,
    "tauxMasseSalariale": 0.223,
    "tauxEbe": 0.179,
-   "etpEstimes": 41.4
+   "etpEstimes": 41.4,
+   "qualite": {
+    "lignes": 147,
+    "ecritures": 3,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 147,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2019.txt",
@@ -29204,7 +30487,20 @@
    "tauxMatiere": 0.513,
    "tauxMasseSalariale": 0.242,
    "tauxEbe": 0.151,
-   "etpEstimes": 46.9
+   "etpEstimes": 46.9,
+   "qualite": {
+    "lignes": 159,
+    "ecritures": 7,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 159,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2020.txt",
@@ -29253,7 +30549,20 @@
    "tauxMatiere": 0.51,
    "tauxMasseSalariale": 0.305,
    "tauxEbe": 0.083,
-   "etpEstimes": 45.7
+   "etpEstimes": 45.7,
+   "qualite": {
+    "lignes": 152,
+    "ecritures": 6,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 152,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2021.txt",
@@ -29302,7 +30611,20 @@
    "tauxMatiere": 0.456,
    "tauxMasseSalariale": 0.244,
    "tauxEbe": 0.213,
-   "etpEstimes": 48
+   "etpEstimes": 48,
+   "qualite": {
+    "lignes": 165,
+    "ecritures": 6,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 165,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -29351,7 +30673,20 @@
    "tauxMatiere": 0.534,
    "tauxMasseSalariale": 0.225,
    "tauxEbe": 0.154,
-   "etpEstimes": 49.5
+   "etpEstimes": 49.5,
+   "qualite": {
+    "lignes": 160,
+    "ecritures": 4,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 160,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -29400,7 +30735,20 @@
    "tauxMatiere": 0.574,
    "tauxMasseSalariale": 0.215,
    "tauxEbe": 0.117,
-   "etpEstimes": 52.3
+   "etpEstimes": 52.3,
+   "qualite": {
+    "lignes": 159,
+    "ecritures": 4,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 159,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -29449,7 +30797,20 @@
    "tauxMatiere": 0.571,
    "tauxMasseSalariale": 0.226,
    "tauxEbe": 0.138,
-   "etpEstimes": 56.1
+   "etpEstimes": 56.1,
+   "qualite": {
+    "lignes": 174,
+    "ecritures": 7,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 174,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -29498,7 +30859,20 @@
    "tauxMatiere": 0.556,
    "tauxMasseSalariale": 0.23,
    "tauxEbe": 0.125,
-   "etpEstimes": 62.5
+   "etpEstimes": 62.5,
+   "qualite": {
+    "lignes": 165,
+    "ecritures": 4,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 165,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "018302": [
@@ -29807,7 +31181,20 @@
    "tauxMatiere": 0.249,
    "tauxMasseSalariale": 0.319,
    "tauxEbe": 0.037,
-   "etpEstimes": 1.4
+   "etpEstimes": 1.4,
+   "qualite": {
+    "lignes": 1715,
+    "ecritures": 411,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 1715,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2021.txt",
@@ -30122,7 +31509,20 @@
    "tauxMatiere": 0.348,
    "tauxMasseSalariale": 0.408,
    "tauxEbe": -0.043,
-   "etpEstimes": 3.8
+   "etpEstimes": 3.8,
+   "qualite": {
+    "lignes": 3869,
+    "ecritures": 655,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 3869,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -30445,7 +31845,20 @@
    "tauxMatiere": 0.4,
    "tauxMasseSalariale": 0.372,
    "tauxEbe": -0.029,
-   "etpEstimes": 4.1
+   "etpEstimes": 4.1,
+   "qualite": {
+    "lignes": 4696,
+    "ecritures": 1140,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 4696,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -30764,7 +32177,20 @@
    "tauxMatiere": 0.365,
    "tauxMasseSalariale": 0.42,
    "tauxEbe": -0.054,
-   "etpEstimes": 4.4
+   "etpEstimes": 4.4,
+   "qualite": {
+    "lignes": 5027,
+    "ecritures": 1726,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 5027,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -31087,7 +32513,20 @@
    "tauxMatiere": 0.343,
    "tauxMasseSalariale": 0.375,
    "tauxEbe": 0.045,
-   "etpEstimes": 4.9
+   "etpEstimes": 4.9,
+   "qualite": {
+    "lignes": 5919,
+    "ecritures": 2013,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 5919,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "018403": [
@@ -31138,7 +32577,20 @@
    "tauxMatiere": 0.309,
    "tauxMasseSalariale": 0.578,
    "tauxEbe": 0.027,
-   "etpEstimes": 17.2
+   "etpEstimes": 17.2,
+   "qualite": {
+    "lignes": 98,
+    "ecritures": 2,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 98,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2017.txt",
@@ -31187,7 +32639,20 @@
    "tauxMatiere": 0.382,
    "tauxMasseSalariale": 0.561,
    "tauxEbe": -0.005,
-   "etpEstimes": 13
+   "etpEstimes": 13,
+   "qualite": {
+    "lignes": 90,
+    "ecritures": 1,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 90,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2018.txt",
@@ -31236,7 +32701,20 @@
    "tauxMatiere": 0.465,
    "tauxMasseSalariale": 0.487,
    "tauxEbe": -0.011,
-   "etpEstimes": 7.5
+   "etpEstimes": 7.5,
+   "qualite": {
+    "lignes": 82,
+    "ecritures": 4,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 82,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2019.txt",
@@ -31285,7 +32763,20 @@
    "tauxMatiere": 0.483,
    "tauxMasseSalariale": 0.482,
    "tauxEbe": -0.013,
-   "etpEstimes": 7.3
+   "etpEstimes": 7.3,
+   "qualite": {
+    "lignes": 72,
+    "ecritures": 1,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 72,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2020.txt",
@@ -31334,7 +32825,20 @@
    "tauxMatiere": 0.426,
    "tauxMasseSalariale": 0.498,
    "tauxEbe": -0.001,
-   "etpEstimes": 5.7
+   "etpEstimes": 5.7,
+   "qualite": {
+    "lignes": 79,
+    "ecritures": 3,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 79,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2021.txt",
@@ -31383,7 +32887,20 @@
    "tauxMatiere": 0.424,
    "tauxMasseSalariale": 0.403,
    "tauxEbe": 0.13,
-   "etpEstimes": 6.7
+   "etpEstimes": 6.7,
+   "qualite": {
+    "lignes": 73,
+    "ecritures": 3,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 73,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -31432,7 +32949,20 @@
    "tauxMatiere": 0.449,
    "tauxMasseSalariale": 0.445,
    "tauxEbe": 0.033,
-   "etpEstimes": 3.9
+   "etpEstimes": 3.9,
+   "qualite": {
+    "lignes": 67,
+    "ecritures": 3,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 67,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -31481,7 +33011,20 @@
    "tauxMatiere": 0.452,
    "tauxMasseSalariale": 0.479,
    "tauxEbe": -0.044,
-   "etpEstimes": 4.3
+   "etpEstimes": 4.3,
+   "qualite": {
+    "lignes": 60,
+    "ecritures": 1,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 60,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -31530,7 +33073,20 @@
    "tauxMatiere": 0.519,
    "tauxMasseSalariale": 0.348,
    "tauxEbe": 0.077,
-   "etpEstimes": 3.1
+   "etpEstimes": 3.1,
+   "qualite": {
+    "lignes": 57,
+    "ecritures": 2,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 57,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -31579,7 +33135,20 @@
    "tauxMatiere": 0.533,
    "tauxMasseSalariale": 0.211,
    "tauxEbe": 0.184,
-   "etpEstimes": 2
+   "etpEstimes": 2,
+   "qualite": {
+    "lignes": 49,
+    "ecritures": 2,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 49,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "040621": [
@@ -32032,7 +33601,20 @@
    "tauxMatiere": 0.482,
    "tauxMasseSalariale": 0.337,
    "tauxEbe": -0.025,
-   "etpEstimes": 4
+   "etpEstimes": 4,
+   "qualite": {
+    "lignes": 10291,
+    "ecritures": 3026,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 10291,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -32355,7 +33937,20 @@
    "tauxMatiere": 0.378,
    "tauxMasseSalariale": 0.43,
    "tauxEbe": -0.072,
-   "etpEstimes": 8.6
+   "etpEstimes": 8.6,
+   "qualite": {
+    "lignes": 12119,
+    "ecritures": 3558,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 12119,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -32678,7 +34273,20 @@
    "tauxMatiere": 0.355,
    "tauxMasseSalariale": 0.325,
    "tauxEbe": 0.012,
-   "etpEstimes": 4.4
+   "etpEstimes": 4.4,
+   "qualite": {
+    "lignes": 15221,
+    "ecritures": 3180,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 15221,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -32919,7 +34527,20 @@
    "tauxMatiere": 0.424,
    "tauxMasseSalariale": 0.177,
    "tauxEbe": -0.05,
-   "etpEstimes": 0.5
+   "etpEstimes": 0.5,
+   "qualite": {
+    "lignes": 9219,
+    "ecritures": 834,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 9219,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "040647": [
@@ -33244,7 +34865,20 @@
    "tauxMatiere": 0.493,
    "tauxMasseSalariale": 0.162,
    "tauxEbe": 0.143,
-   "etpEstimes": 2
+   "etpEstimes": 2,
+   "qualite": {
+    "lignes": 9563,
+    "ecritures": 4104,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 9563,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2020.txt",
@@ -33567,7 +35201,20 @@
    "tauxMatiere": 0.571,
    "tauxMasseSalariale": 0.159,
    "tauxEbe": 0.258,
-   "etpEstimes": 0.8
+   "etpEstimes": 0.8,
+   "qualite": {
+    "lignes": 6552,
+    "ecritures": 2452,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 6552,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2021.txt",
@@ -33890,7 +35537,20 @@
    "tauxMatiere": 0.509,
    "tauxMasseSalariale": 0.13,
    "tauxEbe": 0.268,
-   "etpEstimes": 1.5
+   "etpEstimes": 1.5,
+   "qualite": {
+    "lignes": 9378,
+    "ecritures": 3446,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 9378,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -34213,7 +35873,20 @@
    "tauxMatiere": 0.433,
    "tauxMasseSalariale": 0.186,
    "tauxEbe": 0.205,
-   "etpEstimes": 3.6
+   "etpEstimes": 3.6,
+   "qualite": {
+    "lignes": 14559,
+    "ecritures": 4281,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 14559,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -34536,7 +36209,20 @@
    "tauxMatiere": 0.389,
    "tauxMasseSalariale": 0.308,
    "tauxEbe": 0.153,
-   "etpEstimes": 9.7
+   "etpEstimes": 9.7,
+   "qualite": {
+    "lignes": 17388,
+    "ecritures": 4508,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 17388,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -34859,7 +36545,20 @@
    "tauxMatiere": 0.412,
    "tauxMasseSalariale": 0.277,
    "tauxEbe": 0.19,
-   "etpEstimes": 12.8
+   "etpEstimes": 12.8,
+   "qualite": {
+    "lignes": 20902,
+    "ecritures": 4988,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 20902,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "040694": [
@@ -35162,7 +36861,20 @@
    "tauxMatiere": 0.3,
    "tauxMasseSalariale": 0.367,
    "tauxEbe": 0.14,
-   "etpEstimes": 16.5
+   "etpEstimes": 16.5,
+   "qualite": {
+    "lignes": 19674,
+    "ecritures": 5335,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 19674,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2022.txt",
@@ -35485,7 +37197,20 @@
    "tauxMatiere": 0.271,
    "tauxMasseSalariale": 0.385,
    "tauxEbe": 0.13,
-   "etpEstimes": 31.7
+   "etpEstimes": 31.7,
+   "qualite": {
+    "lignes": 37088,
+    "ecritures": 9383,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 37088,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2023.txt",
@@ -35808,7 +37533,20 @@
    "tauxMatiere": 0.277,
    "tauxMasseSalariale": 0.367,
    "tauxEbe": 0.136,
-   "etpEstimes": 31.9
+   "etpEstimes": 31.9,
+   "qualite": {
+    "lignes": 44191,
+    "ecritures": 9002,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 44191,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -36131,7 +37869,20 @@
    "tauxMatiere": 0.274,
    "tauxMasseSalariale": 0.38,
    "tauxEbe": 0.118,
-   "etpEstimes": 32.9
+   "etpEstimes": 32.9,
+   "qualite": {
+    "lignes": 47683,
+    "ecritures": 8503,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 47683,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -36412,7 +38163,20 @@
    "tauxMatiere": 0.301,
    "tauxMasseSalariale": 0.369,
    "tauxEbe": 0.144,
-   "etpEstimes": 23.7
+   "etpEstimes": 23.7,
+   "qualite": {
+    "lignes": 49737,
+    "ecritures": 7791,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 49737,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "040880": [
@@ -36637,7 +38401,22 @@
    "tauxMatiere": null,
    "tauxMasseSalariale": null,
    "tauxEbe": null,
-   "etpEstimes": 0
+   "etpEstimes": 0,
+   "qualite": {
+    "lignes": 156,
+    "ecritures": 61,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [
+     "202212"
+    ],
+    "nonValidees": 156,
+    "montantsAnormaux": 0,
+    "verdict": "à vérifier"
+   }
   },
   {
    "fichier": "FEC 2024.txt",
@@ -36948,7 +38727,20 @@
    "tauxMatiere": 0.283,
    "tauxMasseSalariale": 0.413,
    "tauxEbe": 0.123,
-   "etpEstimes": 19.2
+   "etpEstimes": 19.2,
+   "qualite": {
+    "lignes": 15283,
+    "ecritures": 5986,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 15283,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -37271,7 +39063,20 @@
    "tauxMatiere": 0.3,
    "tauxMasseSalariale": 0.388,
    "tauxEbe": 0.107,
-   "etpEstimes": 27.4
+   "etpEstimes": 27.4,
+   "qualite": {
+    "lignes": 26057,
+    "ecritures": 10337,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 26057,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ],
  "040991": [
@@ -37596,7 +39401,20 @@
    "tauxMatiere": 0.489,
    "tauxMasseSalariale": 0.345,
    "tauxEbe": -0.142,
-   "etpEstimes": 1.7
+   "etpEstimes": 1.7,
+   "qualite": {
+    "lignes": 9689,
+    "ecritures": 3149,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 0,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 0,
+    "montantsAnormaux": 0,
+    "verdict": "conforme"
+   }
   },
   {
    "fichier": "FEC 2025.txt",
@@ -37893,7 +39711,20 @@
    "tauxMatiere": 0.527,
    "tauxMasseSalariale": -0.009,
    "tauxEbe": 0.316,
-   "etpEstimes": -0.1
+   "etpEstimes": -0.1,
+   "qualite": {
+    "lignes": 7369,
+    "ecritures": 0,
+    "colonnesManquantes": [],
+    "ecart": 0,
+    "desequilibrees": 0,
+    "sansNumero": 7369,
+    "datesInvalides": 0,
+    "moisVides": [],
+    "nonValidees": 7369,
+    "montantsAnormaux": 0,
+    "verdict": "export incomplet"
+   }
   }
  ]
 }
